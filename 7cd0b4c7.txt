@@ -1,0 +1,233 @@
+trousers
+blouse
+t-shirt
+sweater
+jacket
+coat
+shorts
+sweatpants
+skirt
+dress
+hoodie
+underwear
+socks
+tights
+swimwear
+leggings
+cardigan
+tank top
+blazer
+polo
+jumper
+leotards
+robe
+tunic
+bodysuit
+vest
+windbreaker
+culottes
+pajamas
+gloves
+hat
+beanie
+scarf
+tie
+belts
+capris
+kimonos
+overalls
+slacks
+stockings
+peacoat
+bra
+briefs
+boxers
+shawl
+knee highs
+thong
+turtleneck
+bandana
+balaclava
+beret
+bomber jacket
+bustier
+caftan
+cape
+cashmere sweater
+corduroy pants
+cowl neck sweater
+denim jacket
+dungarees
+flannel shirt
+fleece jacket
+gilet
+henley shirt
+high waisted jeans
+jumpsuit
+kaftan
+knit cap
+leather jacket
+lingerie
+mittens
+necktie
+parka
+poncho
+puffer jacket
+raincoat
+rash guard
+rompers
+sarong
+shapewear
+sheath dress
+sherpa jacket
+silk scarf
+snowsuit
+sports bra
+stetson hat
+straw hat
+suede jacket
+sun hat
+suspenders
+tweed jacket
+umbrella
+velvet dress
+waistcoat
+windbreaker jacket
+wool coat
+wool hat
+yoga pants
+zentai
+pants
+shirt
+pant
+jean
+joggers
+tracksuit bottoms
+waist
+tee
+flip-flop
+flipflop
+shoe
+shoes
+sneakers
+boots
+sandals
+slippers
+heels
+pumps
+stilettos
+loafers
+moccasins
+oxfords
+brogues
+clogs
+espadrilles
+mules
+ankle boots
+knee high boots
+thigh high boots
+ballet flats
+gladiators
+platform shoes
+running shoes
+trainers
+gym shoes
+hiking boots
+snow boots
+flip flops
+slides
+crocs
+deck shoes
+boat shoes
+derby shoes
+monk shoes
+wellington boots
+combat boots
+chelsea boots
+chukka boots
+cowboy boots
+dress shoes
+wedge sandals
+birkenstocks
+slingbacks
+mary janes
+jellies
+steel toe boots
+wingtips
+work boots
+duck boots
+riding boots
+high top sneakers
+low top sneakers
+basketball shoes
+football cleats
+golf shoes
+tennis shoes
+cycling shoes
+dance shoes
+pointe shoes
+tap shoes
+roller skates
+ice skates
+water shoes
+wrestling shoes
+climbing shoes
+trainer
+loafer
+oxford
+short
+womens straight
+brief
+hood
+womens a-line
+classic-fit
+tight
+sock
+suit
+bikini
+swimsuit
+outfit
+camisole
+slim-fit
+v-neck
+long sleeve
+legging
+pajama
+sleepwear
+leotard
+nejor
+cap
+pyjamas
+fleece
+jersey
+capri
+kimono
+sleeve
+mens classic
+womens modern
+hosiery
+fishnet
+thigh highs
+womens casual
+cotton stretch
+boxer
+pullover
+bomber
+gaiter
+rashguard
+dungaree
+gambler
+cocktail
+womens wrap
+jogger
+straight fit
+sandal
+slide
+flip flop
+chemise
+slim fit
+mens core
+men's classic
+backseam
+boot
+playstation

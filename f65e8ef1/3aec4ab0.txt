@@ -1,0 +1,13 @@
+Hello {{Customer_Name}},
+
+I hope this note finds you smiling! It’s been a little while since your order arrived, and I just can’t tell you how much it warms our hearts to think of our products finding a new home with you.
+
+We're a small family business, and every item we send out is like sending a little part of us. We genuinely hope you love it as much as we loved preparing it for you. Your happiness is really what makes all of this worth it for us.
+
+Could I ask a favor? If you’re happy with your purchase, would you mind sharing a few words about your experience? It really helps our family business grow and means the world to us. Plus, it helps others who are considering whether to join our family of customers too!
+
+And hey, if there was anything that wasn’t quite perfect, please let me know personally. I promise we’ll do everything we can to make it right. After all, you’re part of the family now, and that’s what families do!
+
+Thanks again for bringing our dream into your life. We can’t wait to hear from you!
+
+All the best

@@ -1,0 +1,265 @@
+/* Amazon DP listing chrome — Market Sans inside OUR dock only.
+   Amazon's own page keeps its native font. Vendor-only classes/ids
+   (.styled-table, .list-button, #clean-title-button…) are safe to style
+   anywhere because Amazon never uses them. */
+
+@font-face {
+  font-family: "Market Sans";
+  src: url("https://ir.ebaystatic.com/cr/v/c1/market-sans/v1.0/MarketSans-Regular-WebS.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Market Sans";
+  src: url("https://ir.ebaystatic.com/cr/v/c1/market-sans/v1.0/MarketSans-SemiBold-WebS.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Market Sans";
+  src: url("https://ir.ebaystatic.com/cr/v/c1/market-sans/v1.0/MarketSans-Bold-WebS.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Market Sans only inside the dock + on vendor-injected controls */
+.overlay-alc-dock,
+.overlay-alc-dock *,
+.styled-table,
+.styled-table *,
+.list-button,
+.create-title-v4,
+#clean-title-button,
+#snipe-listing-button,
+#chat-listing-button,
+#standard-listing-button,
+#paid-listing-button,
+#create-seo-title-v4,
+#great_title_chat_gpt_web_version {
+  font-family: "Market Sans", Arial, system-ui, sans-serif !important;
+}
+
+/* Hide the multi-thumb strip + rainbow load button */
+.imagesContainer,
+.edited-image-selection,
+.rainbow-button {
+  display: none !important;
+}
+
+/* —— Dock shell —— */
+.overlay-alc-dock {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  z-index: 1000;
+  background: #f0f0f3;
+  border-bottom: 3px solid #0e7cf2;
+  box-shadow: none !important;
+}
+
+.overlay-alc-dock::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: #0e7cf2;
+}
+
+.overlay-alc-panel {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 14px 14px;
+}
+
+.overlay-alc-head {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  background: #14141a;
+  color: #f4f4f5;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.overlay-alc-body {
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #d4d4d8;
+  border-radius: 4px;
+}
+
+/* Labels stay inline next to their inputs — vendor layout preserved */
+.overlay-alc-body label {
+  display: inline !important;
+  font-weight: 700 !important;
+  color: #3f3f46 !important;
+  margin-right: 4px !important;
+}
+
+/* —— Title suggestions table (vendor-only class) —— */
+.overlay-alc-dock .styled-table,
+.styled-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 0 10px !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  border: 1px solid #d4d4d8 !important;
+}
+
+.styled-table thead tr {
+  background: #0e7cf2 !important;
+  color: #fff !important;
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 8px 10px !important;
+  vertical-align: middle !important;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+  background: #f7f7f8 !important;
+}
+
+/* —— Inputs, scoped to the dock only —— */
+.overlay-alc-body textarea {
+  display: block !important;
+  width: 100% !important;
+  min-height: 52px !important;
+  margin: 0 0 8px !important;
+  border: 1px solid #c4c4c8 !important;
+  border-radius: 4px !important;
+  padding: 8px 10px !important;
+  font-size: 13.5px !important;
+  line-height: 1.4 !important;
+  background: #fafafa !important;
+  box-shadow: none !important;
+}
+
+.overlay-alc-body textarea:focus,
+.overlay-alc-body input:focus {
+  outline: none !important;
+  border-color: #0e7cf2 !important;
+  box-shadow: 0 0 0 2px rgba(14, 124, 242, 0.2) !important;
+  background: #fff !important;
+}
+
+.overlay-alc-body input[type="text"],
+.overlay-alc-body input[type="number"],
+.overlay-alc-body input:not([type]) {
+  height: 30px !important;
+  border: 1px solid #c4c4c8 !important;
+  border-radius: 4px !important;
+  padding: 0 8px !important;
+  font-size: 13px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+}
+
+/* —— Buttons: sharp rectangles, vendor-only selectors —— */
+.create-title-v4,
+.list-button,
+#clean-title-button,
+#snipe-listing-button,
+#chat-listing-button,
+#standard-listing-button,
+#paid-listing-button,
+#create-seo-title-v4,
+#great_title_chat_gpt_web_version,
+.overlay-alc-body button {
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 11px !important;
+  margin: 3px 5px 3px 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.create-title-v4:hover,
+.list-button:hover,
+#clean-title-button:hover,
+#snipe-listing-button:hover,
+#chat-listing-button:hover,
+#standard-listing-button:hover,
+#create-seo-title-v4:hover,
+#great_title_chat_gpt_web_version:hover,
+.overlay-alc-body button:hover {
+  transform: none !important;
+}
+
+/* Quiet secondary */
+#clean-title-button,
+#standard-listing-button,
+#paid-listing-button {
+  background: #fff !important;
+  color: #3f3f46 !important;
+  border-color: #d4d4d8 !important;
+}
+
+#clean-title-button:hover,
+#standard-listing-button:hover,
+#paid-listing-button:hover {
+  background: #f4f4f5 !important;
+  border-color: #a1a1aa !important;
+}
+
+/* Brand blue primary */
+.create-title-v4,
+#snipe-listing-button,
+#create-seo-title-v4 {
+  background: #0e7cf2 !important;
+  color: #fff !important;
+  border-color: #0b6ad4 !important;
+}
+
+.create-title-v4:hover,
+#snipe-listing-button:hover,
+#create-seo-title-v4:hover {
+  background: #0b6ad4 !important;
+}
+
+/* List CTAs */
+.list-button,
+#chat-listing-button,
+#great_title_chat_gpt_web_version {
+  background: #16a34a !important;
+  color: #fff !important;
+  border-color: #15803d !important;
+}
+
+.list-button:hover,
+#chat-listing-button:hover,
+#great_title_chat_gpt_web_version:hover {
+  background: #15803d !important;
+}
+
+.list-button:disabled {
+  background: #e4e4e7 !important;
+  color: #71717a !important;
+  border-color: #d4d4d8 !important;
+}

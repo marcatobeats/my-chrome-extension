@@ -1,0 +1,186 @@
+/* DropSync global dark theme — token overrides applied by
+   IMPORTANT/overlays/shared/theme.js via body.overlay-theme-dark.
+   Everything styled with --ds-* variables adapts automatically;
+   the blocks below patch the few hardcoded light surfaces. */
+
+/* Same zinc palette the Product Hunter / Bulk Poster dark styles use,
+   so every surface of the extension matches */
+body.overlay-theme-dark {
+  --ds-bg: #09090b;
+  --ds-fg: #fafafa;
+  --ds-border: #3f3f46;
+  --ds-muted: #18181b;
+  --ds-muted-fg: #a1a1aa;
+  --ds-card: #111113;
+  --ds-card-border: #27272a;
+
+  background: var(--ds-bg);
+  color: var(--ds-fg);
+  color-scheme: dark;
+}
+
+/* —— Popup (v2 look) —— */
+
+body.overlay-theme-dark.overlay-popup-v2 {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(14, 124, 242, 0.12), transparent 60%),
+    radial-gradient(900px 420px at -10% 30%, rgba(37, 99, 235, 0.07), transparent 55%),
+    var(--ds-bg);
+}
+
+body.overlay-theme-dark #overlay-popup-v2-header {
+  background: var(--ds-card);
+  border-bottom-color: var(--ds-border);
+}
+
+body.overlay-theme-dark #overlay-popup-tutorial {
+  background:
+    radial-gradient(700px 320px at 50% -10%, rgba(14, 124, 242, 0.16), transparent 60%),
+    linear-gradient(180deg, #0e0e11 0%, #09090b 100%);
+}
+
+body.overlay-theme-dark .overlay-popup-tut-homebar {
+  background: #3f3f46;
+}
+
+/* —— Scanner Results —— */
+
+body.overlay-theme-dark.overlay-scanner-results {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(14, 124, 242, 0.1), transparent 60%),
+    radial-gradient(900px 420px at -10% 30%, rgba(37, 99, 235, 0.06), transparent 55%),
+    var(--ds-bg);
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-header,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-sidebar,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-sidebar-tab {
+  background: var(--ds-card) !important;
+  border-color: var(--ds-border) !important;
+}
+
+/* Vendor #filters { background: white } — force dark tokens through */
+body.overlay-theme-dark.overlay-scanner-results #filters,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-panel {
+  background: var(--ds-card) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-results-panel {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-results-chrome,
+body.overlay-theme-dark.overlay-scanner-results #items-list {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .item,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card {
+  background: var(--ds-card) !important;
+  border-color: var(--ds-border) !important;
+  box-shadow: none !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .item:hover,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card:hover {
+  background: var(--ds-card) !important;
+  border-color: color-mix(in srgb, var(--ds-primary) 45%, var(--ds-border)) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card-sold {
+  background: color-mix(in srgb, var(--ds-muted) 60%, var(--ds-card)) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card > .overlay-sr-tray-panel,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-tray-head {
+  background: var(--ds-card) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-panel-title,
+body.overlay-theme-dark.overlay-scanner-results .displayed-titles,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-sidebar-title {
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-panel-hint,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-field label,
+body.overlay-theme-dark.overlay-scanner-results #filters label {
+  color: var(--ds-muted-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results #filters input,
+body.overlay-theme-dark.overlay-scanner-results #filters select,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-field input,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-field select {
+  background: var(--ds-muted) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-filter-actions,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-toolbar {
+  background: color-mix(in srgb, var(--ds-muted) 55%, var(--ds-card)) !important;
+  border-color: var(--ds-border) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-btn-secondary,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-pagination button {
+  background: var(--ds-muted) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card-media,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card-sold,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card-tray,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-tray-panel {
+  background: var(--ds-muted) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-card-sold {
+  background: color-mix(in srgb, var(--ds-muted) 70%, var(--ds-card)) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-sold-chip-num,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-price {
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-sold-chip-label,
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-tray-sold-label {
+  color: var(--ds-muted-fg) !important;
+}
+
+body.overlay-theme-dark.overlay-scanner-results .overlay-sr-list-more {
+  background: color-mix(in srgb, var(--ds-muted) 80%, var(--ds-card)) !important;
+  border-color: var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+}
+
+/* —— Boot splashes —— */
+
+body.overlay-theme-dark #overlay-ph-splash,
+body.overlay-theme-dark #overlay-bp-splash {
+  background: linear-gradient(180deg, #0e0e11 0%, #09090b 100%);
+}
+
+/* —— Help drawer + shared chrome —— */
+
+body.overlay-theme-dark .overlay-hd-drawer {
+  background: var(--ds-card);
+}
+
+body.overlay-theme-dark .overlay-hd-discord {
+  background:
+    radial-gradient(420px 260px at 50% 0%, rgba(14, 124, 242, 0.18), transparent 65%),
+    linear-gradient(180deg, #0e0e11 0%, #09090b 100%);
+}

@@ -1,0 +1,4781 @@
+/* DropSync overlay — Product Hunter
+   Continuity with Bulk Poster: squared chrome, nested panels, shared tokens. */
+
+@import url("../shared/tokens.css");
+
+body.overlay-product-hunter {
+  --ph-radius: 6px;
+  --ph-radius-lg: 10px;
+  margin: 0;
+  min-height: auto !important;
+  padding: 0 0 20px;
+  font-family: var(--ds-font-sans);
+  color: var(--ds-fg);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  background: #f4f4f5;
+  zoom: 1.06;
+  overflow-x: hidden;
+}
+
+html:has(body.overlay-product-hunter) {
+  height: auto !important;
+  overflow-y: auto;
+}
+
+body.overlay-product-hunter.overlay-ph-dark {
+  --ds-bg: #09090b;
+  --ds-fg: #fafafa;
+  --ds-border: #3f3f46;
+  --ds-muted: #18181b;
+  --ds-muted-fg: #a1a1aa;
+  --ds-card: #111113;
+  --ds-card-border: #27272a;
+  color: var(--ds-fg);
+  background: #050505;
+}
+
+/* —— Header —— */
+body.overlay-product-hunter .overlay-ph-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px 0 28px;
+  height: 56px;
+  background: var(--ds-card);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+body.overlay-product-hunter .overlay-ph-header h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+body.overlay-product-hunter .overlay-ph-brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-mark {
+  color: var(--ds-fg);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body.overlay-product-hunter .overlay-ph-product {
+  color: var(--ds-muted-fg);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+body.overlay-product-hunter .overlay-ph-product::before {
+  content: "/";
+  display: inline-block;
+  margin: 0 8px;
+  color: var(--ds-border);
+  font-weight: 500;
+}
+
+body.overlay-product-hunter .overlay-ph-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+body.overlay-product-hunter .overlay-ph-theme-toggle,
+body.overlay-product-hunter .overlay-ph-discord {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-card);
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-theme-toggle:hover,
+body.overlay-product-hunter .overlay-ph-discord:hover {
+  background: var(--ds-muted);
+  border-color: color-mix(in srgb, var(--ds-primary) 25%, var(--ds-border));
+  color: var(--ds-primary);
+}
+
+/* —— Page shell —— */
+/* Full-bleed workspace: always run to the edges of the window,
+   with the same margin the header uses.
+   The vendor styles .container as display:flex, which made our
+   workspace shrink-wrap instead of filling it — force block. */
+body.overlay-product-hunter .container {
+  display: block !important;
+  width: calc(100% - 36px) !important;
+  margin: 20px auto 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  max-width: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-workspace {
+  width: 100%;
+}
+
+body.overlay-product-hunter .overlay-ph-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* —— Banner —— */
+body.overlay-product-hunter .overlay-ph-banner {
+  padding: 12px 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius-lg);
+  border-bottom: 1px solid var(--ds-border);
+  background:
+    linear-gradient(135deg, rgba(14, 124, 242, 0.07) 0%, transparent 55%),
+    var(--ds-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+body.overlay-product-hunter .overlay-ph-banner-kicker {
+  margin: 0 0 1px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter .overlay-ph-banner-title {
+  margin: 0 0 1px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-banner-sub {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ds-muted-fg);
+}
+
+/* —— Panels (each section is its own card) —— */
+body.overlay-product-hunter .overlay-ph-panel {
+  margin: 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius-lg);
+  background: var(--ds-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+body.overlay-product-hunter .overlay-ph-panel:first-of-type,
+body.overlay-product-hunter .overlay-ph-banner + .overlay-ph-panel {
+  border-top: 1px solid var(--ds-border);
+}
+
+body.overlay-product-hunter .overlay-ph-panel--search .overlay-ph-panel-body {
+  padding-bottom: 16px;
+}
+
+body.overlay-product-hunter .overlay-ph-panel--results {
+  margin-top: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-panel--settings {
+  opacity: 0.88;
+}
+
+body.overlay-product-hunter .overlay-ph-panel--settings .overlay-ph-panel-head {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+body.overlay-product-hunter .overlay-ph-result-secondary,
+body.overlay-product-hunter .overlay-ph-cta-hidden {
+  display: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-panel--results .overlay-ph-panel-head {
+  padding: 16px 20px 10px;
+  border-bottom: 1px solid var(--ds-border);
+  background: transparent;
+}
+
+body.overlay-product-hunter .overlay-ph-panel--results .overlay-ph-panel-body {
+  padding: 16px 20px 20px;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px 4px;
+  list-style: none;
+  min-height: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-collapse > summary.overlay-ph-panel-head {
+  cursor: pointer;
+  padding-bottom: 10px;
+}
+
+/* Results header: "N results" + Clear pinned far right, single line */
+body.overlay-product-hunter .overlay-ph-panel-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Old actions row is fully empty now (count, Clear, and the hunt pill all
+   live in the panel header) — never show it */
+body.overlay-product-hunter .overlay-ph-result-actions {
+  display: none !important;
+}
+
+/* Hunt status pill inline in the header — no extra row */
+body.overlay-product-hunter .overlay-ph-panel-head-actions #overlay-ph-hunt-status {
+  margin: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-head-actions #totalResults {
+  margin: 0 !important;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-panel-head-actions #clearResults {
+  height: 30px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-collapse > summary.overlay-ph-panel-head::-webkit-details-marker {
+  display: none;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-head-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter .overlay-ph-title-sep {
+  margin: 0 2px;
+  color: var(--ds-border);
+  font-weight: 500;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-title {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
+  line-height: 1.2;
+}
+
+body.overlay-product-hunter .overlay-ph-title-label {
+  font-weight: 800;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-hint {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+  line-height: 1.2;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-chevron {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-top: 4px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-muted);
+  position: relative;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-chevron::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--ds-muted-fg);
+  border-bottom: 2px solid var(--ds-muted-fg);
+  transform: translate(-50%, -65%) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-collapse[open] .overlay-ph-panel-chevron::before {
+  transform: translate(-50%, -35%) rotate(225deg);
+}
+
+body.overlay-product-hunter .overlay-ph-panel-body {
+  padding: 8px 16px 14px;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-collapse:not([open]) .overlay-ph-panel-body {
+  display: none;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-collapse[open] .overlay-ph-panel-body {
+  display: block;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Vendor containers flatten inside panels */
+body.overlay-product-hunter .search-container,
+body.overlay-product-hunter .result-container,
+body.overlay-product-hunter .settings-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+body.overlay-product-hunter .textarea-wrapper {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* —— Inputs —— */
+body.overlay-product-hunter textarea,
+body.overlay-product-hunter input[type="number"],
+body.overlay-product-hunter input[type="text"],
+body.overlay-product-hunter select {
+  font-family: var(--ds-font-sans);
+  color: var(--ds-fg);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-card);
+  box-sizing: border-box;
+}
+
+body.overlay-product-hunter textarea#searchTerms,
+body.overlay-product-hunter textarea#restricted_words,
+body.overlay-product-hunter textarea#keywordsArea,
+body.overlay-product-hunter textarea#myTextarea {
+  width: 100%;
+  min-height: 72px;
+  max-height: 160px;
+  padding: 8px 10px;
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+/* Keywords box: fixed height with its own scrollbar — no drag handle */
+body.overlay-product-hunter textarea#searchTerms {
+  min-height: 148px;
+  height: 148px !important;
+  resize: none !important;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c4c4c8 transparent;
+}
+
+body.overlay-product-hunter textarea#searchTerms::-webkit-scrollbar {
+  width: 8px;
+}
+
+body.overlay-product-hunter textarea#searchTerms::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.overlay-product-hunter textarea#searchTerms::-webkit-scrollbar-thumb {
+  background: #c4c4c8;
+  border-radius: 999px;
+}
+
+body.overlay-product-hunter textarea:focus,
+body.overlay-product-hunter input:focus,
+body.overlay-product-hunter select:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--ds-primary) 45%, var(--ds-border));
+  box-shadow: none;
+}
+
+body.overlay-product-hunter input[type="number"] {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  max-width: 120px;
+}
+
+body.overlay-product-hunter select {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* —— Buttons —— */
+body.overlay-product-hunter button,
+body.overlay-product-hunter .btn {
+  font-family: var(--ds-font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  height: 34px;
+  padding: 0 12px !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ph-radius) !important;
+  background: var(--ds-card) !important;
+  color: var(--ds-fg) !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  text-transform: none !important;
+}
+
+body.overlay-product-hunter button:hover,
+body.overlay-product-hunter .btn:hover {
+  background: var(--ds-muted) !important;
+  border-color: color-mix(in srgb, var(--ds-primary) 30%, var(--ds-border)) !important;
+}
+
+body.overlay-product-hunter #searchTitles,
+body.overlay-product-hunter #exportResultsToBulk,
+body.overlay-product-hunter #exportResultsToProductSub,
+body.overlay-product-hunter #myButton,
+body.overlay-product-hunter .overlay-ph-cta-btn {
+  background: var(--ds-primary) !important;
+  border-color: var(--ds-primary) !important;
+  color: #ffffff !important;
+}
+
+body.overlay-product-hunter #searchTitles:hover,
+body.overlay-product-hunter #exportResultsToBulk:hover,
+body.overlay-product-hunter #exportResultsToProductSub:hover,
+body.overlay-product-hunter #myButton:hover,
+body.overlay-product-hunter .overlay-ph-cta-btn:hover {
+  background: #0b6ad4 !important;
+  border-color: #0b6ad4 !important;
+  color: #ffffff !important;
+}
+
+body.overlay-product-hunter #searchTitles {
+  height: 42px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-btn-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  line-height: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn.is-busy .overlay-ph-btn-spinner {
+  display: inline-flex;
+}
+
+body.overlay-product-hunter .overlay-ph-btn-dots {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn.is-priming .overlay-ph-btn-dots {
+  display: inline-flex;
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn.is-priming .overlay-ph-btn-spinner,
+body.overlay-product-hunter .overlay-ph-find-btn.is-ready .overlay-ph-btn-spinner {
+  display: none;
+}
+
+body.overlay-product-hunter .overlay-ph-btn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: overlay-ph-typing 1.05s ease-in-out infinite;
+}
+
+body.overlay-product-hunter .overlay-ph-btn-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+body.overlay-product-hunter .overlay-ph-btn-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes overlay-ph-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn.is-priming {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 0 0 3px rgba(14, 124, 242, 0.2) !important;
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn.is-ready {
+  background: #0e7cf2 !important;
+  border-color: #0e7cf2 !important;
+  color: #ffffff !important;
+  transform: scale(1.02);
+  box-shadow:
+    0 0 0 3px rgba(14, 124, 242, 0.22),
+    0 8px 18px rgba(14, 124, 242, 0.28) !important;
+  animation: overlay-ph-ready-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn.is-ready:hover {
+  background: #0b6ad4 !important;
+  border-color: #0b6ad4 !important;
+  color: #ffffff !important;
+}
+
+@keyframes overlay-ph-ready-pop {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(14, 124, 242, 0.12);
+  }
+  55% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 0 3px rgba(14, 124, 242, 0.22),
+      0 8px 18px rgba(14, 124, 242, 0.28);
+  }
+}
+
+body.overlay-product-hunter .overlay-ph-spinner-svg {
+  display: block;
+  animation: overlay-ph-spin 0.75s linear infinite;
+}
+
+@keyframes overlay-ph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-toast {
+  position: fixed;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 2147483645;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(420px, calc(100% - 28px));
+  padding: 11px 16px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-toast-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ds-primary);
+  line-height: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-toast.is-busy .overlay-ph-hunt-toast-spinner {
+  display: inline-flex;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-toast.is-ok {
+  border-color: color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-toast.is-warn {
+  border-color: #e4e4e7;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-hunt-toast {
+  background: #18181b;
+  border-color: #27272a;
+  color: #fafafa;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+body.overlay-product-hunter .overlay-ph-panel-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+body.overlay-product-hunter .overlay-ph-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-status {
+  display: none;
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #93c5fd;
+  background: linear-gradient(145deg, #eff6ff 0%, #f8fbff 100%);
+  color: #0e7cf2;
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 124, 242, 0.12);
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-status.is-active {
+  display: inline-flex;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-status-spinner {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  line-height: 0;
+  color: #0e7cf2;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-status-spinner .overlay-ph-spinner-svg {
+  width: 16px;
+  height: 16px;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-hunt-status {
+  background: #0c1220;
+  border-color: #1e3a5f;
+  color: #93c5fd;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-hunt-status-spinner {
+  color: #93c5fd;
+}
+
+body.overlay-product-hunter .overlay-ph-result-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 4px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 28%, var(--ds-border));
+  border-radius: var(--ph-radius);
+  background: color-mix(in srgb, var(--ds-primary) 6%, var(--ds-card));
+}
+
+body.overlay-product-hunter .overlay-ph-result-cta-hint {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+  line-height: 1.35;
+}
+
+body.overlay-product-hunter .overlay-ph-result-cta #exportResultsToBulk,
+body.overlay-product-hunter .overlay-ph-result-cta .overlay-ph-cta-btn {
+  position: relative;
+  width: 100%;
+  height: 40px !important;
+  padding: 0 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  box-shadow: none !important;
+}
+
+/* No products yet: clearly disabled — gray, no pointer, no hover change */
+body.overlay-product-hunter .overlay-ph-result-cta:not(.has-products) #exportResultsToBulk,
+body.overlay-product-hunter .overlay-ph-result-cta:not(.has-products) #exportResultsToBulk:hover,
+body.overlay-product-hunter .overlay-ph-result-cta:not(.has-products) .overlay-ph-cta-btn,
+body.overlay-product-hunter .overlay-ph-result-cta:not(.has-products) .overlay-ph-cta-btn:hover {
+  background: #e5e7eb !important;
+  border-color: #d1d5db !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-result-cta:not(.has-products) #exportResultsToBulk,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-result-cta:not(.has-products) #exportResultsToBulk:hover,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-result-cta:not(.has-products) .overlay-ph-cta-btn,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-result-cta:not(.has-products) .overlay-ph-cta-btn:hover {
+  background: #27272a !important;
+  border-color: #3f3f46 !important;
+  color: #71717a !important;
+}
+
+/* Disabled state never shows the sheen streak */
+body.overlay-product-hunter .overlay-ph-result-cta:not(.has-products) .overlay-ph-cta-sheen::after {
+  display: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-cta-sheen::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -40%;
+  width: 42%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  animation: none;
+}
+
+body.overlay-product-hunter .overlay-ph-result-cta:not(.has-products) .overlay-ph-cta-sheen {
+  opacity: 0.85;
+  box-shadow: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-result-cta.has-products .overlay-ph-cta-sheen {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Sheen sweep once products are ready to send */
+body.overlay-product-hunter .overlay-ph-result-cta.has-products .overlay-ph-cta-sheen::after {
+  animation: overlay-ph-cta-sheen 3s ease-in-out infinite;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting .overlay-ph-result-cta .overlay-ph-cta-sheen,
+body.overlay-product-hunter.overlay-ph-perf .overlay-ph-result-cta .overlay-ph-cta-sheen {
+  opacity: 0.9;
+}
+
+@keyframes overlay-ph-cta-sheen {
+  0% {
+    left: -45%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    left: 110%;
+    opacity: 1;
+  }
+  46%,
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+/* —— Bulk Poster handoff splash —— */
+#overlay-ph-handoff {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  font-family: var(--ds-font-sans);
+}
+
+#overlay-ph-handoff.is-visible {
+  opacity: 1;
+}
+
+#overlay-ph-handoff.is-leaving {
+  opacity: 0;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-card {
+  width: min(420px, 100%);
+  padding: 32px 28px 28px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#overlay-ph-handoff.is-visible .overlay-ph-handoff-card {
+  transform: translateY(0) scale(1);
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e4e4e7;
+  background: #f4f4f5;
+  display: block;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-copy {
+  margin: 0 auto 20px;
+  max-width: 32ch;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-track {
+  height: 6px;
+  margin: 0 0 16px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0e7cf2, #38bdf8);
+  animation: overlay-ph-handoff-bar 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes overlay-ph-handoff-bar {
+  to {
+    width: 100%;
+  }
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0e7cf2;
+  opacity: 0.35;
+  animation: overlay-ph-typing 1.05s ease-in-out infinite;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+#overlay-ph-handoff .overlay-ph-handoff-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+body.overlay-ph-dark #overlay-ph-handoff .overlay-ph-handoff-card {
+  background: #111113;
+  border-color: #3f3f46;
+}
+
+body.overlay-ph-dark #overlay-ph-handoff .overlay-ph-handoff-title {
+  color: #fafafa;
+}
+
+body.overlay-ph-dark #overlay-ph-handoff .overlay-ph-handoff-copy {
+  color: #a1a1aa;
+}
+
+body.overlay-ph-dark #overlay-ph-handoff .overlay-ph-handoff-track {
+  background: #27272a;
+}
+
+body.overlay-ph-dark #overlay-ph-handoff .overlay-ph-handoff-badge {
+  background: #172554;
+  color: #93c5fd;
+}
+
+body.overlay-product-hunter .overlay-ph-result-actions {
+  margin-top: 4px;
+  padding-top: 2px;
+}
+
+body.overlay-product-hunter .overlay-ph-search-primary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-controls-inner,
+body.overlay-product-hunter #pause_resume_buttons.overlay-ph-hunt-controls-inner {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-controls .overlay-ph-hunt-control,
+body.overlay-product-hunter button.overlay-ph-hunt-control {
+  height: 40px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--ds-fg) !important;
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-controls .overlay-ph-hunt-control:hover {
+  background: var(--ds-muted) !important;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-controls .overlay-ph-hunt-control:active {
+  transform: scale(0.97);
+}
+
+body.overlay-product-hunter #pause_button.overlay-ph-hunt-control.is-active,
+body.overlay-product-hunter.overlay-ph-hunt-paused #pause_button.overlay-ph-hunt-control {
+  background: #fff7ed !important;
+  border-color: #fdba74 !important;
+  color: #9a3412 !important;
+  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.25) !important;
+}
+
+body.overlay-product-hunter #resume_button.overlay-ph-hunt-control.is-active {
+  background: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+  color: #047857 !important;
+}
+
+/* Paused: Find buttons go gray and dead until Resume */
+body.overlay-product-hunter.overlay-ph-hunt-paused #searchTitles,
+body.overlay-product-hunter.overlay-ph-hunt-paused #searchTitles:hover,
+body.overlay-product-hunter.overlay-ph-hunt-paused #searchKeywords,
+body.overlay-product-hunter.overlay-ph-hunt-paused #searchKeywords:hover,
+body.overlay-product-hunter .overlay-ph-find-btn.is-paused-wait {
+  background: #e5e7eb !important;
+  border-color: #d1d5db !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-dark.overlay-ph-hunt-paused #searchTitles,
+body.overlay-product-hunter.overlay-ph-dark.overlay-ph-hunt-paused #searchKeywords,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-find-btn.is-paused-wait {
+  background: #27272a !important;
+  border-color: #3f3f46 !important;
+  color: #71717a !important;
+}
+
+body.overlay-product-hunter.overlay-ph-hunt-paused .overlay-ph-hunt-toast.is-busy {
+  border-color: #fdba74;
+}
+
+body.overlay-product-hunter .overlay-ph-search-secondary {
+  display: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-search-count,
+body.overlay-product-hunter .overlay-ph-search-total {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-muted-fg);
+  white-space: nowrap;
+}
+
+body.overlay-product-hunter .overlay-ph-search-count #searchTermPosition {
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  max-width: 52px;
+  text-align: center;
+}
+
+body.overlay-product-hunter .overlay-ph-search-secondary {
+  margin-left: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-search-position,
+body.overlay-product-hunter #searchTermPosition {
+  margin-top: 0;
+}
+
+body.overlay-product-hunter #searchTermPosition {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+body.overlay-product-hunter #searchTermTotal {
+  font-size: 13px;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter #totalSearchTerms,
+body.overlay-product-hunter #totalResults {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-result-actions #totalResults {
+  margin-right: 4px;
+}
+
+/* —— Results: card list + vertical scroll (no resize handle) —— */
+body.overlay-product-hunter .result-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px;
+  width: 100% !important;
+}
+
+body.overlay-product-hunter .result-container > .textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-results-scroll {
+  max-height: min(48vh, 420px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 4px 2px 0;
+  margin: 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-muted);
+  scrollbar-width: thin;
+  scrollbar-color: #c4c4c8 transparent;
+}
+
+body.overlay-product-hunter .overlay-ph-results-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+body.overlay-product-hunter .overlay-ph-results-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.overlay-product-hunter .overlay-ph-results-scroll::-webkit-scrollbar-thumb {
+  background: #c4c4c8;
+  border-radius: 999px;
+}
+
+body.overlay-product-hunter #productTable,
+body.overlay-product-hunter #productTable.overlay-ph-result-table {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  border: none !important;
+  border-collapse: separate !important;
+  overflow: visible !important;
+  resize: none !important;
+  background: transparent !important;
+}
+
+body.overlay-product-hunter #productTable thead {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+}
+
+body.overlay-product-hunter #productTable tbody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.overlay-product-hunter #productTable tbody tr,
+body.overlay-product-hunter #productTable tbody tr.overlay-ph-result-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 10px 12px;
+  margin: 0;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: 8px;
+  background: var(--ds-card) !important;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+}
+
+body.overlay-product-hunter #productTable th,
+body.overlay-product-hunter #productTable td {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  vertical-align: middle;
+  text-align: left;
+  font-size: 12px;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter #productTable td:nth-child(1) {
+  flex: 0 0 48px;
+  width: 48px;
+}
+
+body.overlay-product-hunter #productTable td:nth-child(1) img,
+body.overlay-product-hunter #productTable img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  max-width: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--ds-muted);
+}
+
+body.overlay-product-hunter #productTable td:nth-child(2) {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.overlay-product-hunter #productTable td:nth-child(3),
+body.overlay-product-hunter #productTable td:nth-child(4),
+body.overlay-product-hunter #productTable td.overlay-ph-meta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  background: var(--ds-muted) !important;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter #productTable .overlay-ph-meta-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ds-muted-fg);
+  text-transform: none;
+}
+
+body.overlay-product-hunter #productTable td:nth-child(5) {
+  display: none !important;
+}
+
+body.overlay-product-hunter #productTable td:nth-child(6),
+body.overlay-product-hunter #productTable td.overlay-ph-card-actions {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+body.overlay-product-hunter #productTable td:nth-child(6) button,
+body.overlay-product-hunter #productTable td.overlay-ph-card-actions button {
+  height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+}
+
+body.overlay-product-hunter #productTable td:nth-child(7),
+body.overlay-product-hunter #productTable td.overlay-ph-card-compare {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding-top: 2px !important;
+  font-size: 11px;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter #productTable td:nth-child(7):empty,
+body.overlay-product-hunter #productTable td.overlay-ph-card-compare:empty {
+  display: none;
+}
+
+body.overlay-product-hunter .overlay-ph-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-result-actions #totalResults {
+  margin: 0 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .progress-container,
+body.overlay-product-hunter .overlay-ph-progress {
+  width: 100% !important;
+  height: auto !important;
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: 12px;
+  background: var(--ds-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+/* Idle empty progress bar is just noise — show during a hunt and keep the
+   finished 100% visible until the next Clear/reset */
+body.overlay-product-hunter:not(.overlay-ph-hunting):not(.overlay-ph-hunt-done) .progress-container,
+body.overlay-product-hunter:not(.overlay-ph-hunting):not(.overlay-ph-hunt-done) .overlay-ph-progress {
+  display: none !important;
+}
+
+body.overlay-product-hunter .progress-container > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-muted-fg);
+  letter-spacing: -0.01em;
+}
+
+body.overlay-product-hunter .overlay-ph-progress-title {
+  color: var(--ds-fg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.overlay-product-hunter .progress-container > p .progress-percentage {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter #progress-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ds-muted) 88%, var(--ds-border));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+body.overlay-product-hunter #progress-bar .progress-percentage,
+body.overlay-product-hunter #progress-bar > span {
+  display: block !important;
+  height: 100% !important;
+  min-width: 0;
+  border-radius: inherit;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  text-indent: -9999px;
+  background: linear-gradient(90deg, #0b6ad4 0%, #0e7cf2 45%, #38bdf8 100%) !important;
+  box-shadow: 0 0 12px rgba(14, 124, 242, 0.35);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+body.overlay-product-hunter #progress-bar .progress-percentage::after,
+body.overlay-product-hunter #progress-bar > span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: overlay-ph-progress-sheen 1.8s ease-in-out infinite;
+}
+
+@keyframes overlay-ph-progress-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Kill decorative animations while hunting — they were freezing the UI */
+body.overlay-product-hunter.overlay-ph-hunting #progress-bar .progress-percentage::after,
+body.overlay-product-hunter.overlay-ph-hunting #progress-bar > span::after,
+body.overlay-product-hunter.overlay-ph-perf #progress-bar .progress-percentage::after,
+body.overlay-product-hunter.overlay-ph-perf #progress-bar > span::after,
+body.overlay-product-hunter.overlay-ph-hunting .overlay-ph-cta-sheen::after,
+body.overlay-product-hunter.overlay-ph-perf .overlay-ph-cta-sheen::after {
+  animation: none !important;
+  display: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting #progress-bar .progress-percentage,
+body.overlay-product-hunter.overlay-ph-hunting #progress-bar > span,
+body.overlay-product-hunter.overlay-ph-perf #progress-bar .progress-percentage,
+body.overlay-product-hunter.overlay-ph-perf #progress-bar > span {
+  animation: none !important;
+  filter: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting .overlay-ph-results-scroll,
+body.overlay-product-hunter.overlay-ph-perf .overlay-ph-results-scroll {
+  content-visibility: auto;
+  contain: layout paint;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting #productTable,
+body.overlay-product-hunter.overlay-ph-perf #productTable {
+  contain: layout;
+}
+
+body.overlay-product-hunter .loading-bar-container {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ds-muted);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+body.overlay-product-hunter .loading-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0b6ad4, #38bdf8);
+  transition: width 0.3s ease;
+}
+
+/* —— Settings —— */
+body.overlay-product-hunter .overlay-ph-settings-basics {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-card);
+}
+
+body.overlay-product-hunter .overlay-ph-settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-row--pair {
+  display: grid;
+  grid-template-columns: auto minmax(72px, 100px) auto minmax(72px, 100px);
+  align-items: center;
+  gap: 8px 10px;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-row label,
+body.overlay-product-hunter .overlay-ph-settings-basics label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .settings-container > p,
+body.overlay-product-hunter .filter-container h4 {
+  display: none;
+}
+
+body.overlay-product-hunter .filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-section {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-card);
+  overflow: hidden;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ds-fg);
+  background: color-mix(in srgb, var(--ds-muted) 70%, var(--ds-card));
+  user-select: none;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-summary::-webkit-details-marker {
+  display: none;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-summary::after {
+  content: '+';
+  float: right;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-settings-section[open] > .overlay-ph-settings-summary::after {
+  content: '\2212';
+}
+
+body.overlay-product-hunter .overlay-ph-settings-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--ds-border);
+}
+
+body.overlay-product-hunter .overlay-ph-settings-section-body > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+body.overlay-product-hunter .filter-container label,
+body.overlay-product-hunter .overlay-ph-settings-section-body label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-fg);
+  line-height: 1.35;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-section-body input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-section-body textarea#restricted_words {
+  min-height: 96px;
+  max-height: 160px;
+  width: 100%;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-actions,
+body.overlay-product-hunter #pause_resume_buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 4px;
+}
+
+body.overlay-product-hunter #filterResultsContainer {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-muted);
+}
+
+body.overlay-product-hunter #filterResultsContainer > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  body.overlay-product-hunter .overlay-ph-settings-row--pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body.overlay-product-hunter .overlay-ph-settings-row--pair label {
+    grid-column: span 1;
+  }
+}
+
+/* —— Modals —— */
+body.overlay-product-hunter #myModal.overlay-ph-modal,
+body.overlay-product-hunter .overlay-ph-modal {
+  max-width: 560px !important;
+  margin: 10vh auto !important;
+  padding: 24px !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: 14px !important;
+  background: var(--ds-card) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
+  font-family: var(--ds-font-sans);
+}
+
+body.overlay-product-hunter #myModal h1 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+body.overlay-product-hunter #filterModal .modal-content,
+body.overlay-product-hunter #keywordModal .modal-content {
+  border-radius: 14px !important;
+  border: 1px solid var(--ds-border) !important;
+  background: var(--ds-card) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
+  font-family: var(--ds-font-sans);
+}
+
+body.overlay-product-hunter #filterModal h1,
+body.overlay-product-hunter #keywordModal h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+body.overlay-product-hunter .modal-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* —— Dark —— */
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-header {
+  background: #111113;
+  border-bottom-color: #27272a;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-workspace,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-banner,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-panel,
+body.overlay-product-hunter.overlay-ph-dark textarea,
+body.overlay-product-hunter.overlay-ph-dark input[type="number"],
+body.overlay-product-hunter.overlay-ph-dark input[type="text"],
+body.overlay-product-hunter.overlay-ph-dark select,
+body.overlay-product-hunter.overlay-ph-dark button,
+body.overlay-product-hunter.overlay-ph-dark .btn,
+body.overlay-product-hunter.overlay-ph-dark .filter-container,
+body.overlay-product-hunter.overlay-ph-dark .progress-container,
+body.overlay-product-hunter.overlay-ph-dark #filterResultsContainer,
+body.overlay-product-hunter.overlay-ph-dark #productTable tbody tr,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-results-scroll {
+  background: #111113;
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-workspace {
+  background: transparent;
+  border-color: transparent;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-panel--results .overlay-ph-panel-head {
+  background: #0c0c0e;
+  border-bottom-color: #27272a;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .filter-container,
+body.overlay-product-hunter.overlay-ph-dark .progress-container,
+body.overlay-product-hunter.overlay-ph-dark #filterResultsContainer,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-results-scroll,
+body.overlay-product-hunter.overlay-ph-dark #productTable td.overlay-ph-meta,
+body.overlay-product-hunter.overlay-ph-dark #productTable td:nth-child(3),
+body.overlay-product-hunter.overlay-ph-dark #productTable td:nth-child(4) {
+  background: #0c0c0e;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-results-scroll {
+  scrollbar-color: #3f3f46 transparent;
+}
+
+body.overlay-product-hunter.overlay-ph-dark #productTable tbody tr {
+  background: #18181b !important;
+}
+
+body.overlay-product-hunter.overlay-ph-dark #searchTitles,
+body.overlay-product-hunter.overlay-ph-dark #exportResultsToBulk,
+body.overlay-product-hunter.overlay-ph-dark #exportResultsToProductSub,
+body.overlay-product-hunter.overlay-ph-dark #myButton,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-cta-btn {
+  background: #0e7cf2 !important;
+  border-color: #0e7cf2 !important;
+  color: #ffffff !important;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-result-cta {
+  background: color-mix(in srgb, #0e7cf2 12%, #111113);
+  border-color: #1e3a5f;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-result-cta-hint {
+  color: #fafafa;
+}
+
+body.overlay-product-hunter.overlay-ph-dark #myModal,
+body.overlay-product-hunter.overlay-ph-dark #filterModal .modal-content,
+body.overlay-product-hunter.overlay-ph-dark #keywordModal .modal-content {
+  background: #111113 !important;
+  border-color: #3f3f46 !important;
+  color: #fafafa;
+}
+
+@media (max-width: 720px) {
+  body.overlay-product-hunter .container {
+    width: calc(100% - 24px);
+  }
+
+  body.overlay-product-hunter .overlay-ph-panel-body,
+  body.overlay-product-hunter .overlay-ph-panel-head,
+  body.overlay-product-hunter .overlay-ph-banner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body.overlay-product-hunter .overlay-ph-search-secondary {
+    margin-left: 0;
+  }
+}
+
+/* —— Welcome modal —— */
+@keyframes overlay-ph-welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes overlay-ph-welcome-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+#overlay-ph-welcome,
+body.overlay-product-hunter .overlay-ph-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  /* Ghost in: slow, soft materialize instead of a snap */
+  animation: overlay-ph-welcome-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#overlay-ph-welcome.is-leaving {
+  animation: overlay-ph-welcome-out 0.35s ease forwards;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-backdrop {
+  position: absolute;
+  inset: 0;
+  /* Match Bulk Poster welcome — dark enough that UI behind doesn’t compete */
+  background: rgba(9, 9, 11, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.45s ease, backdrop-filter 0.45s ease;
+}
+
+#overlay-ph-welcome.is-flow-locked .overlay-ph-welcome-backdrop {
+  background: rgba(9, 9, 11, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#overlay-ph-welcome.is-paste-step .overlay-ph-welcome-backdrop {
+  /* Still dark like Bulk Poster — don’t lighten and expose the two-column mess */
+  background: rgba(9, 9, 11, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#overlay-ph-welcome.is-awaiting-return .overlay-ph-welcome-backdrop {
+  background: rgba(9, 9, 11, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#overlay-ph-welcome.is-flow-locked .overlay-ph-welcome-card {
+  box-shadow:
+    0 0 0 1px rgba(14, 124, 242, 0.22),
+    0 28px 80px rgba(0, 0, 0, 0.62);
+}
+
+#overlay-ph-welcome.is-awaiting-return .overlay-ph-welcome-card {
+  box-shadow:
+    0 0 0 2px rgba(14, 124, 242, 0.35),
+    0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 20px 16px;
+  border: 1px solid #93c5fd;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #dbeafe 0%, #eff6ff 100%);
+  text-align: center;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-waiting-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  color: #0e7cf2;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-waiting-label {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-waiting-sub {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #334155;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-emoji .overlay-ph-spinner-svg,
+#overlay-ph-welcome .overlay-ph-welcome-waiting-spinner .overlay-ph-spinner-svg {
+  display: block;
+  animation: overlay-ph-spin 0.75s linear infinite;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-waiting-spinner .overlay-ph-spinner-svg {
+  width: 40px;
+  height: 40px;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-card {
+  position: relative;
+  z-index: 1;
+  width: min(520px, 100%);
+  padding: 32px 32px 24px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  font-family: var(--ds-font-sans);
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-skip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #71717a;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-skip:hover {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-page {
+  display: none;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-page.is-active {
+  display: block;
+  animation: overlay-ph-welcome-in 0.2s ease;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e4e4e7;
+  background: #f4f4f5;
+  flex-shrink: 0;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-kicker {
+  font-size: 14px;
+  font-weight: 700;
+  color: #09090b;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-author-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #71717a;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-step {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0e7cf2;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-title {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #09090b;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-copy {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #52525b;
+  min-height: 1.5em;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-pitch {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(145deg, #eff6ff 0%, #f8fbff 100%);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: #1e3a5f;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-term {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #0e7cf2;
+  font-weight: 800;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: #0e7cf2;
+  animation: overlay-ph-cursor-blink 0.9s step-end infinite;
+}
+
+@keyframes overlay-ph-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-copy-muted {
+  font-size: 13px;
+  color: #71717a;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 16px;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-steps {
+  margin: 0 0 14px;
+  padding: 0 0 0 18px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-step-item {
+  margin: 0 0 8px;
+  padding-left: 2px;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-step-item:last-child {
+  margin-bottom: 0;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-loop {
+  border-color: #bbf7d0;
+  background: linear-gradient(145deg, #ecfdf5 0%, #f0fdf4 100%);
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-chip {
+  display: inline-flex;
+  padding: 6px 10px;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  background: #f8fbff;
+  color: #1e3a5f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 4px 0 14px;
+  padding: 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #eff6ff 0%, #f8fbff 100%);
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-emoji {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  font-size: 20px;
+  line-height: 1;
+  color: #0e7cf2;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-emoji.is-spinning {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-emoji .overlay-ph-spinner-svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  animation: overlay-ph-spin 0.75s linear infinite;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip.is-away {
+  border-color: #93c5fd;
+  background: linear-gradient(145deg, #dbeafe 0%, #eff6ff 100%);
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-link.is-away {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-status {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f4f4f5;
+  color: #3f3f46;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#overlay-ph-welcome.is-awaiting-return .overlay-ph-welcome-tip-status {
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-chatgpt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 4px 0 12px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-chatgpt-btn.is-away {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-lock {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+  text-align: center;
+}
+
+#overlay-ph-welcome.is-awaiting-return .overlay-ph-welcome-lock {
+  color: #0e7cf2;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-link {
+  color: #0e7cf2;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-tip-link:hover {
+  color: #0b6ad4;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #e4e4e7;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-primary {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #0e7cf2;
+  border-radius: 8px;
+  background: #0e7cf2;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-primary:hover {
+  background: #0b6ad4;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4d4d8;
+}
+
+#overlay-ph-welcome .overlay-ph-welcome-dot.is-active {
+  width: 22px;
+  border-radius: 999px;
+  background: #0e7cf2;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-card {
+  background: #111113;
+  border-color: #3f3f46;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-skip {
+  background: #18181b;
+  border-color: #3f3f46;
+  color: #a1a1aa;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-skip:hover {
+  background: #27272a;
+  color: #fafafa;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-title,
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-kicker,
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-tip-title {
+  color: #fafafa;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-copy,
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-author-sub,
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-tip-copy {
+  color: #a1a1aa;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-pitch {
+  background: #0c1220;
+  border-color: #1e3a5f;
+  color: #bfdbfe;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-term {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-chip {
+  background: #18181b;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-tip {
+  background: #0c1220;
+  border-color: #1e3a5f;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-waiting {
+  background: #0c1220;
+  border-color: #1e3a5f;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-waiting-spinner {
+  background: #111113;
+  border-color: #3f3f46;
+  color: #93c5fd;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-waiting-label {
+  color: #fafafa;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-waiting-sub {
+  color: #a1a1aa;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-tip-loop {
+  background: #052e1c;
+  border-color: #166534;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-steps,
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-step-item {
+  color: #a1a1aa;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-tip-emoji {
+  background: #111113;
+  border-color: #3f3f46;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-tip-status {
+  background: #18181b;
+  color: #e4e4e7;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-lock {
+  color: #fbbf24;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome.is-awaiting-return .overlay-ph-welcome-lock {
+  color: #93c5fd;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-tip.is-away {
+  background: #0c1220;
+  border-color: #1e3a5f;
+}
+
+body.overlay-ph-dark #overlay-ph-welcome .overlay-ph-welcome-actions {
+  border-top-color: #3f3f46;
+}
+
+/* —— Paste / search spotlight —— */
+#overlay-ph-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+}
+
+#overlay-ph-spotlight.is-visible {
+  pointer-events: auto;
+}
+
+#overlay-ph-spotlight .overlay-ph-spotlight-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+body.overlay-ph-spotlight-search .overlay-ph-spotlight-scrim {
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#overlay-ph-spotlight-coach {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: auto;
+  max-width: min(248px, calc(100vw - 24px));
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--ds-font-sans);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  overflow: visible;
+}
+
+#overlay-ph-spotlight-coach[hidden] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#overlay-ph-spotlight-coach.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-avatar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  background: #f4f4f5;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-bubble {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(14, 124, 242, 0.12),
+    0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-dismiss {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #71717a;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-dismiss:hover {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 16px;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border-left: 1px solid #93c5fd;
+  border-bottom: 1px solid #93c5fd;
+  transform: rotate(45deg);
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 0 0 4px;
+  padding-right: 22px;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-copy {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #475569;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-spotlight-kbd {
+  margin-top: 10px;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-kbd-plus {
+  color: #656d76;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-kbd-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #94a3b8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #cbd5e1;
+  pointer-events: none;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-kbd-cap.is-muted {
+  opacity: 0.55;
+  color: #94a3b8;
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-kbd-cap.is-active {
+  opacity: 1;
+  background: #0e7cf2;
+  border-color: #0b6ad4;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #0b6ad4;
+  transform: translateY(1px);
+}
+
+#overlay-ph-spotlight-coach .overlay-ph-kbd-cap.is-done {
+  opacity: 1;
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #059669;
+}
+
+body.overlay-ph-dark #overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-bubble {
+  background: #111113;
+  border-color: #1e3a5f;
+}
+
+body.overlay-ph-dark #overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-bubble::before {
+  background: #111113;
+  border-left-color: #1e3a5f;
+  border-bottom-color: #1e3a5f;
+}
+
+body.overlay-ph-dark #overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-title {
+  color: #fafafa;
+}
+
+body.overlay-ph-dark #overlay-ph-spotlight-coach .overlay-ph-spotlight-coach-copy {
+  color: #a1a1aa;
+}
+
+body.overlay-ph-spotlight-on .overlay-ph-spotlight-wrap {
+  position: relative;
+  z-index: 2147483646;
+  pointer-events: auto;
+}
+
+body.overlay-ph-spotlight-paste .overlay-ph-spotlight-panel {
+  position: relative;
+  z-index: 2147483646;
+  pointer-events: auto;
+}
+
+body.overlay-ph-spotlight-on .overlay-ph-spotlight-target {
+  position: relative;
+  z-index: 2147483646 !important;
+  pointer-events: auto;
+}
+
+body.overlay-ph-spotlight-paste textarea#searchTerms.overlay-ph-spotlight-target {
+  border-color: var(--ds-primary);
+  box-shadow: none;
+}
+
+body.overlay-ph-spotlight-search #searchTitles.overlay-ph-spotlight-target {
+  position: relative;
+  z-index: 2147483646 !important;
+}
+
+@keyframes overlay-ph-spotlight-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 124, 242, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(14, 124, 242, 0.08);
+  }
+}
+
+body.overlay-ph-spotlight-search #searchTitles.overlay-ph-spotlight-pulse {
+  animation: overlay-ph-spotlight-pulse 1.6s ease-in-out infinite;
+}
+
+/* Hunt again */
+body.overlay-product-hunter .overlay-ph-hunt-again {
+  appearance: none;
+  border: 1px solid rgba(14, 124, 242, 0.35);
+  background: rgba(14, 124, 242, 0.08);
+  color: #0b5fbf;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-again:hover {
+  background: rgba(14, 124, 242, 0.14);
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-hunt-again {
+  color: #8ec5ff;
+  border-color: rgba(142, 197, 255, 0.35);
+  background: rgba(14, 124, 242, 0.18);
+}
+
+/* Strong pick rows */
+body.overlay-product-hunter tr.overlay-ph-row-good {
+  box-shadow: inset 3px 0 0 #0e9f6e;
+  background: rgba(14, 159, 110, 0.06);
+}
+
+body.overlay-product-hunter .overlay-ph-good-badge {
+  display: inline-block;
+  margin: 0 8px 4px 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 159, 110, 0.14);
+  color: #0b7a54;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+
+body.overlay-product-hunter.overlay-ph-dark tr.overlay-ph-row-good {
+  background: rgba(14, 159, 110, 0.12);
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-good-badge {
+  background: rgba(14, 159, 110, 0.22);
+  color: #6ee7b7;
+}
+
+/* Bulk transfer sticky confirmation */
+body.overlay-product-hunter .overlay-ph-transfer-sent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(14, 124, 242, 0.08);
+  border: 1px solid rgba(14, 124, 242, 0.2);
+  color: #0f172a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body.overlay-product-hunter .overlay-ph-transfer-sent[hidden] {
+  display: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-transfer-sent-text {
+  flex: 1;
+}
+
+body.overlay-product-hunter .overlay-ph-transfer-sent-dismiss {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-transfer-sent {
+  background: rgba(14, 124, 242, 0.16);
+  border-color: rgba(142, 197, 255, 0.28);
+  color: #e2e8f0;
+}
+
+/* Settings reset */
+body.overlay-product-hunter .overlay-ph-settings-reset-copy {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-reset-btn {
+  appearance: none;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-reset-btn:hover {
+  border-color: rgba(14, 124, 242, 0.4);
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-settings-reset-copy {
+  color: #94a3b8;
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-settings-reset-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Pause state: the enabled green Resume + grayed Pause say it all —
+   no extra outline box */
+
+/* ============================================================
+   Layout experiment: two-column dashboard on wide screens.
+   Search + Settings sit in a left rail, Results fills the rest.
+   To revert, delete everything from here to the end of the file.
+   ============================================================ */
+@media (min-width: 900px) {
+  body.overlay-product-hunter .overlay-ph-workspace {
+    display: grid;
+    grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  body.overlay-product-hunter .overlay-ph-panel--search,
+  body.overlay-product-hunter .overlay-ph-panel--settings {
+    grid-column: 1;
+  }
+
+  /* Results panel matches the left column height exactly, so the
+     send bar lines up with the Settings card. The extra height is
+     absorbed by the result list — every wrapper down to it flexes. */
+  body.overlay-product-hunter .overlay-ph-panel--results {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.overlay-product-hunter .overlay-ph-panel--results .overlay-ph-panel-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  body.overlay-product-hunter .overlay-ph-panel--results .overlay-ph-panel-body > .result-container,
+  body.overlay-product-hunter .overlay-ph-panel--results .result-container > .textarea-wrapper,
+  body.overlay-product-hunter .overlay-ph-panel--results .result-container > .textarea-wrapper > div,
+  body.overlay-product-hunter .overlay-ph-results-scroll {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  body.overlay-product-hunter .overlay-ph-panel--results .overlay-ph-panel-body > .result-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  body.overlay-product-hunter .overlay-ph-panel--results .result-container > .textarea-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Vendor markup has a plain div between the wrapper and the table */
+  body.overlay-product-hunter .overlay-ph-panel--results .result-container > .textarea-wrapper > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  body.overlay-product-hunter .overlay-ph-results-scroll {
+    flex: 1;
+    max-height: none;
+    min-height: 140px;
+  }
+
+  /* —— Merged center stack (default on launch until welcome dismisses) —— */
+  body.overlay-product-hunter.overlay-ph-panels-merged .overlay-ph-workspace,
+  body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-workspace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: 28px;
+    min-height: calc(100vh - 120px);
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-merged .overlay-ph-panel--settings,
+  body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-panel--settings {
+    display: none !important;
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-merged .overlay-ph-panel--search,
+  body.overlay-product-hunter.overlay-ph-panels-merged .overlay-ph-panel--results,
+  body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-panel--search,
+  body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-panel--results {
+    grid-column: auto;
+    grid-row: auto;
+    width: min(520px, 86vw);
+    max-width: 520px;
+    margin: 0;
+    align-self: center;
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-merged .overlay-ph-panel--search,
+  body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-panel--search {
+    z-index: 2;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 18px 48px rgba(9, 9, 11, 0.18);
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-merged .overlay-ph-panel--results,
+  body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-panel--results {
+    z-index: 1;
+    margin-top: -2px;
+    border-radius: 0 0 14px 14px;
+    max-height: min(360px, 42vh);
+    overflow: hidden;
+    box-shadow: 0 22px 56px rgba(9, 9, 11, 0.2);
+    opacity: 0.92;
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-merged .overlay-ph-panel--results .overlay-ph-panel-body,
+  body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-panel--results .overlay-ph-panel-body {
+    max-height: min(300px, 36vh);
+    overflow: hidden;
+  }
+
+  /* Panel split: grid settles underneath while flyers slide into place */
+  body.overlay-product-hunter.overlay-ph-panels-splitting .overlay-ph-workspace {
+    padding-top: 0;
+    min-height: 0;
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-splitting .overlay-ph-panel--settings {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-splitting .overlay-ph-panel {
+    transition: none !important;
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-splitting .overlay-ph-split-flyer.overlay-ph-panel--search {
+    z-index: 51;
+    box-shadow: 0 18px 48px rgba(9, 9, 11, 0.18);
+  }
+
+  body.overlay-product-hunter.overlay-ph-panels-splitting .overlay-ph-split-flyer.overlay-ph-panel--results {
+    z-index: 50;
+    box-shadow: 0 22px 56px rgba(9, 9, 11, 0.2);
+  }
+}
+
+body.overlay-product-hunter .overlay-ph-split-flyer {
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: top, left, width, height;
+}
+
+/* ============================================================
+   Visual warmth experiment: soft blue background wash + icons.
+   Overrides the flat gray body background and styles the new
+   panel-title icons and header logo added by the overlay JS.
+   To revert the wash, delete this block (icons degrade fine).
+   ============================================================ */
+body.overlay-product-hunter {
+  background:
+    radial-gradient(1100px 480px at 12% -8%, rgba(14, 124, 242, 0.09), transparent 62%),
+    radial-gradient(900px 440px at 88% -12%, rgba(99, 102, 241, 0.08), transparent 62%),
+    linear-gradient(180deg, #edf1fa 0%, #f2f4fa 50%, #f4f5f9 100%);
+  background-attachment: fixed;
+}
+
+body.overlay-product-hunter.overlay-ph-dark {
+  background:
+    radial-gradient(1000px 460px at 14% -10%, rgba(14, 124, 242, 0.14), transparent 60%),
+    radial-gradient(800px 400px at 86% -12%, rgba(99, 102, 241, 0.1), transparent 60%),
+    #050507;
+  background-attachment: fixed;
+}
+
+/* Panels pop a bit more against the tinted page */
+body.overlay-product-hunter .overlay-ph-panel {
+  box-shadow:
+    0 1px 2px rgba(15, 33, 66, 0.05),
+    0 8px 24px -18px rgba(15, 33, 66, 0.25);
+}
+
+/* Panel title icons: plain strokes beside the title — no chip boxes */
+body.overlay-product-hunter .overlay-ph-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  align-self: center;
+  margin-right: 8px;
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter .overlay-ph-title-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Header brand logo chip */
+body.overlay-product-hunter .overlay-ph-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--ds-primary) 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(14, 124, 242, 0.35);
+}
+
+body.overlay-product-hunter .overlay-ph-logo svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================================
+   Alignment pass: consistent rows, no dead gray voids.
+   ============================================================ */
+
+/* Search toolbar: tidy full-width rows —
+   1. Find on Amazon (full width)
+   2. Pause / Resume (equal halves)
+   The term counter sits in the panel header, top right. */
+body.overlay-product-hunter .overlay-ph-search-actions {
+  gap: 10px;
+}
+
+body.overlay-product-hunter .overlay-ph-search-primary {
+  display: contents;
+}
+
+/* Term counter lives in the Search panel header, top right —
+   a quiet chip, no native number-input spinners or clipping */
+body.overlay-product-hunter .overlay-ph-panel-head-actions .overlay-ph-search-count {
+  margin: 0;
+  padding: 3px 10px 3px 4px;
+  font-size: 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: 999px;
+  background: var(--ds-muted);
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-head-actions .overlay-ph-search-count #searchTermPosition {
+  width: 34px;
+  height: 22px;
+  padding: 0 !important;
+  margin: 0;
+  border: 1px solid var(--ds-border);
+  border-radius: 999px;
+  background: var(--ds-card);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 22px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-head-actions .overlay-ph-search-count #searchTermPosition::-webkit-outer-spin-button,
+body.overlay-product-hunter .overlay-ph-panel-head-actions .overlay-ph-search-count #searchTermPosition::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-search-actions #searchTitles {
+  order: 0;
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+body.overlay-product-hunter .overlay-ph-search-actions .overlay-ph-hunt-controls {
+  order: 1;
+  flex: 1 1 100%;
+  display: flex;
+  margin-left: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-search-actions .overlay-ph-hunt-controls-inner,
+body.overlay-product-hunter .overlay-ph-search-actions #pause_resume_buttons.overlay-ph-hunt-controls-inner {
+  display: flex !important;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 8px;
+}
+
+body.overlay-product-hunter .overlay-ph-search-actions .overlay-ph-hunt-control {
+  flex: 1 1 0 !important;
+  height: 36px !important;
+}
+
+/* Pause/Resume are real disabled buttons unless a hunt is running —
+   same muted look as the disabled Send to Bulk Poster button */
+body.overlay-product-hunter button.overlay-ph-hunt-control:disabled,
+body.overlay-product-hunter button.overlay-ph-hunt-control:disabled:hover,
+body.overlay-product-hunter.overlay-ph-hunt-paused #pause_button.overlay-ph-hunt-control:disabled {
+  background: #e5e7eb !important;
+  border-color: #d1d5db !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-search-secondary {
+  order: 2;
+}
+
+/* Results header: one line, never wraps, pill truncates instead */
+body.overlay-product-hunter .overlay-ph-panel--results .overlay-ph-panel-head {
+  flex-wrap: nowrap;
+}
+
+body.overlay-product-hunter .overlay-ph-panel-head-actions {
+  flex: none;
+  white-space: nowrap;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-status-text {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* No results yet: friendly empty state instead of a gray void */
+body.overlay-product-hunter:not(.overlay-ph-has-results) .overlay-ph-results-scroll {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  row-gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 140px;
+  max-height: none;
+  background: transparent;
+  border-style: dashed;
+  position: relative;
+}
+
+body.overlay-product-hunter:not(.overlay-ph-has-results) .overlay-ph-results-scroll::before,
+body.overlay-product-hunter:not(.overlay-ph-has-results) .overlay-ph-results-scroll::after {
+  content: none;
+}
+
+body.overlay-product-hunter .overlay-ph-empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+body.overlay-product-hunter:not(.overlay-ph-has-results):not(.overlay-ph-hunting)
+  .overlay-ph-empty-state {
+  display: flex;
+}
+
+body.overlay-product-hunter .overlay-ph-empty-shrug {
+  display: inline-block;
+  margin: 0 0 2px;
+  padding: 5px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #a1a1aa;
+  background: #f4f4f5;
+  border-radius: 999px;
+}
+
+body.overlay-product-hunter .overlay-ph-empty-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-empty-sub {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-empty-shrug {
+  color: #a1a1aa;
+  background: #3f3f46;
+}
+
+body.overlay-product-hunter.overlay-ph-dark:not(.overlay-ph-has-results) .overlay-ph-results-scroll {
+  background: transparent;
+}
+
+/* Bulk Poster hand-off: slim footer strip flush with the panel bottom,
+   so it sits in the same visual row as the Settings card next to it.
+   Negative margins cancel the panel body padding (16px 20px 20px). */
+body.overlay-product-hunter .overlay-ph-result-cta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 16px -20px -20px;
+  padding: 8px 20px;
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--ds-primary) 22%, var(--ds-border));
+  border-radius: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-result-cta-hint {
+  flex: 1;
+  min-width: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-result-cta #exportResultsToBulk,
+body.overlay-product-hunter .overlay-ph-result-cta .overlay-ph-cta-btn {
+  width: auto;
+  flex: none;
+  height: 36px !important;
+  padding: 0 20px !important;
+}
+
+/* Progress: slim strip, aligned with the cards above it */
+body.overlay-product-hunter .progress-container,
+body.overlay-product-hunter .overlay-ph-progress {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--ph-radius);
+}
+
+body.overlay-product-hunter .progress-container > p {
+  margin: 0 0 8px;
+}
+
+/* Live accent strip along the very top of the header — a calm tonal
+   blue with a light streak that sweeps across every few seconds.
+   Reads as telemetry, not a party banner. Sweeps faster mid-hunt. */
+body.overlay-product-hunter .overlay-ph-header {
+  overflow: hidden;
+}
+
+body.overlay-product-hunter .overlay-ph-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0a5fc4 0%, #0e7cf2 45%, #35a0ff 100%);
+}
+
+body.overlay-product-hunter .overlay-ph-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 100%
+  );
+  transform: translateX(-260px);
+  animation: overlay-ph-sweep 10s ease-in-out infinite;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting .overlay-ph-header::after {
+  animation-duration: 4s;
+}
+
+@keyframes overlay-ph-sweep {
+  0% {
+    transform: translateX(-260px);
+  }
+  60% {
+    transform: translateX(calc(100vw + 40px));
+  }
+  100% {
+    transform: translateX(calc(100vw + 40px));
+  }
+}
+
+/* Still used by the busy Find button */
+@keyframes overlay-ph-livebar {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Hunt kick-off: the Find button pops and while busy its background
+   flows instead of sitting there as a flat block with a spinner */
+body.overlay-product-hunter #searchTitles.is-busy,
+body.overlay-product-hunter #searchTitles.is-busy:hover,
+body.overlay-product-hunter .overlay-ph-find-btn.is-busy {
+  background: linear-gradient(
+    110deg,
+    #0e7cf2 0%,
+    #2563eb 28%,
+    #38bdf8 52%,
+    #2563eb 76%,
+    #0e7cf2 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  border-color: #2563eb !important;
+  animation: overlay-ph-livebar 2.6s linear infinite;
+}
+
+body.overlay-product-hunter .overlay-ph-find-btn.overlay-ph-hunt-kickoff {
+  animation:
+    overlay-ph-kickoff 0.6s cubic-bezier(0.22, 1.4, 0.36, 1),
+    overlay-ph-livebar 2.6s linear infinite;
+}
+
+@keyframes overlay-ph-kickoff {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(14, 124, 242, 0.5);
+  }
+  35% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 22px rgba(14, 124, 242, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-product-hunter .overlay-ph-header::before,
+  body.overlay-product-hunter .overlay-ph-header::after,
+  body.overlay-product-hunter .overlay-ph-find-btn.is-busy,
+  body.overlay-product-hunter .overlay-ph-find-btn.overlay-ph-hunt-kickoff,
+  body.overlay-product-hunter .overlay-ph-footer-dot::after,
+  body.overlay-product-hunter #searchTitles,
+  body.overlay-product-hunter #searchTitles::after {
+    animation: none;
+  }
+}
+
+/* Idle Find button taps its fingers: mostly still, then a quick
+   "ba-dum" double beat with a ring rippling off it, then rest.
+   Only when active (has keywords / unlocked) — never while muted. */
+body.overlay-product-hunter:not(.overlay-ph-hunt-paused):not(.overlay-ph-has-results).overlay-ph-has-keywords.overlay-ph-keywords-unlocked
+  #searchTitles:not(.is-busy):not(.is-paused-wait):not(.is-muted):not(:hover):not(:active) {
+  animation:
+    overlay-ph-btn-tap 4.4s ease-in-out infinite,
+    overlay-ph-btn-radar 4.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* The double beat: rest… tap, tap… rest */
+@keyframes overlay-ph-btn-tap {
+  0%,
+  58% {
+    transform: scale(1);
+  }
+  63% {
+    transform: scale(1.025);
+  }
+  68% {
+    transform: scale(0.997);
+  }
+  73% {
+    transform: scale(1.015);
+  }
+  80%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Ring ripples out on the beat */
+@keyframes overlay-ph-btn-radar {
+  0%,
+  58% {
+    box-shadow:
+      0 2px 8px rgba(14, 124, 242, 0.28),
+      0 0 0 0 rgba(14, 124, 242, 0.32);
+  }
+  63% {
+    box-shadow:
+      0 4px 14px rgba(14, 124, 242, 0.38),
+      0 0 0 3px rgba(14, 124, 242, 0.18);
+  }
+  92%,
+  100% {
+    box-shadow:
+      0 2px 8px rgba(14, 124, 242, 0.28),
+      0 0 0 15px rgba(14, 124, 242, 0);
+  }
+}
+
+/* Interaction: smooth and understated — a calm shadow deepen on
+   hover, a gentle settle on press. No bouncing. */
+body.overlay-product-hunter #searchTitles {
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease,
+    border-color 0.28s ease;
+}
+
+body.overlay-product-hunter #searchTitles:hover:not(.is-busy):not(:disabled) {
+  box-shadow: 0 6px 18px rgba(14, 124, 242, 0.32);
+}
+
+body.overlay-product-hunter #searchTitles:active:not(.is-busy):not(:disabled) {
+  transform: scale(0.985);
+  transition-duration: 0.1s;
+}
+
+/* —— Boot splash —— */
+#overlay-ph-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #edf1fa 0%, #f4f5f9 100%);
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+#overlay-ph-splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#overlay-ph-splash .overlay-ph-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+#overlay-ph-splash .overlay-ph-splash-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0e7cf2 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(14, 124, 242, 0.35);
+}
+
+#overlay-ph-splash .overlay-ph-splash-logo svg {
+  width: 26px;
+  height: 26px;
+}
+
+#overlay-ph-splash .overlay-ph-splash-spinner {
+  color: #0e7cf2;
+}
+
+#overlay-ph-splash .overlay-ph-splash-spinner .overlay-ph-spinner-svg {
+  width: 22px;
+  height: 22px;
+}
+
+#overlay-ph-splash .overlay-ph-splash-label {
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ds-muted-fg);
+}
+
+/* —— Page reveal: everything rises into place after the splash —— */
+body.overlay-ph-preveal .overlay-ph-header,
+body.overlay-ph-preveal .overlay-ph-panel,
+body.overlay-ph-preveal .overlay-ph-footer {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+body.overlay-ph-reveal .overlay-ph-header,
+body.overlay-ph-reveal .overlay-ph-panel,
+body.overlay-ph-reveal .overlay-ph-footer {
+  transition:
+    opacity 0.55s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.overlay-ph-reveal .overlay-ph-header {
+  transition-delay: 0ms;
+}
+
+body.overlay-ph-reveal .overlay-ph-panel--search {
+  transition-delay: 100ms;
+}
+
+body.overlay-ph-reveal .overlay-ph-panel--results {
+  transition-delay: 200ms;
+}
+
+body.overlay-ph-reveal .overlay-ph-panel--settings {
+  transition-delay: 290ms;
+}
+
+body.overlay-ph-reveal .overlay-ph-footer {
+  transition-delay: 380ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-ph-preveal .overlay-ph-header,
+  body.overlay-ph-preveal .overlay-ph-panel,
+  body.overlay-ph-preveal .overlay-ph-footer {
+    opacity: 1;
+    transform: none;
+  }
+
+  body.overlay-ph-reveal .overlay-ph-header,
+  body.overlay-ph-reveal .overlay-ph-panel,
+  body.overlay-ph-reveal .overlay-ph-footer {
+    transition: none;
+  }
+}
+
+/* —— Bottom status bar —— */
+body.overlay-product-hunter {
+  padding-bottom: 64px;
+}
+
+body.overlay-product-hunter .overlay-ph-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 42px;
+  padding: 0 18px;
+  background: color-mix(in srgb, var(--ds-card) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--ds-border);
+  font-family: var(--ds-font-sans);
+  font-size: 12px;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-logo {
+  display: inline-flex;
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter .overlay-ph-footer-logo svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-name {
+  font-weight: 700;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-footer-product::before {
+  content: "/";
+  margin-right: 7px;
+  color: var(--ds-border);
+}
+
+body.overlay-product-hunter .overlay-ph-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10b981;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: overlay-ph-footer-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes overlay-ph-footer-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+body.overlay-product-hunter.overlay-ph-hunting .overlay-ph-footer-dot {
+  background: #0e7cf2;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-status-busy {
+  display: none;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting .overlay-ph-footer-status-busy {
+  display: inline;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting .overlay-ph-footer-status-idle {
+  display: none;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-version {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Discord mark inside Community links */
+body.overlay-product-hunter .overlay-ph-discord-icon {
+  display: inline-flex;
+  flex: none;
+  margin-right: 7px;
+  color: #5865f2;
+}
+
+body.overlay-product-hunter .overlay-ph-discord-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Help drawer size is handled in help-drawer.css (undo page zoom) */
+body.overlay-product-hunter .overlay-hd-more {
+  height: auto !important;
+  padding: 11px 14px !important;
+  border: 1px dashed color-mix(in srgb, var(--ds-primary) 40%, var(--ds-border)) !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--ds-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+
+body.overlay-product-hunter .overlay-hd-more:hover {
+  background: color-mix(in srgb, var(--ds-primary) 6%, transparent) !important;
+  border-color: var(--ds-primary) !important;
+}
+
+body.overlay-product-hunter .overlay-hd-close {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: 8px !important;
+  background: var(--ds-card) !important;
+  color: var(--ds-muted-fg) !important;
+}
+
+body.overlay-product-hunter .overlay-hd-close:hover {
+  background: var(--ds-card) !important;
+  border-color: #d4d4d8 !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-product-hunter .overlay-hd-discord-back {
+  height: auto !important;
+  padding: 6px 10px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ds-muted-fg) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+body.overlay-product-hunter .overlay-hd-discord-back:hover {
+  background: transparent !important;
+  color: var(--ds-fg) !important;
+}
+
+/* —— Help guy docked onto the footer (bottom right corner) —— */
+body.overlay-product-hunter #overlay-hd-handle {
+  top: auto;
+  bottom: 42px;
+  right: 18px;
+  transform: none;
+  padding: 9px 12px 7px;
+  border: 1px solid var(--ds-border);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -4px 16px rgba(9, 9, 11, 0.08);
+}
+
+body.overlay-product-hunter #overlay-hd-handle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 -6px 20px rgba(14, 124, 242, 0.18);
+}
+
+body.overlay-product-hunter #overlay-hd-root.is-open #overlay-hd-handle {
+  transform: translateY(calc(100% + 46px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Typewriter cursor on the send-bar hint */
+body.overlay-product-hunter .overlay-ph-typewriter::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: overlay-ph-caret 1.05s steps(1) infinite;
+}
+
+@keyframes overlay-ph-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Two-column mode: the empty box must never force the Results panel
+   taller than the left column — the grid stretch sets its real height */
+@media (min-width: 900px) {
+  body.overlay-product-hunter:not(.overlay-ph-has-results) .overlay-ph-results-scroll {
+    min-height: 90px;
+  }
+
+  body.overlay-product-hunter .overlay-ph-results-scroll {
+    min-height: 90px;
+  }
+}
+
+/* —— Settings as a product surface —— */
+
+body.overlay-product-hunter .overlay-ph-settings-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter .overlay-ph-settings-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-summary-label {
+  flex: 1;
+  min-width: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-badge {
+  flex: none;
+  padding: 2px 8px;
+  margin-right: 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 30%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-primary) 8%, var(--ds-card));
+  color: var(--ds-primary);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Focus-only inline explanation — appears when a control inside is focused */
+body.overlay-product-hunter .overlay-ph-focus-hint {
+  display: none;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--ph-radius);
+  background: color-mix(in srgb, var(--ds-primary) 6%, var(--ds-card));
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 16%, var(--ds-border));
+  color: var(--ds-muted-fg);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+body.overlay-product-hunter .overlay-ph-settings-section-body:focus-within .overlay-ph-focus-hint {
+  display: block;
+}
+
+/* Preferences rows */
+body.overlay-product-hunter .overlay-ph-pref-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body.overlay-product-hunter .overlay-ph-pref-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-density-seg {
+  display: inline-flex;
+  border: 1px solid var(--ds-border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ds-muted);
+}
+
+body.overlay-product-hunter .overlay-ph-density-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-muted-fg);
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-density-btn.is-active {
+  background: var(--ds-primary);
+  color: #fff;
+}
+
+body.overlay-product-hunter .overlay-ph-pref-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-fg);
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-pref-check input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+}
+
+/* Compact density: tighter panels and rows */
+body.overlay-product-hunter.overlay-ph-compact .overlay-ph-panel-body {
+  padding: 10px 14px 14px;
+}
+
+body.overlay-product-hunter.overlay-ph-compact .overlay-ph-panel-head {
+  padding: 10px 14px;
+}
+
+body.overlay-product-hunter.overlay-ph-compact .overlay-ph-settings-summary {
+  padding: 9px 12px;
+}
+
+body.overlay-product-hunter.overlay-ph-compact .overlay-ph-settings-section-body {
+  padding: 9px 12px 11px;
+  gap: 7px;
+}
+
+body.overlay-product-hunter.overlay-ph-compact .overlay-ph-result-card td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+body.overlay-product-hunter.overlay-ph-compact textarea#searchTerms {
+  min-height: 110px;
+  height: 110px !important;
+}
+
+/* —— Trust: block-list chip + audit strip —— */
+
+/* Slim reassurance strip at the top of the Search panel body */
+body.overlay-product-hunter .overlay-ph-block-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #16a34a 22%, var(--ds-border));
+  background: color-mix(in srgb, #16a34a 7%, var(--ds-card));
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+body.overlay-product-hunter .overlay-ph-block-chip::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #16a34a;
+}
+
+/* Quiet telemetry in the Results header row, next to the count */
+body.overlay-product-hunter .overlay-ph-audit {
+  color: var(--ds-muted-fg);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* —— Hunt live feed —— */
+
+/* Lives inside the results box, above the incoming products */
+/* Floating live-feed popup, bottom right, above the footer */
+body.overlay-product-hunter .overlay-ph-hunt-feed {
+  position: fixed;
+  right: 16px;
+  bottom: 64px;
+  z-index: 2147483000;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 18%, var(--ds-border));
+  background: color-mix(in srgb, #ffffff 94%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(9, 9, 11, 0.14);
+}
+
+body.overlay-product-hunter.overlay-ph-hunting
+  .overlay-ph-hunt-feed:has(.overlay-ph-hunt-feed-item) {
+  display: flex;
+  animation: overlay-ph-feed-pop 0.25s ease both;
+}
+
+@keyframes overlay-ph-feed-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-pulse {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ds-primary);
+  animation: overlay-ph-feed-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes overlay-ph-feed-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* While hunting, the feed replaces the "No products yet" placeholder */
+body.overlay-product-hunter.overlay-ph-hunting:not(.overlay-ph-has-results)
+  .overlay-ph-results-scroll {
+  display: block;
+}
+
+body.overlay-product-hunter.overlay-ph-hunting:not(.overlay-ph-has-results)
+  .overlay-ph-empty-state {
+  display: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ds-muted-fg);
+  animation: overlay-ph-feed-in 0.3s ease both;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-item:first-child {
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-item.is-found .overlay-ph-hunt-feed-dot {
+  background: #16a34a;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-item.is-skip .overlay-ph-hunt-feed-dot {
+  background: #d97706;
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-item.is-term .overlay-ph-hunt-feed-dot {
+  background: var(--ds-primary);
+}
+
+body.overlay-product-hunter .overlay-ph-hunt-feed-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes overlay-ph-feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* —— Smart pause suggestion —— */
+
+body.overlay-product-hunter .overlay-ph-pause-suggest {
+  position: fixed;
+  right: 18px;
+  bottom: 64px;
+  z-index: 9900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  padding: 10px 12px 10px 14px;
+  border-radius: var(--ph-radius-lg);
+  border: 1px solid color-mix(in srgb, #d97706 34%, var(--ds-border));
+  background: var(--ds-card);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-pause-suggest.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+body.overlay-product-hunter .overlay-ph-pause-suggest-text {
+  font-size: 12.5px;
+  color: var(--ds-fg);
+  line-height: 1.4;
+}
+
+body.overlay-product-hunter .overlay-ph-pause-suggest-btn {
+  flex: none;
+  border: none;
+  border-radius: var(--ph-radius);
+  background: #d97706;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-pause-suggest-btn:hover {
+  background: #b45309;
+}
+
+body.overlay-product-hunter .overlay-ph-pause-suggest-dismiss {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--ds-muted-fg);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+/* —— Best of this hunt —— */
+
+/* Sits at the top of the results box, scrolling with the products */
+body.overlay-product-hunter .overlay-ph-best {
+  margin: 8px;
+  padding: 12px 14px;
+  border-radius: var(--ph-radius);
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 22%, var(--ds-border));
+  background: var(--ds-card);
+}
+
+body.overlay-product-hunter .overlay-ph-best-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+body.overlay-product-hunter .overlay-ph-best-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter .overlay-ph-best-dismiss {
+  border: none;
+  background: transparent;
+  color: var(--ds-muted-fg);
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-best-list {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+body.overlay-product-hunter .overlay-ph-best-item {
+  font-size: 12.5px;
+  color: var(--ds-fg);
+  line-height: 1.4;
+}
+
+body.overlay-product-hunter .overlay-ph-best-name {
+  font-weight: 500;
+}
+
+body.overlay-product-hunter .overlay-ph-best-meta {
+  margin-left: 8px;
+  color: var(--ds-muted-fg);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— Keyboard shortcuts sheet + footer trigger —— */
+
+body.overlay-product-hunter .overlay-ph-footer-keys {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-card);
+  color: var(--ds-muted-fg);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.overlay-product-hunter .overlay-ph-footer-keys:hover {
+  color: var(--ds-primary);
+  border-color: color-mix(in srgb, var(--ds-primary) 40%, var(--ds-border));
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 12, 20, 0.42);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts.is-visible {
+  opacity: 1;
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts.is-leaving {
+  opacity: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts-card {
+  width: min(380px, calc(100vw - 40px));
+  padding: 20px 22px 16px;
+  border-radius: var(--ph-radius-lg);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-card);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.28);
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts-list {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 9px 12px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts-list dt,
+body.overlay-product-hunter .overlay-ph-shortcuts-list dd {
+  margin: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts-list dd {
+  font-size: 13px;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid var(--ds-border);
+  border-bottom-width: 2px;
+  background: var(--ds-muted);
+  color: var(--ds-fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.overlay-product-hunter .overlay-ph-shortcuts-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ds-muted-fg);
+}
+
+/* —— Send preview + transfer button states —— */
+
+body.overlay-product-hunter .overlay-ph-send-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 12, 20, 0.42);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview.is-visible {
+  opacity: 1;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview.is-leaving {
+  opacity: 0;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-card {
+  width: min(440px, calc(100vw - 40px));
+  padding: 20px 22px;
+  border-radius: var(--ph-radius-lg);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-card);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.28);
+  transform: translateY(6px) scale(0.99);
+  transition: transform 0.2s ease;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview.is-visible .overlay-ph-send-preview-card {
+  transform: none;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-copy {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-list li {
+  padding: 7px 10px;
+  border-radius: var(--ph-radius);
+  border: 1px solid var(--ds-border);
+  background: color-mix(in srgb, var(--ds-muted) 55%, var(--ds-card));
+  font-size: 12.5px;
+  color: var(--ds-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-list li.overlay-ph-send-preview-more {
+  border-style: dashed;
+  color: var(--ds-muted-fg);
+  text-align: center;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-cancel {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ph-radius);
+  background: var(--ds-card);
+  color: var(--ds-muted-fg);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-cancel:hover {
+  color: var(--ds-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-confirm {
+  border: none;
+  border-radius: var(--ph-radius);
+  background: var(--ds-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+body.overlay-product-hunter .overlay-ph-send-preview-confirm:hover {
+  filter: brightness(1.08);
+}
+
+/* Transfer progress on the CTA button */
+body.overlay-product-hunter #exportResultsToBulk.is-preparing {
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+body.overlay-product-hunter #exportResultsToBulk.is-sent {
+  background: #16a34a !important;
+  border-color: #15803d !important;
+  color: #fff !important;
+  pointer-events: none;
+}
+
+/* Open Bulk Poster from the sent banner */
+body.overlay-product-hunter .overlay-ph-transfer-sent-open {
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 45%, var(--ds-border));
+  border-radius: var(--ph-radius);
+  background: var(--ds-card);
+  color: var(--ds-primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body.overlay-product-hunter .overlay-ph-transfer-sent-open:hover {
+  background: color-mix(in srgb, var(--ds-primary) 8%, var(--ds-card));
+}
+
+/* —— Keywords paste gate (matches Bulk Poster first-run unlock) —— */
+body.overlay-product-hunter .overlay-ph-keywords-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 0 12px;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-zone {
+  display: none;
+  position: relative;
+  z-index: 3;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+  padding: 28px 24px;
+  text-align: center;
+  cursor: pointer;
+  /* Neutral while welcome is up; blue accents after modal closes */
+  border: 2px dashed #d4d4d8;
+  border-radius: 12px;
+  background:
+    radial-gradient(520px 180px at 50% 0%, rgba(24, 24, 27, 0.04), transparent 70%),
+    #fafafa;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  isolation: isolate;
+}
+
+body.overlay-product-hunter:not(.overlay-ph-welcome-open):not(.overlay-ph-keywords-unlocked)
+  .overlay-ph-keywords-zone {
+  border-color: color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+  background:
+    radial-gradient(520px 180px at 50% 0%, color-mix(in srgb, var(--ds-primary) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--ds-primary) 4%, var(--ds-card));
+}
+
+body.overlay-product-hunter:not(.overlay-ph-welcome-open) .overlay-ph-keywords-zone-icon {
+  color: var(--ds-primary);
+}
+
+body.overlay-product-hunter:not(.overlay-ph-keywords-unlocked):not(.overlay-ph-keywords-unlocking)
+  .overlay-ph-keywords-zone {
+  display: flex;
+}
+
+body.overlay-product-hunter:not(.overlay-ph-keywords-unlocked):not(.overlay-ph-keywords-unlocking)
+  .overlay-ph-keywords-wrap,
+body.overlay-product-hunter:not(.overlay-ph-keywords-unlocked):not(.overlay-ph-keywords-unlocking)
+  textarea#searchTerms {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+/* Gate doors — solid panels that slide apart; field stays hidden until they open */
+body.overlay-product-hunter.overlay-ph-keywords-unlocking .overlay-ph-keywords-main {
+  overflow: hidden !important;
+  min-height: 148px;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-gates {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  pointer-events: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-gate {
+  flex: 1 1 50%;
+  /* Fully opaque — no see-through ghost of the field */
+  background:
+    linear-gradient(
+      180deg,
+      #f4f7fc 0%,
+      #eef3fa 55%,
+      #e8eef7 100%
+    );
+  border: 2px dashed color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+  box-shadow: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-gate.is-left {
+  border-radius: 10px 0 0 10px;
+  border-right-width: 0;
+  transform-origin: left center;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-gate.is-right {
+  border-radius: 0 10px 10px 0;
+  border-left-width: 0;
+  transform-origin: right center;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocking .overlay-ph-keywords-gates {
+  display: flex;
+}
+
+/* Zone gone for the unlock — doors alone cover the hole */
+body.overlay-product-hunter.overlay-ph-keywords-unlocking .overlay-ph-keywords-zone {
+  display: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocking .overlay-ph-keywords-wrap {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  min-height: 148px;
+  visibility: visible !important;
+}
+
+/* Field sits under doors but stays invisible until doors start parting */
+body.overlay-product-hunter.overlay-ph-keywords-unlocking textarea#searchTerms {
+  min-height: 148px;
+  height: 148px !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  clip: auto !important;
+  position: relative !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ph-radius) !important;
+  background: var(--ds-card) !important;
+  transition: opacity 0.2s ease 0.28s, visibility 0s linear 0.28s;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocking.overlay-ph-keywords-gates-open
+  textarea#searchTerms {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocking.overlay-ph-keywords-gates-open
+  .overlay-ph-keywords-gate.is-left {
+  transform: translateX(-105%);
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocking.overlay-ph-keywords-gates-open
+  .overlay-ph-keywords-gate.is-right {
+  transform: translateX(105%);
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocked .overlay-ph-keywords-gates {
+  display: none;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocked .overlay-ph-keywords-zone {
+  display: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocked .overlay-ph-keywords-wrap {
+  position: relative;
+  margin: 0;
+  visibility: visible !important;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocked textarea#searchTerms {
+  min-height: 148px;
+  height: 148px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  clip: auto !important;
+  position: relative !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ph-radius) !important;
+  background: var(--ds-card) !important;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-zone-icon {
+  width: 48px;
+  height: 48px;
+  color: #52525b;
+  opacity: 0.92;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-zone-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-zone-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
+  line-height: 1.2;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-zone-sub {
+  margin: 0;
+  max-width: 340px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-zone-actions {
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-clip {
+  height: 44px !important;
+  padding: 0 20px !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  color: #fff !important;
+  background: #0e7cf2 !important;
+  border: 1px solid #0c6fd9 !important;
+  border-radius: 10px !important;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-keywords-clip:hover {
+  background: #0c6fd9 !important;
+  border-color: #0a5fc4 !important;
+  color: #fff !important;
+}
+
+/* Welcome modal open: Paste is muted gray and impossible to click */
+body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-keywords-clip,
+body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-keywords-clip:hover,
+body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-keywords-clip:active,
+body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-keywords-clip:disabled,
+body.overlay-product-hunter .overlay-ph-keywords-clip.is-muted,
+body.overlay-product-hunter .overlay-ph-keywords-clip.is-muted:hover,
+body.overlay-product-hunter .overlay-ph-keywords-clip:disabled {
+  color: #71717a !important;
+  background: #e4e4e7 !important;
+  border-color: #d4d4d8 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-welcome-open .overlay-ph-keywords-zone {
+  pointer-events: none;
+  cursor: default;
+}
+
+body.overlay-product-hunter.overlay-ph-dark.overlay-ph-welcome-open .overlay-ph-keywords-clip,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-keywords-clip.is-muted,
+body.overlay-product-hunter.overlay-ph-dark .overlay-ph-keywords-clip:disabled {
+  color: #a1a1aa !important;
+  background: #3f3f46 !important;
+  border-color: #52525b !important;
+}
+
+/* Locked: compact — no toolbar slot. Pre-unlock + door anim lock height in JS. */
+body.overlay-product-hunter:not(.overlay-ph-keywords-unlocked):not(.overlay-ph-keywords-unlocking)
+  .overlay-ph-search-actions:not(.overlay-ph-search-actions-preunlock),
+body.overlay-product-hunter.overlay-ph-keywords-locked:not(.overlay-ph-keywords-unlocking)
+  .overlay-ph-search-actions:not(.overlay-ph-search-actions-preunlock) {
+  display: none !important;
+}
+
+body.overlay-product-hunter .overlay-ph-search-actions.overlay-ph-search-actions-preunlock,
+body.overlay-product-hunter.overlay-ph-keywords-unlocking .overlay-ph-search-actions {
+  display: flex !important;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.overlay-product-hunter.overlay-ph-keywords-unlocked .overlay-ph-search-actions {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Find muted until keywords exist (after gate closes) */
+body.overlay-product-hunter #searchTitles.is-muted,
+body.overlay-product-hunter #searchTitles.is-muted:hover,
+body.overlay-product-hunter #searchTitles.is-muted:active,
+body.overlay-product-hunter #searchTitles.is-muted:focus,
+body.overlay-product-hunter #searchTitles.is-muted:disabled,
+body.overlay-product-hunter:not(.overlay-ph-has-keywords) #searchTitles,
+body.overlay-product-hunter:not(.overlay-ph-has-keywords) #searchTitles:hover,
+body.overlay-product-hunter:not(.overlay-ph-has-keywords) #searchTitles:active,
+body.overlay-product-hunter:not(.overlay-ph-has-keywords) #searchTitles:disabled {
+  color: #71717a !important;
+  background: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  animation: none !important;
+  pointer-events: none !important;
+  filter: grayscale(1) !important;
+}
+
+body.overlay-product-hunter #searchTitles.is-muted::after,
+body.overlay-product-hunter:not(.overlay-ph-has-keywords) #searchTitles::after {
+  display: none !important;
+  animation: none !important;
+  content: none !important;
+}
+
+body.overlay-product-hunter.overlay-ph-dark #searchTitles.is-muted,
+body.overlay-product-hunter.overlay-ph-dark:not(.overlay-ph-has-keywords) #searchTitles {
+  color: #a1a1aa !important;
+  background: #27272a !important;
+  border-color: #3f3f46 !important;
+  filter: grayscale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-product-hunter .overlay-ph-keywords-gate,
+  body.overlay-product-hunter .overlay-ph-keywords-zone {
+    transition: none !important;
+  }
+}

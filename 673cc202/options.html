@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Options</title>
+  <link rel="stylesheet" href="446a9a30.css">
+</head>
+<body>
+  <h1>Extension Options</h1>
+
+  <!-- Listing Speed (top — game-changing opt-in) -->
+  <section id="listing-speed-settings">
+    <fieldset style="border: 2px solid #2e7d32; background: #f3fbf4;">
+      <legend style="color: #2e7d32; font-weight: 600;">⚡ Listing Speed</legend>
+      <div>
+        <input type="checkbox" id="fastListingEnabled">
+        <label for="fastListingEnabled"><strong>Increase Listing Speed 8x (beta)</strong></label>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 12px; color: #555; max-width: 540px;">
+        Lists items up to 8x faster by writing each field straight to eBay's draft instead of filling the
+        form box-by-box. The finished listing still loads for you to review before you submit. Beta —
+        if a listing ever looks off, turn this off and re-list the normal way.
+      </p>
+    </fieldset>
+  </section>
+
+  <!-- General Settings -->
+  <section id="general-settings">
+    <fieldset>
+      <legend>General Settings</legend>
+      <div>
+        <input type="checkbox" id="is-international">
+        <label for="is-international">Is International</label>
+      </div>
+      <div>
+        <input type="checkbox" id="doesUserHaveEbaySubscription" checked="">
+        <label for="doesUserHaveEbaySubscription">Does User Have eBay Subscription</label>
+      </div>
+      <div>
+        <input type="checkbox" id="isUserTaxExempt" checked="">
+        <label for="isUserTaxExempt">Is User Tax Exempt</label>
+      </div>
+      <div>
+        <input type="checkbox" id="allowInsertionFeeAutoSubmit">
+        <label for="allowInsertionFeeAutoSubmit">Allow automatic listing when eBay shows insertion fees above 0</label>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- Item Location Settings -->
+  <section id="item-location-settings">
+    <fieldset>
+      <legend>Item Location Settings</legend>
+      <div>
+        <input type="checkbox" id="forceItemLocationSwitch" checked="">
+        <label for="forceItemLocationSwitch">Force Item Location</label>
+      </div>
+      <div>
+        <label for="itemLocation">Item Location</label>
+        <input type="text" id="itemLocation" placeholder="49132">
+      </div>
+      <div>
+        <label for="itemLocationCountry">Item Location Country</label>
+        <select id="itemLocationCountry">
+          <option value="" disabled="" selected="">Select a country</option>
+          <option value="US">US</option>
+          <option value="UK">UK</option>
+          <option value="CA">CA</option>
+          <option value="AU">AU</option>
+          <option value="DE">DE</option>
+          <option value="FR">FR</option>
+          <option value="IT">IT</option>
+          <option value="ES">ES</option>
+          <option value="NL">NL</option>
+          <option value="BE">BE</option>
+          <option value="CH">CH</option>
+        </select>
+      </div>
+      <div>
+        <label for="itemLocationCityState">Item Location City, State</label>
+        <input type="text" id="itemLocationCityState" placeholder="Enter state: Kentwood, MI">
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- Return Policy Settings -->
+  <section id="return-policy-settings">
+    <fieldset>
+      <legend>Return Policy Settings</legend>
+      <div>
+        <input type="checkbox" id="forceReturnPolicySwitch" checked="">
+        <label for="forceReturnPolicySwitch">Force Return Policy</label>
+      </div>
+      <div>
+        <label for="returnPolicyId">Return Policy ID</label>
+        <input type="number" id="returnPolicyId" placeholder="Enter return policy ID">
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- Listing Settings -->
+  <section id="listing-settings">
+    <fieldset>
+      <legend>Image Listing Settings</legend>
+
+      <div>
+        <input type="checkbox" id="onlyListOnePicture">
+        <label for="onlyListOnePicture">Only List One Picture on Ebay</label>
+      </div>
+
+      <div>
+        <input type="checkbox" id="useAIGeneratedImage">
+        <label for="useAIGeneratedImage">Use AI Generated Image In Bulk Lister</label>
+      </div>
+    </fieldset>
+
+    <br>
+
+    <fieldset style="display: block;">
+      <legend>AI Image Generator</legend>
+      <p style="margin: 6px 0 0; font-size: 12px; color: #555; max-width: 540px;">
+        Creates a better-looking product photo for your listings.
+      </p>
+      <div>
+        <input type="checkbox" id="useCustomImagePrompt">
+        <label for="useCustomImagePrompt">Show the AI Image tool on product pages</label>
+      </div>
+      <div>
+        <label for="geminiApiKey">Gemini API Key (needed for AI images)</label>
+        <input type="password" id="geminiApiKey" placeholder="Paste your Gemini API key">
+      </div>
+      <div>
+        <label for="imageEndpoint">Which AI creates your images</label>
+        <select id="imageEndpoint">
+          <option value="">Nano Banana 2 (default)</option>
+          <option value="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent">Gemini 3.1 Flash-Lite Image</option>
+        </select>
+      </div>
+      <div>
+        <label for="customImageEndpoint">Advanced: custom endpoint URL (leave empty unless you know you need this)</label>
+        <input type="text" id="customImageEndpoint" placeholder="https://...:generateContent">
+      </div>
+      <div>
+        <label for="universalImagePrompt">AI Image Instructions (tell the AI how your photos should look)</label>
+        <textarea id="universalImagePrompt" placeholder="Example: Make this look like a real customer photo">Make this look like a real customer review photo on Amazon or a Facebook Marketplace listing</textarea>
+      </div>
+    </fieldset>
+
+  
+
+
+  </section>
+
+  <!-- Gmail Monitor Options -->
+  <section id="gmail-monitor-options" style="display: none;">
+    <fieldset>
+      <legend>Gmail Monitor Options</legend>
+    </fieldset>
+  </section>
+
+  <!-- Remove Words From Listing -->
+  <section id="remove-words" style="display: none;">
+    <fieldset>
+      <legend>Remove Words From Listing</legend>
+      <div>
+        <input type="checkbox" id="removeWordsFromListingSwitch">
+        <label for="removeWordsFromListingSwitch">Remove Words From Listing</label>
+      </div>
+      <div>
+        <label for="wordsToRemove">Words to Remove</label>
+        <textarea id="wordsToRemove" placeholder="Enter words to remove from listing"></textarea>
+        <button id="resetWords" type="button">Reset to Default</button>
+      </div>
+    </fieldset>
+  </section>
+
+
+  <!-- //description prompt text area + check box to use custom description prompt -->
+  <section id="description-settings">
+    <fieldset>
+      <legend>Custom Description Prompt</legend>
+      <div>
+        <input type="checkbox" id="useCustomDescriptionPrompt">
+        <label for="useCustomDescriptionPrompt">Use Custom Description Prompt</label>
+      </div>
+      <div>
+        <label for="descriptionPrompt">Description Prompt</label>
+        <textarea id="descriptionPrompt" placeholder="Enter custom description prompt">You are an expert copywriter. Turn the user’s text into an appealing product description. Keep it concise and professional.</textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Default Description Settings</legend>
+      <div>
+        <input type="checkbox" id="removeSectionsFromDescriptionTemplate">
+        <label for="removeSectionsFromDescriptionTemplate">Remove Shipping/Return/Payment/Feedback /Contact Us Sections</label>
+      </div>
+
+      <div>
+        <input type="checkbox" id="disableThankYouMessage">
+        <label for="disableThankYouMessage">Disable Thank You Message</label>
+      </div>
+
+
+    </fieldset>
+
+
+    <br>
+
+    <!-- //add field to use "custom_description" and then a button that opens the description template builder -->
+    <fieldset style="display: none;">
+      <legend>Custom Description Template</legend>
+      <div class="description-template">
+        <input type="checkbox" id="useCustomDescriptionTemplate">
+        <label for="useCustomDescriptionTemplate">Use Custom Description Template</label>
+        <button id="openDescriptionTemplateBuilder">Open Description Template Builder</button>
+      </div>
+  
+    </fieldset>
+
+
+   
+  </section>
+
+
+  <section id="title-settings">
+    <fieldset>
+      <legend>Custom Title Generator</legend>
+      <div>
+        <input type="checkbox" id="useCustomTitleGenerator">
+        <label for="useCustomTitleGenerator">Use Custom Title Generator</label>
+      </div>
+      <div>
+        <label for="custom_title_prompt">Title Prompt</label>
+        <textarea id="custom_title_prompt" placeholder="Enter custom title prompt">You are an expert copywriter. Turn the user’s text into an appealing product title. Keep it concise and professional.</textarea>
+      </div>
+    </fieldset>
+
+    </section>
+
+  <section id="order-settings">
+    <fieldset>
+      <legend>Order Settings</legend>
+      <div>
+        <input type="checkbox" id="autoDisplayAddress">
+        <label for="autoDisplayAddress">Automatically Display Address Beside Orders</label>
+      </div>
+    </fieldset>
+
+
+
+      <div>
+        <label for="amazonEmail">Amazon Email</label>
+        <input type="email" id="amazonEmail" placeholder="Enter Amazon email">
+      </div>
+
+      <div>
+        <input type="checkbox" id="useCustomAmazonPhoneNumber">
+        <label for="useCustomAmazonPhoneNumber">Use Custom Amazon Phone Number</label>
+      </div>
+
+      <div>
+        <label for="customAmazonPhoneNumber">Amazon Phone Number</label>
+        <input type="text" id="customAmazonPhoneNumber" placeholder="Enter Phone Number To Use On Amazon">
+      </div>
+
+
+      <div>
+        <input type="checkbox" id="useCustomEtaMessagePrompt">
+        <label for="useCustomEtaMessagePrompt">Use Custom ETA Message Prompt</label>
+      </div>
+
+      <div>
+        <label for="customEtaMessagePrompt">Custom ETA Message Prompt</label>
+        <textarea id="customEtaMessagePrompt" placeholder="Enter custom ETA message prompt">You are an expert customer service representative. Create a polite and professional message to inform the customer about the estimated delivery time of their order. Ensure the message is clear, concise, and reassuring, providing any necessary details about the delivery process.</textarea>
+      </div>
+
+      <div>
+        <button id="testEtaMessageButton">Generate for Jennifer – LED Magnifier (Tomorrow)</button>
+        <div id="testEtaMessageResult"></div>
+      </div>
+
+
+      <div>
+        <input type="checkbox" id="useCustomNoteTemplate">
+        <label for="useCustomNoteTemplate">Use Custom Note Template</label>
+      </div>
+
+      <div>
+        <label for="customNoteTemplate">Custom Note Template</label>
+        <textarea id="customNoteTemplate" placeholder="SS {{amazonEmail}} - Amazon#{{amazonOrderNumber}} - ETA: {{eta}} - {{date}} {{agent}}">        </textarea>
+      </div>
+
+      <div>
+        <label for="whichAmazonAddressToEdit">Which Amazon Address to Edit?</label>
+        <select id="whichAmazonAddressToEdit">
+          <option value="2">2nd Address</option>
+          <option value="3">3rd Address</option>
+          <option value="4">4th Address</option>
+        </select>
+      </div>
+
+
+   
+  </section>
+
+
+  <section id="amazon-item-settings">
+    <fieldset>
+      <legend>Amazon Item Settings</legend>
+      <div>
+        <label for="maxExtendedDeliveryDays">Max Extended Delivery Days</label>
+        <input type="number" id="maxExtendedDeliveryDays" placeholder="Enter max extended delivery days">
+      </div>
+    </fieldset>
+  </section>
+
+  <section id="listing-options-settings">
+    <fieldset>
+      <legend>Listing Options Settings</legend>
+      <div>
+        <input type="checkbox" id="useVATOnListing">
+        <label for="useVATOnListing">Use VAT On Listing</label>
+      </div>
+    </fieldset>
+
+
+      <div>
+        <label for="customVATPercentage">Custom VAT Percentage</label>
+        <input type="number" id="customVATPercentage" placeholder="Enter custom VAT percentage">
+      </div>
+
+
+      
+  </section>
+
+
+
+<section id="blacklist-settings">
+  <fieldset>
+    <legend>Blacklist</legend>
+    <p style="margin: 4px 0 10px; color:#333; font-size: 0.95rem;">
+      This blocks any listing that has these words or phrases. If a word is in the list, we do not list that item.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+      <label>
+        <input type="radio" name="blkSource" id="blkSourceAuto"> Use EcomSniper list (Germany only)
+      </label>
+      <label>
+        <input type="radio" name="blkSource" id="blkSourceCustom"> Use my list (I type my own words)
+      </label>
+    </div>
+
+    <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+      <button id="updateBlacklistButton" title="Get latest EcomSniper list (DE only)">Update list</button>
+      <small id="blacklistHelper" style="color:#666;"></small>
+    </div>
+
+    <div id="blacklistBlocks" style="margin-top:8px; display:block; gap:12px;">
+      <div id="ecomPreviewWrap">
+        <label for="ecomPreview">EcomSniper preview</label>
+        <textarea id="ecomPreview" readonly="" style="width:100%; min-height: 180px; font-family: monospace; background:#fafafa;"></textarea>
+      </div>
+      <div id="myListWrap">
+        <label for="blacklistViewer">My list (one per line)</label>
+        <textarea id="blacklistViewer" style="width:100%; min-height: 180px; font-family: monospace;" placeholder="One word or phrase per line"></textarea>
+      </div>
+    </div>
+
+    <!-- Meta moved to the bottom for better readability -->
+    <div style="margin-top:6px;">
+      <small id="blacklistMeta" style="color:#555;">Using: EcomSniper · Updated: Never · Words: 0</small>
+    </div>
+  </fieldset>
+</section>
+
+
+
+
+  <button id="save">Save</button>
+
+  <script src="ffc47609.js"></script>
+  <script src="28fbb718.js"></script>
+  <script src="46663917.js"></script>
+  <script src="77f850bc.js"></script>
+
+
+</body></html>

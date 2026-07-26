@@ -1,0 +1,120 @@
+/* Overlay: slim popup front — primary actions + Options nest */
+
+#overlay-popup-primary {
+  margin: 8px 8px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #1e3a5f;
+  border-radius: 4px;
+  background: #243b55;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn:hover {
+  background: #1a2d42;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn.is-secondary {
+  background: #163d28;
+  border-color: #1f6b3a;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn.is-secondary:hover {
+  background: #124a2e;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn.is-research {
+  background: #0e7cf2;
+  border-color: #0e7cf2;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn.is-research:hover {
+  background: #0b6ad4;
+  border-color: #0b6ad4;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn.is-hunter {
+  margin-top: 0;
+  background: #243b55;
+  border-color: #1e3a5f;
+}
+
+#overlay-popup-primary .overlay-popup-primary-btn.is-hunter:hover {
+  background: #1a2d42;
+  border-color: #1e3a5f;
+}
+
+#overlay-popup-options {
+  margin: 14px 8px 14px;
+  border: 1px solid #c5cdd6;
+  border-radius: 4px;
+  background: #f7f9fb;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+#overlay-popup-options > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a2330;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#overlay-popup-options > summary::-webkit-details-marker {
+  display: none;
+}
+
+#overlay-popup-options > summary::after {
+  content: "▸";
+  color: #6b7280;
+  font-size: 12px;
+  transition: transform 0.12s ease;
+}
+
+#overlay-popup-options[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+#overlay-popup-options-body {
+  padding: 0 10px 12px;
+  border-top: 1px solid #dbe1e8;
+  max-height: 55vh;
+  overflow: auto;
+}
+
+#overlay-popup-options-body .overlay-popup-options-tool {
+  margin: 8px 0 10px;
+}
+
+/* Keep real buttons working, but hide duplicates once we promote copies */
+body.overlay-popup-simplified #user_features_containers > h2 {
+  display: none !important;
+}
+
+body.overlay-popup-simplified #open_bulk_lister.overlay-popup-hidden-source,
+body.overlay-popup-simplified #open_stock_monitor.overlay-popup-hidden-source,
+body.overlay-popup-simplified #open_tracker.overlay-popup-hidden-source {
+  display: none !important;
+}

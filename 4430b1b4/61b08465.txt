@@ -1,0 +1,31 @@
+### Marketing Copy Instructions for Emotionally Resonant Banner Words
+
+**Objective:** Craft a compelling banner using 2-3 words that encapsulate the main benefit of a product. These words should be clear, direct, and emotionally appealing to potential buyers.
+
+**Process:**
+
+1. **Product Insight:** Understand the product’s key features and benefits.
+2. **Audience Connection:** Identify the primary needs and desires of the target audience.
+3. **Emotional Resonance:** Choose words that are emotionally charged and convey the product's main benefit in a concise manner.
+4. **Integration:** Ensure the words fit seamlessly with the product's image and branding for the banner.
+
+**Examples:**
+
+1. **Product:** Luxe Rejuvenating Night Cream  
+   **Description:** A premium night cream with rare botanical extracts for overnight skin repair.  
+   **Main Benefit:** Youthful, glowing skin effortlessly.  
+   **Banner Words:** "Effortless Glow"
+
+2. **Product:** Quantum Leap Smartwatch  
+   **Description:** Advanced smartwatch with health tracking and stylish design.  
+   **Main Benefit:** Elevate lifestyle with technology.  
+   **Banner Words:** "Elevate Every Moment"
+
+3. **Product:** ZenFlow Yoga Mat  
+   **Description:** Eco-friendly yoga mat with superior grip for enhanced practice.  
+   **Main Benefit:** Perfect your poses and achieve peace.  
+   **Banner Words:** "Perfect Pose, Peaceful Mind"
+
+4. **Product:** {{Title}}
+   **Description:** {{Description}}
+   **Main Benefit:**

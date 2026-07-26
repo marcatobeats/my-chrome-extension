@@ -1,0 +1,14 @@
+---
+description: CRITICAL — never edit vendor files; only edit IMPORTANT/ (see IMPORTANT/START-HERE.md)
+alwaysApply: true
+---
+
+# BLACK BOX RULE
+
+**Start here:** `IMPORTANT/START-HERE.md`
+
+- **NEVER** edit vendor / hashed / obfuscated files outside `IMPORTANT/`
+- **ONLY** create or edit files under `IMPORTANT/` (especially `IMPORTANT/overlays/`)
+- Full rule text: `IMPORTANT/vendor-black-box.mdc` and `IMPORTANT/AGENTS.md`
+
+If unsure whether a file is vendor: do not touch it — use `IMPORTANT/overlays/` instead.

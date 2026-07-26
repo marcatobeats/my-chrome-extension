@@ -1,0 +1,82 @@
+/* DropSync paste toast — quiet chip, no neon ring */
+
+@import url("../shared/tokens.css");
+
+#overlay-paste-toast {
+  position: fixed;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(400px, calc(100% - 28px));
+  padding: 11px 16px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#overlay-paste-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#overlay-paste-toast .overlay-paste-toast-emoji {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #eff6ff;
+  font-size: 15px;
+  line-height: 1;
+}
+
+#overlay-paste-toast .overlay-paste-toast-text {
+  min-width: 0;
+  color: #18181b;
+}
+
+#overlay-paste-toast.is-ok,
+#overlay-paste-toast.is-info,
+#overlay-paste-toast.is-warn {
+  background: #ffffff;
+  border-color: var(--ds-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+body.overlay-bp-dark #overlay-paste-toast,
+body.overlay-ph-dark #overlay-paste-toast,
+body.overlay-bulk-poster.overlay-bp-dark #overlay-paste-toast {
+  background: #18181b;
+  border-color: #27272a;
+  color: #fafafa;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+body.overlay-bp-dark #overlay-paste-toast .overlay-paste-toast-text,
+body.overlay-ph-dark #overlay-paste-toast .overlay-paste-toast-text,
+body.overlay-bulk-poster.overlay-bp-dark #overlay-paste-toast .overlay-paste-toast-text {
+  color: #fafafa;
+}
+
+body.overlay-bp-dark #overlay-paste-toast .overlay-paste-toast-emoji,
+body.overlay-ph-dark #overlay-paste-toast .overlay-paste-toast-emoji,
+body.overlay-bulk-poster.overlay-bp-dark #overlay-paste-toast .overlay-paste-toast-emoji {
+  background: #1e293b;
+}

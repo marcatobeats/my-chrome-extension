@@ -1,0 +1,123 @@
+Title Optimization tutorial
+
+In this tutorial we will show you how we create stunning optimized titles based on a given product from amazon
+
+Rules we follow to optimize the title:
+- If the company or brand is mentioned in the amazon title, then do not mention it in the Optimized title
+- Optimized titles must be coherent
+- Optimized titles must be between 70-80 Characters
+- Add relevant details from the amazon title and product description to the Optimized title
+- Optimized titles must not contain duplicate words or synonyms
+
+
+
+The first example we will look at is
+
+Amazon Title:
+Yaheetech 3-Piece Dining Room Table Set, Kitchen Table & Chair Sets for 2, Compact Table Set w/Steel Legs, Built-in Wine Rack for Breakfast Nook, Small Space, Apartment, Black
+
+Product Description:
+MODERN LOOK: This 3-piece dining set features classic curved silhouettes for a relaxed and inviting look. The steel slat frame has a stylish restaurant style, which reflects your unique taste. The combination of black wooden finish and silver metal legs makes the piece more sleek and chic.
+VERSATILE: Comes with a rack under the top, this breakfast table provides additional storage space for wine bottles, napkins and other essentials, or you can remove the shelf to achieve a larger leg room. The timeless color scheme and small dimensions make this set perfect for the kitchen, balcony, bedroom, apartment, dorm room, office, temporary activity&party, etc.
+SUPPORTIVE&FIRM: This kitchen table set includes 2 chairs with a mid-height backrest and round wooden seat, which are comfortable to sit in during the break. Curved slat backrest perfectly wraps your back and gives you strong body support. You can also add seat cushions to achieve a softer sitting feeling.
+STURDY&DURABLE: Made of thick steel tubes and CARB P2-compliant MDF boards, this dining table set is sturdy enough for years of daily use. The waterproof tabletop provides you a perfect place to enjoy your coffee or an intimate dinner. Resting atop thick metal legs with anti-scratch painting gives the chair extra stability and durability.
+COMPACT SIZE: Measuring 31.5’’ L x 21’’ W, the compact oval tabletop allows one or two people to dine, work, study, play cards or chat as wanted. The lightweight design makes this set easy to move around for your changing needs. It could perfectly fit into a small kitchen, dorm room, apartment or a corner of your house to create a cozy dining area or relaxing place.
+
+Now lets go ahead and create 5 optimized titles.
+
+Optimized Title #1:
+Modern Round Dining Table Set with Steel Legs, Storage Rack & Waterproof Top
+
+Optimized Title #2:
+3-Piece Modern Compact Dining Room Table Set with Built in Wine Rack - Black
+
+Optimized Title #3:
+Dining Room Table Set with Black Wooden Finish, Silver Metal Legs & Wine Rack
+
+Optimized Title #4:
+Lightweight Dining Room Table Set with Compact Oval Tabletop & Silver Metal Legs
+
+Optimized Title #5:
+Dining Room Table Set with Steel Slat Frame, Wooden Finish & Silver Metal Legs
+
+Comments:
+Notice how we didn't use the brand "Yaheetech" inside the title, as well as all titles are between 65-80 characters.
+
+
+The next product we will create 10 optimized titles for is
+
+Amazon Title:
+Scotch-Brite Greener Clean Non-Scratch Scrub Sponge
+
+Product Description:
+50 percent of the scrubbing fibers are made from agave plant
+Non-scratch cleaning
+Packaging is made from 100 percent recycled content
+Sponge outlasts more than 30 rolls of paper towels
+Sponges made with 23 percent recycled materials
+Experience a gratifying clean with Scotch-Brite Greener Clean Non-Scratch Scrub Sponges. These scrubber sponges offer a sustainable everyday sponge without compromising performance. Use these dish sponges for cleaning grease, grime and dirt on safe-to-use surfaces, such as non-stick cookware, countertops, showers and tubs. Non-stick cookware benefits when using this natural sponge since it will not remove the protective coatings of your pots and pans. Even the messiest of dishes and surfaces will shine like new with a quick and easy scrub from these versatile cleaning sponges. The scrubbing fibers of these natural sponges are made from 100% recycled content and plants for an eco-friendly clean. To clean, simply put the non-scratch sponge you are using in the dishwasher top rack to sanitize and reuse it. One package contains six eco friendly sponges, so you can buy them in bulk and not have to make a trip to the store every time you need to replace your non-scratch sponges. Scotch-Brite gives you the power to clean up life’s everyday messes — in the kitchen and beyond. From everyday jobs to cleaning hacks, you'll see why Scotch-Brite Brand is America’s #1 selling scrub sponge brand.
+
+
+And here are the 5 optimized titles
+
+Optimized Title #1:
+Non Scratch Scrub Sponge - Made from Agave Plant & 100% Recycled Content, 6 Pack
+
+Optimized Title #2:
+6 Natural Eco Friendly Non Scratch Sponges with Agave Plant Scrubbing Fibers
+
+Optimized Title #3:
+6 Pack of Non Scratch Sponges - Made with 100% Recycled Content & Agave Plants
+
+Optimized Title #4:
+Natural Fiber Non-Scratch Scrub Sponge Scrubber - Made from Agave Plant - 6 Pack
+
+Optimized Title #5:
+Non-Scratch Scrub Sponges with Agave Plant Fiber & 100% Recycled Content, 6 Pack
+
+Comments:
+Notice how we didn't include the brand "Scotch-Brite" or "Greener Clean" inside any of the titles. Lets look at another example.
+
+
+The next example we will look at is
+
+Amazon Title:
+Bio Clean: Eco Friendly Hard Water Stain Remover - Our Professional Cleaner Removes Tough Water Stains From Shower Doors, Windshields, Windows, Chrome, Tiles, Toilets, Granite, Steel e.c.t
+
+Product Description:
+PROFESSIONAL HARD WATER SPOT REMOVER: Get the powerful industrial and commercial strength that takes stains, spots, and rust out! Remove years of unwanted hard minerals. Remove etched in hard water build up, limescale and rust. No matter how many years the stains have been building up. Bio-Clean completely eliminates and removes the stains, like they were never there.
+The Safest and MOST effective way to Restore your Surfaces stained with hard water. Bio-Clean Products is the original Hard Water Stain Remover, that actually works. It outperforms any other cleaner. The result of a spotless and renewed surface, bring your previously stains areas back to life! Bio- Clean's unique formula can remove years of built up water spots and mineral stains. It can also remove stubborn stains caused by limescale, phosphorous, calcium, iron, acid rain, and paint over spray. ELIMINATE SOAP SCUM WITH MINOR SCRUBBING: Use on shower doors, windows, tubs and shower pans. Remove hard minerals from brick and concrete. Great for tile and grout cleaning. All in one all purpose cleaner. paint severe stains and water spots calcium mineral and rust Eliminate hard water stains Heavy stains, heavy spots, severe spots Heavy limescale etched in hard water build up, limescale and rust Our water stain remover is used by cleaning professionals to remove even the most difficult hard mineral buildup. Auto glass cleaner great for fire glass fireplace glass cleaner. Glass stove top cleaner. Clean fiberglass tubs and showers fountains stone statues concrete pots and statues Calcium stain eraser and Mineral deposit remover Safe cleaner Safe water stain remover Biodegradable cleaner Hard water spot car Hard water spot removal Calcium stain remover Calcium stain remover for pools Pool stain eraser Pool stain treatment, Pool stain treat, Pool stain remover, Pool stain remover tool, Shower door cleaner, Shower door cleaner treatment, Shower door cleaner hard water, Glass shower door cleaner, Glass shower door cleaning tools, Hard water shower cleaner. Shower door cleaning, Glass hard water stain remover, Fiberglass hard water remover, Glass hard water remover, Eliminate hard water stains. Car glass stain remover. Auto glass stain remover. Auto glass stain removal. Car glass stain removal Product description The Safest and MOST effective way to Restore your Surfaces stained with hard water. Bio-Clean Products is the original Hard Water Stain Remover, that actually works. It outperforms any other cleaner. The result of a spotless and renewed surface, bring your previously stains areas back to life! Bio- Clean's unique formula can remove years of built up water spots and mineral stains. It can also remove stubborn stains caused by limescale, phosphorous, calcium, iron, acid rain, and paint over spray. ELIMINATE SOAP SCUM WITH MINOR SCRUBBING: Use on shower doors, windows, tubs and shower pans. Remove hard minerals from brick and concrete. Great for tile and grout cleaning. All in one all purpose cleaner. paint severe stains and water spots calcium mineral and rust Eliminate hard water stains Heavy stains, heavy spots, severe spots Heavy limescale etched in hard water build up, limescale and rust Our water stain remover is used by cleaning professionals to remove even the most difficult hard mineral buildup. Auto glass cleaner great for fire glass fireplace glass cleaner. Glass stove top cleaner. Clean fiberglass tubs and showers fountains stone statues concrete pots and statues Calcium stain eraser and Mineral deposit remover Safe cleaner Safe water stain remover Biodegradable cleaner Hard water spot car Hard water spot removal Calcium stain remover Calcium stain remover for pools Pool stain eraser Pool stain treatment, Pool stain treat, Pool stain remover, Pool stain remover tool, Shower door cleaner, Shower door cleaner treatment, Shower door cleaner hard water, Glass shower door cleaner, Glass shower door cleaning tools, Hard water shower cleaner. Shower door cleaning, Glass hard water stain remover, Fiberglass hard water remover, Glass hard water remover, Eliminate hard water stains. Car glass stain remover. Auto glass stain remover. Auto glass stain removal. Car glass stain removal
+
+And here are the 5 optimized titles. 
+Note: make sure to remove the brand and any model numbers that don't belong. Also make sure that all titles have 65-80 characters in them.
+
+Optimized Title #1:
+Hard Water Stain Remover - Eliminates Stains Caused by Limescale, Calcium & More
+
+Optimized Title #2:
+Eco Friendly Hard Water Stain Remover - Removes Stains, Spots, and Rust - 40 Oz
+
+Optimized Title #3:
+Eco-Friendly Hard Water Stain Remover -40oz- Shower Doors, Windows, Tiles & More
+
+Optimized Title #4:
+Hard Water Stain Remover - Professional Strength - Removes Stains, Spots & Rust
+
+Optimized Title #5:
+Hard Water Stain Remover - 40oz - Shower Doors, Windshields, Windows, & More
+
+Comments:
+Notice how we removed the brand "Bio Clean:" and kept each title between 65-80 characters.
+
+The next product we will optimize is
+
+Amazon Title:
+{{Title}}
+
+Product Description:
+{{Description}}
+
+Below are the 5 optimized titles.
+Note: We will double check not to mention any brand or any model numbers into the optimized title. We will also make sure that all optimized titles are between 65-80 characters in them.
+
+Optimized Title #1:

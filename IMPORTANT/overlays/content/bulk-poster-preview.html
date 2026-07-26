@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Poster — DropSync preview</title>
+  <link rel="stylesheet" href="bulk-poster.css">
+</head>
+<body>
+  <header>
+    <h1>Bulk Poster Settings</h1>
+  </header>
+
+  <section class="bulk-list">
+    <h2>Bulk List Feature</h2>
+    <p>Enter Amazon product links below, separated by new lines:</p>
+
+    <div>
+      <textarea id="amazon-links">https://www.amazon.com/dp/B0C1234567
+https://www.amazon.com/dp/B0D9876543</textarea>
+    </div>
+
+    <button id="list-btn" class="list-btn">Opti-List (1 credit)</button>
+    <button id="clear-btn" class="clear">Clear Links</button>
+    <button id="reset-btn" class="reset">Stop &amp; Reset</button>
+
+    <div class="button-group">
+      <button id="pause_button" disabled>Pause</button>
+      <button id="resume_button">Resume</button>
+    </div>
+
+    <div class="position-container">
+      <span id="position-label">Position:</span>
+      <input id="position-input" type="number" min="0" value="2">/<span id="total-links-label">5</span>
+      <button id="status-report">Status Report</button>
+    </div>
+
+    <h3 class="settings-subhead">Run Settings</h3>
+    <div class="form-group">
+      <label for="thread-count">How many at once:</label>
+      <select id="thread-count" name="thread-count">
+        <option value="1" selected>1</option>
+        <option value="2">2</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="min-price">Minimum Price:</label>
+      <input type="number" id="min-price" name="min-price" min="0" value="0">
+    </div>
+    <div class="form-group">
+      <label for="max-price">Maximum Price:</label>
+      <input type="number" id="max-price" name="max-price" min="0" value="100">
+    </div>
+    <div class="form-group">
+      <input type="checkbox" id="enable-max-successful-listings" checked>
+      <label for="enable-max-successful-listings">Stop after this many successful listings:</label>
+      <input type="number" id="max-successful-listings" min="0" value="0">
+      <p class="note">Note: If you set this to 0, it will not stop until all links are processed.</p>
+    </div>
+
+    <h3 class="settings-subhead">Options</h3>
+    <div class="toggle-row">
+      <input type="checkbox" id="fbaOnly" checked>
+      <label for="fbaOnly">FBA Only</label>
+    </div>
+    <div class="toggle-row">
+      <input type="checkbox" id="closeErrors" checked>
+      <label for="closeErrors">Close failed listings</label>
+    </div>
+    <div class="toggle-row">
+      <input type="checkbox" id="shouldOnlyListChineseSellers">
+      <label for="shouldOnlyListChineseSellers">List Chinese Sellers Only (EU only)</label>
+    </div>
+    <div class="toggle-row">
+      <input type="checkbox" id="shouldGetGspr">
+      <label for="shouldGetGspr">Add GPSR</label>
+    </div>
+    <div class="toggle-row">
+      <input type="checkbox" id="shouldOptimizeForSlowComputers">
+      <label for="shouldOptimizeForSlowComputers">Optimize for slow computers</label>
+    </div>
+
+    <h3 class="settings-subhead">Variations</h3>
+    <div class="toggle-row">
+      <input type="checkbox" id="enableVariations">
+      <label for="enableVariations">List Variations</label>
+    </div>
+    <div class="form-group">
+      <label for="maxVariations">Max Variations per listing:</label>
+      <input type="number" id="maxVariations" min="2" max="250" value="250">
+      <p class="note">Cap how many variations go into one listing — set lower if you only want a few. eBay's max is 250.</p>
+    </div>
+
+    <div class="progress-container">
+      <p>Progress <span class="progress-percentage">40%</span></p>
+      <div id="progress-bar">
+        <span class="progress-percentage" style="width:40%"></span>
+      </div>
+      <p>Successful Listings: <span id="successful-listings">2</span></p>
+      <p>Failed Listings: <span id="failed-listings">0</span></p>
+    </div>
+  </section>
+
+  <script src="../shared/constants.js"></script>
+  <script src="bulk-poster.js"></script>
+</body>
+</html>

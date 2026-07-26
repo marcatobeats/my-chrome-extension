@@ -1,0 +1,54 @@
+/* DropSync brand tokens — import at top of overlay CSS files.
+   Full guide: IMPORTANT/DESIGN-SYSTEM.md */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* Typography */
+  --ds-font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Light surfaces (popup default) */
+  --ds-bg: #fcfcfd;
+  --ds-fg: #09090b;
+  --ds-border: #e4e4e7;
+  --ds-muted: #f4f4f5;
+  --ds-muted-fg: #71717a;
+  --ds-card: #ffffff;
+  --ds-card-border: #f4f4f5;
+
+  /* Brand */
+  --ds-primary: #0e7cf2;
+  --ds-primary-fg: #ffffff;
+  --ds-primary-10: color-mix(in srgb, var(--ds-primary) 10%, transparent);
+  --ds-focus-ring: #0e7cf2;
+
+  --ds-success: #10b981;
+  --ds-success-fg: #ffffff;
+  --ds-success-10: color-mix(in srgb, var(--ds-success) 10%, transparent);
+
+  --ds-destructive: #ef4444;
+
+  --ds-accent: #18181b;
+  --ds-accent-fg: #ffffff;
+
+  /* Radius */
+  --ds-radius-sm: 8px;
+  --ds-radius: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-pill: 9999px;
+
+  /* Shadow */
+  --ds-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Dark tool surfaces (modals, dashboards) */
+  --ds-dark-bg: #050505;
+  --ds-dark-surface: #0a0a0a;
+  --ds-dark-chrome: #080808;
+  --ds-dark-border: #1a1a1a;
+  --ds-dark-border-strong: #2a2a2a;
+  --ds-dark-fg: #ececec;
+  --ds-dark-muted: #71717a;
+  --ds-dark-primary: #0e7cf2;
+  --ds-dark-primary-hover: #0b6ad4;
+}

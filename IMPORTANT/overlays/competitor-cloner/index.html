@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitor Cloner</title>
+  <script src="support/ecom_page_enter_flash.js"></script>
+  <script src="support/ecom_theme_flash.js"></script>
+  <link rel="stylesheet" href="styles.css?v=pad7">
+  <style>
+    html, body, button, input, select, textarea {
+      font-family: var(--font) !important;
+    }
+  </style>
+  <script src="support/ecom_theme.js"></script>
+  <script src="support/ecom_page_enter.js"></script>
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="app-header">
+      <h1 class="page-title">Competitor Cloner</h1>
+      <button type="button" id="themeToggle" class="btn-theme" aria-pressed="false" title="Switch theme">Light</button>
+    </header>
+
+    <main class="app-main">
+
+      <section class="card card--hero">
+        <div class="section-head section-head--inline">
+          <span class="section-step">1</span>
+          <h2 class="section-title">Scan competitor</h2>
+          <span class="section-meta">Paste an eBay username or store link — listings land in the queue below</span>
+        </div>
+
+        <div class="scan-row">
+          <textarea id="searchUrlInput" rows="1" placeholder="Competitor sold search or store URL"></textarea>
+          <label class="scan-row__undercut" for="undercutInput" title="How much to undercut each competitor price by">
+            <span class="input-prefix">Undercut $</span>
+            <input type="number" id="undercutInput" value="0.05" min="0.01" max="50" step="0.01" />
+          </label>
+          <button id="scanButton" class="btn btn-primary" type="button">
+            <span class="btn-spinner" hidden aria-hidden="true">
+              <svg class="cloner-spinner-svg" viewBox="0 0 24 24" width="16" height="16" focusable="false">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.25"></circle>
+                <path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="btn-label">Scan</span>
+          </button>
+        </div>
+
+        <details class="fold fold--advanced">
+          <summary>Advanced settings</summary>
+          <div class="advanced-body">
+            <div class="advanced-row">
+              <div class="advanced-row__copy">
+                <span class="advanced-row__title">Drafts at once</span>
+                <span class="advanced-row__hint">Locked to 1 for testing — one draft tab only</span>
+              </div>
+              <select id="concurrencySelect" class="advanced-row__control" aria-label="Drafts at once" disabled>
+                <option value="1" selected>1</option>
+              </select>
+            </div>
+
+            <label class="advanced-toggle" for="skipNoSkuCheckbox">
+              <input type="checkbox" id="skipNoSkuCheckbox" />
+              <span class="advanced-toggle__copy">
+                <span class="advanced-row__title">Skip no Amazon SKU</span>
+                <span class="advanced-row__hint">Leave listings without a tracker SKU out of the clone run</span>
+              </span>
+            </label>
+
+            <div class="advanced-actions">
+              <button id="clearButton" type="button" class="btn btn-ghost">Clear queue</button>
+              <button id="clearRegistryButton" type="button" class="btn btn-ghost">Reset clone history</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card card--queue is-empty">
+        <div class="section-head section-head--inline section-head--split">
+          <div class="section-head__left">
+            <span class="section-step">2</span>
+            <h2 class="section-title">Clone from queue</h2>
+            <span id="queueViewCount" class="section-meta"></span>
+          </div>
+          <div class="queue-head-actions">
+            <span id="runControls" class="run-controls">
+              <button id="stopButton" class="btn btn-danger" disabled>Stop</button>
+            </span>
+            <button id="startButton" class="btn btn-success" disabled>Clone 1 (test)</button>
+          </div>
+        </div>
+
+        <details class="fold fold--filters">
+          <summary>Filter, sort &amp; tools</summary>
+          <div class="tools-body">
+            <div class="tools-strip">
+              <label class="tools-field" for="minSoldFilter">
+                <span class="field-caption">Min sold</span>
+                <input type="number" id="minSoldFilter" min="0" step="1" placeholder="Any" />
+              </label>
+              <label class="tools-field tools-field--wide" for="soldSortSelect">
+                <span class="field-caption">Sort</span>
+                <select id="soldSortSelect">
+                  <option value="scan">Scan order</option>
+                  <option value="sold-desc">Sold high → low</option>
+                  <option value="sold-asc">Sold low → high</option>
+                </select>
+              </label>
+              <span class="tools-strip__rule" aria-hidden="true"></span>
+              <label class="tools-field" for="deepSoldDays">
+                <span class="field-caption">Days</span>
+                <select id="deepSoldDays">
+                  <option value="7">7</option>
+                  <option value="14">14</option>
+                  <option value="30" selected>30</option>
+                  <option value="60">60</option>
+                  <option value="90">90</option>
+                </select>
+              </label>
+              <label class="tools-field" for="deepSoldTopN">
+                <span class="field-caption">Top N</span>
+                <input type="number" id="deepSoldTopN" min="1" max="100" value="20" />
+              </label>
+              <label class="tools-field" for="deepSoldThreads">
+                <span class="field-caption">Threads</span>
+                <select id="deepSoldThreads" aria-label="Deep check parallel tabs">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                </select>
+              </label>
+              <button type="button" id="deepSoldTopButton" class="btn btn-ghost tools-strip__btn">Deep check</button>
+              <button type="button" id="deepSoldStopButton" class="btn btn-danger tools-strip__btn" hidden disabled>Stop</button>
+              <button id="exportDiscordFeedButton" type="button" class="btn btn-ghost tools-strip__btn tools-strip__export">Export feed</button>
+            </div>
+          </div>
+        </details>
+
+        <div id="itemsList" class="items-list empty">
+          <div class="queue-empty">
+            <p class="queue-empty__title">No listings yet</p>
+            <p class="queue-empty__sub">Run Scan above — products appear here when the competitor scan finishes</p>
+          </div>
+        </div>
+        <div id="queuePager" class="queue-pager" style="display: none;"></div>
+
+        <div class="queue-foot" aria-live="polite">
+          <div class="queue-foot__status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Ready</span>
+          </div>
+          <div class="queue-foot__meta">
+            <p id="syncLine" class="queue-foot__sync">Tracker sync — published: 0</p>
+            <div class="queue-foot__stats">
+              <span id="queueCount">0 queued</span>
+              <span id="progressText" hidden>—</span>
+              <span id="draftsStat"><span id="activeDraftsText">0</span> drafts</span>
+              <span class="queue-foot__ok"><b id="statsDone">0</b> done</span>
+              <span class="queue-foot__err"><b id="statsErrors">0</b> err</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--foot">
+        <details class="fold fold--results">
+          <summary class="fold-results-summary">
+            <span class="section-step section-step--muted">✓</span>
+            <span class="section-title">Your cloned listings</span>
+          </summary>
+          <div id="liveTable" class="live-table empty">Nothing cloned yet.</div>
+        </details>
+      </section>
+
+    </main>
+  </div>
+
+  <span id="statsDuplicates" hidden>0</span>
+
+  <script src="support/fast_listing.js"></script>
+  <script src="support/tracker_sku.js"></script>
+  <script src="support/price_parse.js"></script>
+  <script src="registry.js"></script>
+  <script src="duplicate_guard.js"></script>
+  <script src="store_identity.js"></script>
+  <script src="sync.js"></script>
+  <script src="ui.js"></script>
+  <script src="pipeline.js"></script>
+  <script src="cloner.js"></script>
+</body>
+</html>

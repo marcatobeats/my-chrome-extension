@@ -1,0 +1,18 @@
+{
+    "title": "Bluetooth wireless headphones tree",
+    "availabilityAmazon": [
+        "0"
+    ],
+    "productType": [
+        "0"
+    ],
+    "sort": [
+        [
+            "current_SALES",
+            "asc"
+        ]
+    ],
+    "perPage": 50,
+    "page": 0
+}
+

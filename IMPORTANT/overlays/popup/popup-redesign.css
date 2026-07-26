@@ -1,0 +1,985 @@
+/* Overlay: popup redesign (v2) — DropSync design system.
+   Everything except the header/toggle chrome is scoped under
+   body.overlay-popup-v2 so the Classic look stays untouched. */
+
+@import url("../shared/tokens.css");
+
+/* —— Header + look toggle (visible in both looks) —— */
+
+#overlay-popup-v2-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--ds-border);
+  font-family: var(--ds-font-sans);
+}
+
+.overlay-popup-v2-brand {
+  display: none;
+  align-items: center;
+  min-width: 0;
+}
+
+.overlay-popup-v2-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--ds-primary) 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(14, 124, 242, 0.35);
+}
+
+.overlay-popup-v2-logo svg {
+  width: 14px;
+  height: 14px;
+}
+
+.overlay-popup-v2-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
+  white-space: nowrap;
+}
+
+.overlay-popup-look-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex: none;
+}
+
+/* Dark mode switch: quiet icon button beside the look toggle */
+.overlay-popup-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+  border: 1px solid var(--ds-border);
+  border-radius: 8px;
+  background: var(--ds-card);
+  color: var(--ds-muted-fg);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.overlay-popup-theme-btn:hover {
+  color: var(--ds-primary);
+  border-color: color-mix(in srgb, var(--ds-primary) 40%, var(--ds-border));
+}
+
+.overlay-popup-theme-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.overlay-popup-look-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ds-muted-fg);
+  white-space: nowrap;
+}
+
+.overlay-popup-look-switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ds-border);
+  border-radius: 999px;
+  background: var(--ds-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.overlay-popup-look-switch .overlay-popup-look-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.overlay-popup-look-switch.is-on {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.overlay-popup-look-switch.is-on .overlay-popup-look-knob {
+  transform: translateX(14px);
+}
+
+.overlay-popup-look-switch:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+/* —— New look (v2) —— */
+
+body.overlay-popup-v2 {
+  font-family: var(--ds-font-sans);
+  color: var(--ds-fg);
+  letter-spacing: -0.01em;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(14, 124, 242, 0.08), transparent 60%),
+    radial-gradient(900px 420px at -10% 30%, rgba(99, 102, 241, 0.05), transparent 55%),
+    var(--ds-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brand header with the live sheen strip, same language as the tool pages */
+body.overlay-popup-v2 #overlay-popup-v2-header {
+  background: color-mix(in srgb, #ffffff 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body.overlay-popup-v2 .overlay-popup-v2-brand {
+  display: inline-flex;
+}
+
+body.overlay-popup-v2 #overlay-popup-v2-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background:
+    linear-gradient(90deg,
+      transparent 0%,
+      rgba(14, 124, 242, 0.25) 20%,
+      var(--ds-primary) 50%,
+      rgba(14, 124, 242, 0.25) 80%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: overlay-popup-strip 6s linear infinite;
+}
+
+@keyframes overlay-popup-strip {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-popup-v2 #overlay-popup-v2-header::before {
+    animation: none;
+  }
+}
+
+/* The vendor logo header is redundant under the brand bar */
+body.overlay-popup-v2 #header {
+  display: none;
+}
+
+/* —— Tool launcher cards —— */
+
+body.overlay-popup-v2 #overlay-popup-primary {
+  margin: 12px 10px 6px;
+  gap: 8px;
+  font-family: var(--ds-font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* Competitor Research leads on the front */
+body.overlay-popup-v2 #overlay-popup-primary .overlay-popup-v2-btn.is-accent { order: 0; }
+
+body.overlay-popup-v2 #overlay-popup-bonus-list .overlay-popup-v2-btn,
+body.overlay-popup-v2 #overlay-popup-primary .overlay-popup-v2-btn,
+body.overlay-popup-v2 #overlay-popup-options-body .overlay-popup-v2-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  background: var(--ds-card);
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+body.overlay-popup-v2 #overlay-popup-bonus-list .overlay-popup-v2-btn:hover,
+body.overlay-popup-v2 #overlay-popup-primary .overlay-popup-v2-btn:hover,
+body.overlay-popup-v2 #overlay-popup-options-body .overlay-popup-v2-btn:hover {
+  border-color: color-mix(in srgb, var(--ds-primary) 45%, var(--ds-border));
+  box-shadow: 0 4px 12px rgba(14, 124, 242, 0.12);
+  transform: translateY(-1px);
+  background: var(--ds-card);
+}
+
+body.overlay-popup-v2 #overlay-popup-bonus-list .overlay-popup-v2-btn:focus-visible,
+body.overlay-popup-v2 #overlay-popup-primary .overlay-popup-v2-btn:focus-visible,
+body.overlay-popup-v2 #overlay-popup-options-body .overlay-popup-v2-btn:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+body.overlay-popup-v2 #overlay-popup-options-body .overlay-popup-v2-btn {
+  min-height: 44px;
+  padding: 7px 10px;
+  margin: 6px 0 10px;
+}
+
+/* —— Bonus section —— */
+
+body.overlay-popup-v2 #overlay-popup-bonus {
+  margin: 18px 10px 0;
+}
+
+body:not(.overlay-popup-v2) #overlay-popup-bonus {
+  display: none;
+}
+
+.overlay-popup-bonus-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.overlay-popup-bonus-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  box-shadow: none;
+}
+
+body.overlay-theme-dark .overlay-popup-bonus-badge {
+  color: #9ca3af;
+}
+
+.overlay-popup-bonus-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ds-border), transparent);
+}
+
+body.overlay-popup-v2 .overlay-popup-bonus-list,
+body.overlay-popup-v2 #overlay-popup-bonus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Key panel lives at the very top of Options */
+body.overlay-popup-v2 #overlay-popup-options-body #overlay-openai-key-panel {
+  margin: 4px 0 12px;
+  box-shadow: none;
+  border-color: var(--ds-border);
+}
+
+.overlay-popup-v2-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--ds-primary-10);
+  color: var(--ds-primary);
+}
+
+.overlay-popup-v2-btn-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.overlay-popup-v2-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.overlay-popup-v2-btn-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.overlay-popup-v2-btn-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+  line-height: 1.2;
+}
+
+.overlay-popup-v2-btn-chevron {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  color: var(--ds-muted-fg);
+  opacity: 0.7;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.overlay-popup-v2-btn-chevron svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.overlay-popup-v2 #overlay-popup-bonus-list .overlay-popup-v2-btn:hover .overlay-popup-v2-btn-chevron,
+body.overlay-popup-v2 #overlay-popup-primary .overlay-popup-v2-btn:hover .overlay-popup-v2-btn-chevron,
+body.overlay-popup-v2 #overlay-popup-options-body .overlay-popup-v2-btn:hover .overlay-popup-v2-btn-chevron {
+  color: var(--ds-primary);
+  transform: translateX(2px);
+}
+
+/* Flagship card: Product Hunter gets the brand gradient */
+body.overlay-popup-v2 #overlay-popup-primary .overlay-popup-v2-btn.is-accent {
+  border: none;
+  background: linear-gradient(135deg, var(--ds-primary) 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(14, 124, 242, 0.35);
+}
+
+body.overlay-popup-v2 #overlay-popup-primary .overlay-popup-v2-btn.is-accent:hover {
+  background: linear-gradient(135deg, #0b6ad4 0%, #1d4ed8 100%);
+  box-shadow: 0 6px 18px rgba(14, 124, 242, 0.45);
+}
+
+body.overlay-popup-v2 .overlay-popup-v2-btn.is-accent .overlay-popup-v2-btn-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+body.overlay-popup-v2 .overlay-popup-v2-btn.is-accent .overlay-popup-v2-btn-hint {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+body.overlay-popup-v2 .overlay-popup-v2-btn.is-accent .overlay-popup-v2-btn-chevron {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* —— OpenAI key panel —— */
+
+body.overlay-popup-v2 #overlay-openai-key-panel {
+  margin: 8px 10px 6px;
+  padding: 10px 10px 9px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  background: var(--ds-card);
+  font-family: var(--ds-font-sans);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-panel h3 {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-panel .overlay-openai-hint {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-input {
+  padding: 5px 9px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: color-mix(in srgb, var(--ds-muted) 55%, var(--ds-card));
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  color: var(--ds-fg);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+body.overlay-popup-v2 #overlay-openai-key-input:focus {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 1px;
+  border-color: var(--ds-primary);
+  background: var(--ds-card);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-submit {
+  padding: 0 13px;
+  border: none;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-primary);
+  color: var(--ds-primary-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+
+body.overlay-popup-v2 #overlay-openai-key-submit:hover {
+  background: var(--ds-primary);
+  filter: brightness(0.94);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-submit:active {
+  background: var(--ds-primary);
+  filter: brightness(0.88);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-status {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-status.is-saved {
+  color: var(--ds-success);
+}
+
+body.overlay-popup-v2 #overlay-openai-key-status.is-empty {
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-popup-v2 #overlay-openai-toast {
+  border-radius: var(--ds-radius);
+  font-family: var(--ds-font-sans);
+  background: var(--ds-accent);
+  color: var(--ds-accent-fg);
+  border-left: 4px solid var(--ds-primary);
+}
+
+body.overlay-popup-v2 #overlay-openai-toast.is-ok {
+  background: color-mix(in srgb, var(--ds-success) 15%, var(--ds-accent));
+  border-left-color: var(--ds-success);
+}
+
+body.overlay-popup-v2 #overlay-openai-toast.is-error {
+  background: color-mix(in srgb, var(--ds-destructive) 20%, var(--ds-accent));
+  border-left-color: var(--ds-destructive);
+}
+
+/* —— Options nest —— */
+
+body.overlay-popup-v2 #overlay-popup-options {
+  margin: 10px 10px 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  background: var(--ds-card);
+  font-family: var(--ds-font-sans);
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+body.overlay-popup-v2 #overlay-popup-options > summary {
+  padding: 11px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ds-fg);
+}
+
+body.overlay-popup-v2 #overlay-popup-options > summary::after {
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-popup-v2 #overlay-popup-options-body {
+  border-top: 1px solid var(--ds-border);
+  font-size: 12px;
+}
+
+/* —— Login card (logged-out state) —— */
+
+body.overlay-popup-v2 #login_container {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  font-family: var(--ds-font-sans);
+}
+
+body.overlay-popup-v2 #login_container h2 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body.overlay-popup-v2 #login_container input[type="text"],
+body.overlay-popup-v2 #login_container input[type="password"] {
+  padding: 7px 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-card);
+  font-family: var(--ds-font-sans);
+  font-size: 12px;
+  color: var(--ds-fg);
+}
+
+body.overlay-popup-v2 #login_container input:focus {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 1px;
+  border-color: var(--ds-primary);
+}
+
+body.overlay-popup-v2 #login_button {
+  height: 32px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-primary);
+  color: var(--ds-primary-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.overlay-popup-v2 #login_button:hover {
+  filter: brightness(0.95);
+}
+
+body.overlay-popup-v2 #status_container {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  font-family: var(--ds-font-sans);
+  font-size: 11px;
+}
+
+/* —— Quiet scrollbar for the whole popup —— */
+
+body.overlay-popup-v2::-webkit-scrollbar {
+  width: 10px;
+}
+
+body.overlay-popup-v2::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.overlay-popup-v2::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(9, 9, 11, 0.18);
+  background-clip: padding-box;
+}
+
+/* Side panel friendliness: fill whatever width Chrome gives us */
+body.overlay-popup-v2 {
+  width: auto;
+  min-width: 300px;
+}
+
+/* —— Tutorial entry: tiny and out of the way —— */
+
+.overlay-popup-dev-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 6px auto 12px;
+}
+
+#overlay-popup-tutorial-link,
+#overlay-popup-test-alert {
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: var(--ds-muted-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+#overlay-popup-tutorial-link:hover,
+#overlay-popup-test-alert:hover {
+  opacity: 1;
+  text-decoration: underline;
+  color: var(--ds-primary);
+}
+
+#overlay-popup-test-alert:disabled {
+  cursor: default;
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.overlay-popup-dev-divider {
+  color: var(--ds-border);
+  font-size: 10px;
+}
+
+/* —— Tutorial overlay —— */
+
+#overlay-popup-tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px 14px;
+  overflow-y: auto;
+  background:
+    radial-gradient(700px 320px at 50% -10%, rgba(14, 124, 242, 0.12), transparent 60%),
+    linear-gradient(180deg, #f7faff 0%, #fcfcfd 100%);
+  font-family: var(--ds-font-sans);
+  color: var(--ds-fg);
+  animation: overlay-popup-tut-in 0.25s ease both;
+}
+
+@keyframes overlay-popup-tut-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.overlay-popup-tut-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ds-border);
+  border-radius: 8px;
+  background: var(--ds-card);
+  color: var(--ds-muted-fg);
+  cursor: pointer;
+}
+
+.overlay-popup-tut-close:hover {
+  color: var(--ds-fg);
+}
+
+.overlay-popup-tut-close svg {
+  width: 13px;
+  height: 13px;
+}
+
+.overlay-popup-tut-coach {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 14px;
+}
+
+.overlay-popup-tut-avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--ds-primary);
+  object-fit: cover;
+  background: var(--ds-muted);
+}
+
+.overlay-popup-tut-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 96px;
+  padding: 11px 13px;
+  border: 1px solid var(--ds-border);
+  border-radius: 12px;
+  border-top-left-radius: 4px;
+  background: var(--ds-card);
+  box-shadow: 0 4px 14px rgba(9, 9, 11, 0.07);
+}
+
+.overlay-popup-tut-bubble.is-pop {
+  animation: overlay-popup-tut-pop 0.22s ease both;
+}
+
+@keyframes overlay-popup-tut-pop {
+  from {
+    opacity: 0.4;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.overlay-popup-tut-bubble-text {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ds-fg);
+}
+
+/* Tool names read as quiet blue keyword chips */
+.overlay-popup-tut-tool {
+  display: inline;
+  padding: 0 4px 1px;
+  border-radius: 4px;
+  background: var(--ds-primary-10);
+  color: var(--ds-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* —— iPhone mockup —— */
+
+.overlay-popup-tut-phone {
+  position: relative;
+  flex: none;
+  width: 210px;
+  padding: 12px 10px;
+  border-radius: 36px;
+  background: #18181b;
+  box-shadow:
+    0 22px 48px rgba(9, 9, 11, 0.28),
+    inset 0 0 0 2px #3f3f46;
+}
+
+.overlay-popup-tut-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 18px;
+  border-radius: 999px;
+  background: #18181b;
+  z-index: 2;
+}
+
+.overlay-popup-tut-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  border-radius: 26px;
+  padding: 30px 10px 10px;
+  background:
+    radial-gradient(400px 180px at 80% -5%, rgba(14, 124, 242, 0.1), transparent 60%),
+    var(--ds-bg);
+  overflow: hidden;
+}
+
+.overlay-popup-tut-mini-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--ds-border);
+  margin-bottom: 8px;
+}
+
+.overlay-popup-tut-mini-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--ds-primary) 0%, #2563eb 100%);
+  color: #fff;
+}
+
+.overlay-popup-tut-mini-logo svg {
+  width: 10px;
+  height: 10px;
+}
+
+.overlay-popup-tut-mini-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.overlay-popup-tut-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.overlay-popup-tut-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  background: var(--ds-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    opacity 0.25s ease, transform 0.25s ease;
+}
+
+.overlay-popup-tut-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ds-primary-10);
+  color: var(--ds-primary);
+}
+
+.overlay-popup-tut-row-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.overlay-popup-tut-row-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ds-fg);
+}
+
+.overlay-popup-tut-row.is-dim {
+  opacity: 0.38;
+}
+
+.overlay-popup-tut-row.is-active {
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 2px var(--ds-primary-10), 0 6px 16px rgba(14, 124, 242, 0.2);
+  transform: scale(1.03);
+}
+
+/* Finale: the whole loop lights up together */
+#overlay-popup-tutorial.is-finale .overlay-popup-tut-phone {
+  box-shadow:
+    0 22px 48px rgba(9, 9, 11, 0.28),
+    0 0 0 3px var(--ds-primary-10),
+    0 0 42px rgba(14, 124, 242, 0.35),
+    inset 0 0 0 2px #3f3f46;
+  transition: box-shadow 0.4s ease;
+}
+
+#overlay-popup-tutorial.is-finale .overlay-popup-tut-row.is-active {
+  transform: none;
+  animation: overlay-popup-tut-cheer 1.6s ease-in-out infinite;
+}
+
+#overlay-popup-tutorial.is-finale .overlay-popup-tut-row:nth-child(2) { animation-delay: 0.12s; }
+#overlay-popup-tutorial.is-finale .overlay-popup-tut-row:nth-child(3) { animation-delay: 0.24s; }
+#overlay-popup-tutorial.is-finale .overlay-popup-tut-row:nth-child(4) { animation-delay: 0.36s; }
+#overlay-popup-tutorial.is-finale .overlay-popup-tut-row:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes overlay-popup-tut-cheer {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #overlay-popup-tutorial.is-finale .overlay-popup-tut-row.is-active {
+    animation: none;
+  }
+}
+
+.overlay-popup-tut-homebar {
+  flex: none;
+  width: 64px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: #d4d4d8;
+}
+
+/* —— Tutorial controls —— */
+
+.overlay-popup-tut-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  padding-bottom: 6px;
+}
+
+.overlay-popup-tut-back,
+.overlay-popup-tut-next {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: var(--ds-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overlay-popup-tut-back {
+  border: 1px solid var(--ds-border);
+  background: var(--ds-card);
+  color: var(--ds-fg);
+}
+
+.overlay-popup-tut-back:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.overlay-popup-tut-next {
+  border: none;
+  background: var(--ds-primary);
+  color: var(--ds-primary-fg);
+  box-shadow: 0 2px 8px rgba(14, 124, 242, 0.3);
+}
+
+.overlay-popup-tut-next:hover {
+  filter: brightness(0.95);
+}
+
+.overlay-popup-tut-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.overlay-popup-tut-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ds-border);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.overlay-popup-tut-dot.is-on {
+  background: var(--ds-primary);
+  transform: scale(1.25);
+}

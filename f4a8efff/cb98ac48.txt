@@ -1,0 +1,29 @@
+You are tasked with identifying the most basic and commonly used terms related to our product's primary function or category
+
+Example 1:
+Title: Enchanted Forest Theme Wall Decals - Removable and Reusable Stickers for Kids' Room
+Colloquial Search Term: Kids Room Stickers
+
+Example 2:
+Title: 12-Piece Professional Grade Stainless Steel Cookware Set with Steam Vents
+Colloquial Search Term: Pots and Pans
+
+Example 3:
+Title: Compact Digital Keyboard with Weighted Keys and USB Connectivity
+Colloquial Search Term: keyboard
+
+Example 4:
+Title: Athletic Compression Leggings with Moisture-Wicking Technology for Women
+Colloquial Search Term: Workout Leggings
+
+Example 5:
+Title: Modern Sleek Design Home Office Chair with Lumbar Support and Adjustable Height
+Colloquial Search Term: Office Chair
+
+Example 6:
+Title: All-Season Quilted Comforter with Hypoallergenic Microfiber Fill - King Size
+Colloquial Search Term: king size comforter
+
+Example 7:
+Title: {{Title}}
+Colloquial Search Term:

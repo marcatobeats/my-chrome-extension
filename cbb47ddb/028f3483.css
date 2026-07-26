@@ -1,0 +1,408 @@
+/* ───────────────────────────────────────────────────────── */
+/* Base page styling */
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+.vero-v {
+  display: inline-block;
+  cursor: pointer;
+  transition: color 0.25s ease, transform 0.2s ease;
+  margin: 0 2px 0 1px; /* tighter kerning */
+  line-height: 1;
+  vertical-align: baseline;
+}
+.vero-v:hover {
+  color: #c62828; /* red */
+  transform: scale(1.05) rotate(-1deg);
+}
+.controls, .controls-bottom {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.controls-bottom {
+  justify-content: flex-end;
+}
+.controls input, .controls button, .controls label, .controls select {
+  margin-right: 10px;
+  margin-left: 5px;
+  /* padding: 6px 12px; */
+}
+#position {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+/* Mark a raw‐table row as “processing” (pale yellow) */
+tr.processing {
+  background-color: #fff3cd;
+}
+/* Mark a raw‐table row as “done” (pale green) */
+tr.done {
+  background-color: #d4edda;
+}
+
+/* Container for each table, with a minimum height to prevent collapse */
+.table-container {
+  position: relative;
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid #ccc;
+  padding: 5px;
+  min-height: 200px;
+}
+table thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+/* Overlay that covers the entire page (used when importing) */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  z-index: 999;
+}
+
+/* Generic “hidden” utility */
+.hidden {
+  display: none;
+}
+
+/* Loader box (for chunked rendering) */
+.loader-box {
+  margin: 15px 0;
+  padding: 12px 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9f9f9;
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #333;
+  width: 100%;
+  max-width: 400px;
+}
+.loader-box.hidden {
+  display: none;
+}
+.progress-bar {
+  margin-top: 8px;
+  height: 10px;
+  background: #eee;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #3b82f6; /* blue */
+  transition: width 0.2s ease-out;
+}
+
+/* ───────────────────────────────────────────────────────── */
+/* Fade-in animation for every processed‐table row */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#processedTable tbody tr {
+  animation: fadeIn 0.4s ease-in forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes flashHighlight {
+  0%   { background-color: #e0f7fa; }  /* soft cyan */
+  50%  { background-color: #c8e6c9; }  /* soft green */
+  100% { background-color: #ffffff; } /* fade back to white */
+}
+
+#processedTable tbody tr.highlighted-row {
+  animation:
+    flashHighlight 1.2s ease-out,
+    fadeIn 0.4s ease-in;
+}
+
+/* Scan toggles container default hidden and layout */
+.scan-toggles {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  margin: 6px 0 10px 0;
+}
+.scan-toggles:not(.hidden) {
+  display: flex;
+}
+
+/* Clean inline VERO status layout */
+.vero-status-container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px 12px;
+}
+.vero-status-text {
+  white-space: pre-wrap;
+  max-width: 620px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.btn-remove-chip {
+  justify-self: end;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  background: #f7f7f7;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.05s ease;
+}
+.btn-remove-chip:hover { background: #f0f0f0; border-color: #ccc; }
+.btn-remove-chip:active { transform: scale(0.98); }
+
+
+/* Hide all .spinner elements by default */
+.spinner {
+  display: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ccc;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* When the .spinner no longer has “hidden”, show it */
+.spinner:not(.hidden) {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ───────────────────────────────────────────────────────── */
+/* Overlay that covers only the raw‐table area */
+#loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* sits above the table */
+}
+#loadingOverlay .spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ccc;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+#loadingOverlay.hidden {
+  display: none;
+}
+/* ───────────────────────────────────────────────────────── */
+
+#blockModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+}
+
+#blockModal.hidden {
+  display: none;
+}
+
+.block-modal-content {
+  background: #1e1e1e;
+  padding: 40px 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.block-modal-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.block-modal-content .subtext {
+  font-size: 0.95rem;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.countdown-box {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffcc00;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); opacity: 1; }
+  50%  { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+
+.icon-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-buttons button {
+  font-size: 20px;
+  padding: 10px;
+  border: none;
+  background: white; /* cleaner than gray */
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.icon-buttons button:hover {
+  background: #f0f0f0;
+  transform: scale(1.1);
+}
+
+.icon-buttons button:active {
+  transform: scale(0.95);
+}
+
+
+/* 1) Make the overlay fill the screen and allow scrolling if modal is taller */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* if the modal-content ends up taller than the screen, allow the page to scroll */
+  overflow-y: auto;
+  padding: 20px; /* so that very tall content doesn’t butt right up against the edges */
+}
+
+/* 2) Don’t force a full “height: 100%” on the content—use a max-height instead */
+.modal-content {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+
+  /* cap the height to 90% of the viewport; if it’s taller, enable an internal scrollbar */
+  max-height: 90vh;
+  overflow-y: auto;
+
+  /* keep the flex‐column behavior so our Start Tracking button can still sit at the bottom */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3) Button stays pinned to the bottom-right of the modal-content */
+#startTrackingBtn {
+  margin-top: auto;      /* push to bottom of flex column */
+  align-self: flex-end;  /* push to right */
+}
+
+
+
+/* ───────────────────────────────────────────────────────── */
+/* Quick Start Section Styles */
+.quick-start-section {
+  background: #f0f8ff;           /* light bluish background for emphasis */
+  border-left: 4px solid #3b82f6; /* bold blue accent on the left */
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-start-section button#quickStartBtn {
+  background-color: #3b82f6;  /* eBay-blue accent */
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.quick-start-section button#quickStartBtn::before {
+  content: "🚀";         /* rocket icon to signify “quick start” */
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.quick-start-section button#quickStartBtn:hover {
+  background-color: #2563eb; /* slightly darker on hover */
+}
+
+.quick-start-section small {
+  display: block;
+  margin-top: 8px;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+/* Example placement for explanatory text under the button */
+.quick-start-section small::before {
+  content: "ℹ️";
+  margin-right: 6px;
+}

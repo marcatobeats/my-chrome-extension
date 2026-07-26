@@ -1,0 +1,735 @@
+@font-face {
+  font-family: "Market Sans";
+  src: url("https://ir.ebaystatic.com/cr/v/c1/market-sans/v1.0/MarketSans-Regular-WebS.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Market Sans";
+  src: url("https://ir.ebaystatic.com/cr/v/c1/market-sans/v1.0/MarketSans-SemiBold-WebS.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Market Sans";
+  src: url("https://ir.ebaystatic.com/cr/v/c1/market-sans/v1.0/MarketSans-Bold-WebS.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --snipe-blue: #0e7cf2;
+  --snipe-font: "Market Sans", "Plus Jakarta Sans", Arial, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--snipe-font);
+  background: #f3f3f4;
+  color: #18181b;
+  -webkit-font-smoothing: antialiased;
+}
+
+.snipe-root {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.snipe-empty {
+  margin-top: 40px;
+  text-align: center;
+  color: #71717a;
+}
+
+.snipe-splash {
+  margin-top: 56px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.snipe-splash .snipe-spinner {
+  width: 36px;
+  height: 36px;
+  color: var(--snipe-blue);
+}
+
+.snipe-splash .snipe-spinner svg {
+  width: 36px;
+  height: 36px;
+}
+
+.snipe-splash-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #3f3f46;
+  letter-spacing: -0.02em;
+}
+
+.snipe-splash-text {
+  margin: 0;
+  max-width: 220px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #71717a;
+}
+
+.snipe-fade-in {
+  animation: snipe-fade-up 0.45s ease both;
+}
+
+@keyframes snipe-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.snipe-empty-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #3f3f46;
+  margin-bottom: 6px;
+}
+
+.snipe-empty-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.snipe-card {
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.snipe-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 168px;
+  padding: 12px;
+  background: #f4f5f7;
+}
+
+.snipe-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.snipe-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--snipe-blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 10px rgba(14, 124, 242, 0.35);
+}
+
+.snipe-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.snipe-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #f7f7f8;
+}
+
+.snipe-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+.snipe-seller {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #8a8a93;
+}
+
+.snipe-seller-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+.snipe-price-row {
+  padding-top: 10px;
+  border-top: 1px solid #ebebef;
+}
+
+.snipe-price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #16a34a;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— eBay vs Amazon compare —— one flat sheet, shared column —— */
+
+.snipe-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  overflow: hidden;
+}
+
+.snipe-compare-head {
+  padding: 8px 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #a1a1aa;
+  border-bottom: 1px solid #ececef;
+  background: #fafafa;
+}
+
+.snipe-compare-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.snipe-compare-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f2;
+  background: transparent;
+  border-radius: 0;
+}
+
+.snipe-compare-label {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: #71717a;
+}
+
+.snipe-compare-ebay .snipe-compare-label {
+  color: #16a34a;
+}
+
+.snipe-compare-amazon .snipe-compare-label {
+  color: #c45500;
+}
+
+.snipe-compare-value {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  text-align: right;
+  min-width: 4.5em;
+}
+
+.snipe-compare-ebay .snipe-compare-value {
+  color: #16a34a;
+}
+
+.snipe-compare-amazon .snipe-compare-value {
+  color: #b12704;
+}
+
+.snipe-compare-value.is-pending {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a1a1aa;
+  letter-spacing: 0;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.snipe-profit-slot {
+  border-radius: 0;
+  background: #fafafa;
+  border: 0;
+  border-top: 1px solid #ececef;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.snipe-profit-block {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px 4px;
+}
+
+.snipe-profit-label {
+  font-size: 12px;
+  font-weight: 650;
+  color: #71717a;
+}
+
+.snipe-profit-right {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.snipe-profit-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: right;
+  min-width: 4.5em;
+}
+
+.snipe-profit-pct {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #16a34a;
+  min-width: 2.75em;
+  text-align: right;
+}
+
+.snipe-profit-block.is-loss .snipe-profit-value {
+  color: #dc2626;
+}
+
+.snipe-profit-block.is-loss .snipe-profit-pct {
+  background: transparent;
+  color: #dc2626;
+}
+
+.snipe-profit-block.is-strong .snipe-profit-value,
+.snipe-profit-block.is-thin .snipe-profit-value {
+  color: #16a34a;
+}
+
+.snipe-profit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+}
+
+.snipe-profit-waiting {
+  justify-content: flex-start;
+  gap: 10px;
+  color: #71717a;
+  min-height: 0;
+  padding: 12px;
+}
+
+.snipe-profit-waiting-text {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.snipe-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--snipe-blue);
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.snipe-spinner svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.snipe-spinner-track {
+  stroke: rgba(14, 124, 242, 0.2);
+}
+
+.snipe-spinner-arc {
+  stroke: currentColor;
+  transform-origin: 12px 12px;
+  animation: snipe-spin 0.7s linear infinite;
+}
+
+@keyframes snipe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.snipe-profit-waiting .snipe-spinner {
+  width: 18px;
+  height: 18px;
+}
+
+.snipe-profit-waiting .snipe-spinner svg {
+  width: 18px;
+  height: 18px;
+}
+
+.snipe-profit-hint {
+  padding: 0 12px 10px;
+  font-size: 11px;
+  color: #a1a1aa;
+  line-height: 1.35;
+}
+
+.snipe-profit-hint-idle {
+  padding: 12px;
+}
+
+.snipe-fees {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #ececef;
+  overflow: hidden;
+}
+
+.snipe-fees-summary {
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #52525b;
+  cursor: pointer;
+  list-style: none;
+}
+
+.snipe-fees-summary::-webkit-details-marker {
+  display: none;
+}
+
+.snipe-fees-body {
+  padding: 0 12px 10px;
+  font-size: 11.5px;
+  color: #8a8a93;
+  line-height: 1.4;
+}
+
+.snipe-history th,
+.snipe-history td {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.snipe-history {
+  border: 1px solid #ececef;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.snipe-history-label {
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #a1a1aa;
+  background: #fafafa;
+  border-bottom: 1px solid #ececef;
+}
+
+.snipe-history table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+.snipe-history th,
+.snipe-history td {
+  border: 1px solid #e5e7eb;
+  padding: 5px 8px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.snipe-history th {
+  background: #f4f5f7;
+  color: #52525b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.snipe-history td {
+  color: #3f3f46;
+  background: #fff;
+}
+
+.snipe-history td:last-child {
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.snipe-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.snipe-keep-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.snipe-keep-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #71717a;
+}
+
+.snipe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--snipe-blue);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.snipe-btn:hover {
+  background: #0b6ad4;
+}
+
+.snipe-btn-ghost {
+  background: #fff;
+  color: #3f3f46;
+  box-shadow: inset 0 0 0 1px #e4e4e7;
+}
+
+.snipe-btn-ghost:hover {
+  background: #fff;
+  color: #fff;
+  background: var(--snipe-blue);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0c0c0e;
+    color: #f4f4f5;
+  }
+
+  .snipe-card {
+    background: #16161c;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 14px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .snipe-media {
+    background: #101016;
+  }
+
+  .snipe-media img {
+    background: #0e1218;
+  }
+
+  .snipe-identity {
+    background: #101016;
+  }
+
+  .snipe-price-row {
+    border-top-color: #22222a;
+  }
+
+  .snipe-price {
+    color: #34d399;
+  }
+
+  .snipe-compare {
+    border-color: #2a2a32;
+    background: #16161c;
+  }
+
+  .snipe-compare-head {
+    color: #71717a;
+    background: #121218;
+    border-bottom-color: #2a2a32;
+  }
+
+  .snipe-compare-row {
+    border-bottom-color: #24242b;
+    background: transparent;
+  }
+
+  .snipe-compare-ebay .snipe-compare-label,
+  .snipe-compare-ebay .snipe-compare-value {
+    color: #34d399;
+  }
+
+  .snipe-compare-amazon .snipe-compare-label {
+    color: #fb923c;
+  }
+
+  .snipe-compare-amazon .snipe-compare-value {
+    color: #f97316;
+  }
+
+  .snipe-compare-value.is-pending {
+    color: #71717a;
+  }
+
+  .snipe-profit-slot {
+    background: #121218;
+    border-top-color: #2a2a32;
+  }
+
+  .snipe-profit-waiting {
+    color: #a1a1aa;
+  }
+
+  .snipe-spinner {
+    color: #60a5fa;
+  }
+
+  .snipe-profit-block.is-strong .snipe-profit-value,
+  .snipe-profit-block.is-thin .snipe-profit-value {
+    color: #34d399;
+  }
+
+  .snipe-profit-block.is-strong .snipe-profit-pct,
+  .snipe-profit-block.is-thin .snipe-profit-pct {
+    background: transparent;
+    color: #34d399;
+  }
+
+  .snipe-profit-block.is-loss .snipe-profit-value {
+    color: #f87171;
+  }
+
+  .snipe-profit-block.is-loss .snipe-profit-pct {
+    background: transparent;
+    color: #f87171;
+  }
+
+  .snipe-fees {
+    border-top-color: #2a2a32;
+    background: transparent;
+  }
+
+  .snipe-fees-summary {
+    color: #a1a1aa;
+  }
+
+  .snipe-history {
+    border-color: #24242b;
+  }
+
+  .snipe-history-label {
+    background: #16161c;
+    border-bottom-color: #24242b;
+    color: #71717a;
+  }
+
+  .snipe-history th {
+    background: #1a1a22;
+    color: #a1a1aa;
+  }
+
+  .snipe-history th,
+  .snipe-history td {
+    border-color: #2a2a34;
+  }
+
+  .snipe-history td {
+    background: #121218;
+    color: #d4d4d8;
+  }
+
+  .snipe-history td:last-child {
+    color: #f87171;
+  }
+
+  .snipe-splash-title {
+    color: #e4e4e7;
+  }
+
+  .snipe-splash-text {
+    color: #a1a1aa;
+  }
+
+  .snipe-empty-title {
+    color: #d4d4d8;
+  }
+
+  .snipe-btn-ghost {
+    background: #1a1a20;
+    color: #d4d4d8;
+    box-shadow: inset 0 0 0 1px #2a2a32;
+  }
+}

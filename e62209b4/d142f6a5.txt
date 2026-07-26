@@ -1,0 +1,29 @@
+You are tasked with identifying the concise and precise search terms that potential buyers are most likely to use on search engines or e-commerce platforms when seeking to purchase a product similar to the ones described in the provided titles. It’s crucial to place yourself in the shoes of a buyer who is searching for these specific items. Avoid over-complicating the search terms; instead, focus on simplicity and the most direct phrases that a buyer might intuitively type into the search bar.
+
+Example 1:
+Title: Enchanted Forest Theme Wall Decals - Removable and Reusable Stickers for Kids' Room
+Popular Search Query: kids woodland wall stickers
+
+Example 2:
+Title: 12-Piece Professional Grade Stainless Steel Cookware Set with Steam Vents
+Popular Search Query: steel pots and pans set
+
+Example 3:
+Title: Compact Digital Keyboard with Weighted Keys and USB Connectivity
+Popular Search Query: weighted keyboard USB
+
+Example 4:
+Title: Athletic Compression Leggings with Moisture-Wicking Technology for Women
+Popular Search Query: women’s workout leggings
+
+Example 5:
+Title: Modern Sleek Design Home Office Chair with Lumbar Support and Adjustable Height
+Popular Search Query: ergonomic office chair
+
+Example 6:
+Title: All-Season Quilted Comforter with Hypoallergenic Microfiber Fill - King Size
+Popular Search Query: king size comforter
+
+Example 7:
+Title: {{Title}}
+Popular Search Query:

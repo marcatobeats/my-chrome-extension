@@ -1,0 +1,2991 @@
+/* DropSync overlay — Bulk Poster Settings
+   Tool aesthetic: sharp controls, no pill buttons, flat chrome. */
+
+@import url("../shared/tokens.css");
+
+body.overlay-bulk-poster {
+  --bp-radius: 6px;
+  --bp-radius-lg: 12px;
+  --bp-header-h: 48px;
+  --bp-footer-h: 40px;
+  /* Visual weight at 100% browser zoom — fills the screen like ~125% without CSS zoom */
+  --bp-title: 20px;
+  --bp-paste-title: 24px;
+  --bp-paste-sub: 15px;
+  --bp-btn: 15px;
+  --bp-clip-h: 44px;
+  --bp-list-h: 50px;
+  margin: 0;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  min-height: 0 !important;
+  padding: 0;
+  padding-bottom: 0 !important;
+  font-family: var(--ds-font-sans);
+  color: var(--ds-fg);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1100px 480px at 12% -8%, rgba(14, 124, 242, 0.09), transparent 62%),
+    radial-gradient(900px 440px at 88% -12%, rgba(99, 102, 241, 0.08), transparent 62%),
+    linear-gradient(180deg, #edf1fa 0%, #f2f4fa 50%, #f4f5f9 100%);
+  background-attachment: fixed;
+  zoom: 1;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+}
+
+html:has(body.overlay-bulk-poster) {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark {
+  --ds-bg: #09090b;
+  --ds-fg: #fafafa;
+  --ds-border: #3f3f46;
+  --ds-muted: #18181b;
+  --ds-muted-fg: #a1a1aa;
+  --ds-card: #111113;
+  --ds-card-border: #27272a;
+  color: var(--ds-fg);
+  background: #050505;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark header {
+  background: #111113;
+  border-bottom-color: #27272a;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-workspace,
+body.overlay-bulk-poster.overlay-bp-dark textarea#amazon-links,
+body.overlay-bulk-poster.overlay-bp-dark textarea#add-links,
+body.overlay-bulk-poster.overlay-bp-dark .progress-container,
+body.overlay-bulk-poster.overlay-bp-dark .form-group,
+body.overlay-bulk-poster.overlay-bp-dark .toggle-row,
+body.overlay-bulk-poster.overlay-bp-dark section.bulk-list #standard-listing-button,
+body.overlay-bulk-poster.overlay-bp-dark section.bulk-list #pause_button,
+body.overlay-bulk-poster.overlay-bp-dark section.bulk-list #resume_button,
+body.overlay-bulk-poster.overlay-bp-dark section.bulk-list #status-report,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-discord,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-theme-toggle,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-secondary-actions .clear,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-secondary-actions #reset-btn,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-secondary-actions #clear-btn {
+  background: #111113;
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-status-summary,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-status-body,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-config-summary {
+  background: #0c0c0e;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-card,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-welcome-card {
+  background: #111113 !important;
+  border-color: #3f3f46;
+  color: #fafafa;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-title,
+body.overlay-bulk-poster.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-kicker {
+  color: #fafafa;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-copy,
+body.overlay-bulk-poster.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-author-sub {
+  color: #a1a1aa;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark #overlay-bp-welcome a.overlay-bp-welcome-secondary {
+  background: #18181b;
+  border-color: #3f3f46;
+  color: #fafafa;
+}
+
+/* —— App chrome —— */
+body.overlay-bulk-poster header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px 0 28px;
+  height: 56px;
+  background: var(--ds-card);
+  border-bottom: 1px solid var(--ds-border);
+  box-shadow: none;
+  text-align: left;
+}
+
+body.overlay-bulk-poster header h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+body.overlay-bulk-poster .overlay-bp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-mark {
+  color: var(--ds-fg);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body.overlay-bulk-poster .overlay-bp-product {
+  color: var(--ds-muted-fg);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+body.overlay-bulk-poster .overlay-bp-product::before {
+  content: "/";
+  display: inline-block;
+  margin: 0 8px;
+  color: var(--ds-border);
+  font-weight: 500;
+}
+
+body.overlay-bulk-poster .overlay-bp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+body.overlay-bulk-poster .overlay-bp-theme-toggle,
+body.overlay-bulk-poster .overlay-bp-discord {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  background: var(--ds-card);
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+body.overlay-bulk-poster .overlay-bp-theme-toggle:hover,
+body.overlay-bulk-poster .overlay-bp-discord:hover {
+  background: var(--ds-muted);
+  border-color: color-mix(in srgb, var(--ds-primary) 25%, var(--ds-border));
+  color: var(--ds-primary);
+}
+
+/* —— Welcome modal (id selectors so it shows even if body class races) —— */
+#overlay-bp-welcome,
+body.overlay-bulk-poster .overlay-bp-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: overlay-bp-welcome-in 0.18s ease;
+}
+
+#overlay-bp-welcome.is-leaving,
+body.overlay-bulk-poster .overlay-bp-welcome.is-leaving {
+  animation: overlay-bp-welcome-out 0.16s ease forwards;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-backdrop,
+body.overlay-bulk-poster .overlay-bp-welcome-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-card,
+body.overlay-bulk-poster .overlay-bp-welcome-card {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+  padding: 36px 36px 28px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-author,
+body.overlay-bulk-poster .overlay-bp-welcome-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 22px;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-avatar,
+body.overlay-bulk-poster .overlay-bp-welcome-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e4e4e7;
+  background: #f4f4f5;
+  flex-shrink: 0;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-kicker,
+body.overlay-bulk-poster .overlay-bp-welcome-kicker {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #09090b;
+  line-height: 1.3;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-author-sub,
+body.overlay-bulk-poster .overlay-bp-welcome-author-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #71717a;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-title,
+body.overlay-bulk-poster .overlay-bp-welcome-title {
+  margin: 0 0 16px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #09090b;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-copy,
+body.overlay-bulk-poster .overlay-bp-welcome-copy {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-actions,
+body.overlay-bulk-poster .overlay-bp-welcome-actions {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #e4e4e7;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-actions-single,
+body.overlay-bulk-poster .overlay-bp-welcome-actions-single {
+  grid-template-columns: 1fr;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-page,
+body.overlay-bulk-poster .overlay-bp-welcome-page {
+  display: none;
+  animation: overlay-bp-welcome-in 0.2s ease;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-page.is-active,
+body.overlay-bulk-poster .overlay-bp-welcome-page.is-active {
+  display: block;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-hero-emoji,
+body.overlay-bulk-poster .overlay-bp-welcome-hero-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 0 14px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+  font-size: 36px;
+  line-height: 1;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-step,
+body.overlay-bulk-poster .overlay-bp-welcome-step {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0e7cf2;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-link,
+body.overlay-bulk-poster .overlay-bp-welcome-link {
+  color: #0e7cf2;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-chips,
+body.overlay-bulk-poster .overlay-bp-welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-chip,
+body.overlay-bulk-poster .overlay-bp-welcome-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  background: #f8fbff;
+  color: #1e3a5f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-dots,
+body.overlay-bulk-poster .overlay-bp-welcome-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-dot,
+body.overlay-bulk-poster .overlay-bp-welcome-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4d4d8;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-dot.is-active,
+body.overlay-bulk-poster .overlay-bp-welcome-dot.is-active {
+  width: 22px;
+  border-radius: 999px;
+  background: #0e7cf2;
+}
+
+body.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-hero-emoji {
+  background: linear-gradient(145deg, #172554 0%, #1e3a8a 100%);
+}
+
+body.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-chip {
+  background: #18181b;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+
+body.overlay-bp-dark #overlay-bp-welcome .overlay-bp-welcome-actions {
+  border-top-color: #3f3f46;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-primary,
+body.overlay-bulk-poster .overlay-bp-welcome-primary {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border: 1px solid #0e7cf2;
+  border-radius: 8px;
+  background: #0e7cf2;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#overlay-bp-welcome a.overlay-bp-welcome-secondary,
+body.overlay-bulk-poster a.overlay-bp-welcome-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #09090b;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  #overlay-bp-welcome .overlay-bp-welcome-actions,
+  body.overlay-bulk-poster .overlay-bp-welcome-actions {
+    grid-template-columns: 1fr;
+  }
+
+  #overlay-bp-welcome .overlay-bp-welcome-title,
+  body.overlay-bulk-poster .overlay-bp-welcome-title {
+    font-size: 22px;
+  }
+}
+
+@keyframes overlay-bp-welcome-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-bp-welcome-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* —— Empty links tip (centered card; no hole / no floating field) —— */
+body.overlay-bp-spotlight-on header,
+body.overlay-bp-spotlight-on .overlay-bp-workspace {
+  opacity: 0.35;
+  filter: grayscale(0.2);
+  pointer-events: none;
+  transition: opacity 0.55s ease, filter 0.55s ease;
+}
+
+#overlay-bp-empty-links {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+#overlay-bp-empty-links.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+#overlay-bp-empty-links.is-visible .overlay-bp-empty-links-scrim {
+  opacity: 1;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-card {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  padding: 28px 28px 22px;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  font-family: var(--ds-font-sans, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
+  text-align: center;
+  transform: translateY(14px) scale(0.98);
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+}
+
+#overlay-bp-empty-links.is-visible .overlay-bp-empty-links-card {
+  transform: none;
+  opacity: 1;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+  font-size: 30px;
+  line-height: 1;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #09090b;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-copy {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #52525b;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-actions {
+  display: grid;
+  gap: 10px;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #0e7cf2;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(14, 124, 242, 0.28);
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-primary:hover {
+  background: #0b6ad4;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-secondary {
+  height: 44px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #52525b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#overlay-bp-empty-links .overlay-bp-empty-links-secondary:hover {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+body.overlay-bp-dark #overlay-bp-empty-links .overlay-bp-empty-links-card {
+  background: #111113;
+  border-color: #3f3f46;
+}
+
+body.overlay-bp-dark #overlay-bp-empty-links .overlay-bp-empty-links-emoji {
+  background: linear-gradient(145deg, #172554 0%, #1e3a8a 100%);
+}
+
+body.overlay-bp-dark #overlay-bp-empty-links .overlay-bp-empty-links-title {
+  color: #fafafa;
+}
+
+body.overlay-bp-dark #overlay-bp-empty-links .overlay-bp-empty-links-copy {
+  color: #a1a1aa;
+}
+
+body.overlay-bp-dark #overlay-bp-empty-links .overlay-bp-empty-links-secondary {
+  background: #18181b;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+
+/* —— Page frame: one screen, List to eBay always in view —— */
+body.overlay-bulk-poster > header {
+  flex: 0 0 auto;
+  height: var(--bp-header-h);
+  box-sizing: border-box;
+}
+
+body.overlay-bulk-poster section.bulk-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(1180px, calc(100% - 24px));
+  margin: 6px auto;
+  margin-bottom: calc(var(--bp-footer-h) + 6px);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster .overlay-bp-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  background: var(--ds-card);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--bp-radius-lg);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster .overlay-bp-hero {
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-title {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: var(--bp-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
+  line-height: 1.2;
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-sub {
+  margin: 4px 0 0 26px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+  line-height: 1.25;
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 14px;
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster .overlay-bp-link-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-muted);
+  color: var(--ds-muted-fg);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-right: 8px;
+  color: var(--ds-primary);
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+body.overlay-bulk-poster .overlay-bp-eyebrow {
+  display: none;
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-text {
+  min-width: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-hero-meta {
+  flex: none;
+}
+
+body.overlay-bulk-poster .overlay-bp-link-count.has-links {
+  border-color: color-mix(in srgb, var(--ds-primary) 32%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-primary) 8%, var(--ds-card));
+  color: var(--ds-primary);
+}
+
+body.overlay-bulk-poster textarea#amazon-links,
+body.overlay-bulk-poster textarea#add-links {
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+  max-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--bp-radius);
+  background: color-mix(in srgb, var(--ds-muted) 55%, var(--ds-card));
+  font-family: var(--ds-font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ds-fg);
+  resize: none;
+  overflow-y: auto;
+  box-sizing: border-box;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* Slim scrollbar so overflow feels intentional, not clunky */
+body.overlay-bulk-poster textarea#amazon-links::-webkit-scrollbar,
+body.overlay-bulk-poster textarea#add-links::-webkit-scrollbar {
+  width: 10px;
+}
+
+body.overlay-bulk-poster textarea#amazon-links::-webkit-scrollbar-track,
+body.overlay-bulk-poster textarea#add-links::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.overlay-bulk-poster textarea#amazon-links::-webkit-scrollbar-thumb,
+body.overlay-bulk-poster textarea#add-links::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(9, 9, 11, 0.18);
+  background-clip: padding-box;
+}
+
+body.overlay-bulk-poster textarea#amazon-links::-webkit-scrollbar-thumb:hover,
+body.overlay-bulk-poster textarea#add-links::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(9, 9, 11, 0.32);
+}
+
+body.overlay-bulk-poster textarea#amazon-links:focus,
+body.overlay-bulk-poster textarea#add-links:focus {
+  outline: none;
+  border-color: var(--ds-primary);
+  background: var(--ds-card);
+  box-shadow: 0 0 0 2px var(--ds-primary-10);
+}
+
+/* One dense toolbar row — primary grows to fill empty width */
+body.overlay-bulk-poster .overlay-bp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Typewriter hint: its own quiet row between the textarea and the buttons */
+body.overlay-bulk-poster .overlay-bp-cta-hint {
+  margin: 10px 0 0;
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+  line-height: 1.35;
+}
+
+body.overlay-bulk-poster .overlay-bp-typewriter::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: overlay-bp-caret 1.05s steps(1) infinite;
+}
+
+@keyframes overlay-bp-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+body.overlay-bulk-poster .overlay-bulk-actions {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+
+body.overlay-bulk-poster .overlay-bulk-actions-secondary,
+body.overlay-bulk-poster .overlay-bp-secondary-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  margin-left: auto;
+}
+
+/* Shared button */
+body.overlay-bulk-poster section.bulk-list button {
+  font-family: var(--ds-font-sans) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  height: 48px !important;
+  padding: 0 18px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  transform: none !important;
+  box-shadow: none !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+
+body.overlay-bulk-poster section.bulk-list button:hover {
+  transform: none !important;
+  filter: none;
+}
+
+body.overlay-bulk-poster section.bulk-list button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--bp-list-h) !important;
+  padding: 0 20px !important;
+  font-size: var(--bp-btn) !important;
+  font-weight: 650 !important;
+  color: #fff !important;
+  background: #0e7cf2 !important;
+  border: 1px solid #0c6fd9 !important;
+  box-shadow: none !important;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn:hover {
+  background: #0c6fd9 !important;
+  border-color: #0a5fc4 !important;
+  box-shadow: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn:active {
+  background: #0a5fc4 !important;
+}
+
+/* Soft one-time sheen on first paint only — never loops on hover */
+body.overlay-bulk-poster section.bulk-list #list-btn.overlay-bp-list-premium::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  transform: skewX(-16deg);
+  animation: overlay-bp-list-sheen 0.9s ease-out 0.5s 1 both;
+  pointer-events: none;
+}
+
+@keyframes overlay-bp-list-sheen {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+body.overlay-bulk-poster .overlay-bp-list-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #fff;
+  opacity: 0.95;
+}
+
+body.overlay-bulk-poster .overlay-bp-list-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+/* Calm premium CTA — no bounce, no hover sheen loop, no twinkle */
+body.overlay-bulk-poster section.bulk-list #list-btn.overlay-bp-list-premium {
+  transform: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.overlay-bp-list-premium:hover {
+  transform: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.overlay-bp-list-premium:active {
+  transform: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.overlay-bp-list-premium:hover::after {
+  animation: none;
+}
+
+body.overlay-bulk-poster .overlay-bp-list-label {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-size: 15px;
+}
+
+body.overlay-bulk-poster .overlay-bp-list-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: none;
+  box-shadow: none;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.overlay-bp-list-premium:hover
+  .overlay-bp-list-badge {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Muted CTA: hover must not flip badge / icon colors */
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted:hover,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled:hover {
+  color: var(--ds-muted-fg) !important;
+  background: var(--ds-muted) !important;
+  border-color: var(--ds-border) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted:hover .overlay-bp-list-badge,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled:hover .overlay-bp-list-badge,
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted.overlay-bp-list-premium:hover
+  .overlay-bp-list-badge,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled.overlay-bp-list-premium:hover
+  .overlay-bp-list-badge {
+  background: color-mix(in srgb, var(--ds-fg) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--ds-fg) 12%, transparent) !important;
+  color: var(--ds-muted-fg) !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted:hover .overlay-bp-list-icon,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled:hover .overlay-bp-list-icon {
+  opacity: 0.55 !important;
+  color: var(--ds-muted-fg) !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #standard-listing-button,
+body.overlay-bulk-poster #standard-listing-button.overlay-bp-hidden-tool {
+  display: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #chat-listing-button,
+body.overlay-bulk-poster section.bulk-list #seo-listing-button {
+  color: var(--ds-fg) !important;
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+}
+
+/* —— Product queue —— */
+body.overlay-bulk-poster .overlay-bp-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(420px, 46vh);
+  overflow-y: auto;
+  padding: 4px 2px 8px;
+  margin-bottom: 4px;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+  border: 1px dashed var(--ds-border);
+  border-radius: var(--bp-radius);
+  background: color-mix(in srgb, var(--ds-muted) 55%, var(--ds-card));
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--bp-radius);
+  background: var(--ds-card);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-muted);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ds-muted-fg);
+  letter-spacing: 0.04em;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-row.is-current {
+  border-color: color-mix(in srgb, var(--ds-primary) 55%, var(--ds-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ds-primary) 25%, transparent);
+  background: color-mix(in srgb, var(--ds-primary) 6%, var(--ds-card));
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-row.is-done {
+  opacity: 0.72;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-main {
+  min-width: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ds-fg);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-meta {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-chip {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--ds-border);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ds-muted-fg);
+  background: var(--ds-muted);
+  white-space: nowrap;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-chip.is-current {
+  color: var(--ds-primary);
+  border-color: color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-primary) 10%, var(--ds-card));
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-chip.is-done {
+  color: var(--ds-success, #15803d);
+  border-color: color-mix(in srgb, var(--ds-success, #16a34a) 30%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-success, #16a34a) 8%, var(--ds-card));
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-remove {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ds-muted-fg);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-remove:hover {
+  color: var(--ds-destructive);
+  border-color: color-mix(in srgb, var(--ds-destructive) 30%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-destructive) 6%, var(--ds-card));
+}
+
+/* Paste — the only primary input on the empty screen */
+body.overlay-bulk-poster .overlay-bp-paste-main {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.overlay-bulk-poster.overlay-bp-has-queue .overlay-bp-paste-main {
+  flex: 0 0 auto;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-label {
+  display: none;
+}
+
+body.overlay-bulk-poster.overlay-bp-has-queue .overlay-bp-paste-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ds-fg);
+}
+
+/* Big dropzone — locked until Paste from clipboard opens the gate */
+body.overlay-bulk-poster .overlay-bp-paste-zone {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 180px;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  /* Tight cluster — icon / title / sub / button stay together (no bottom-pinned gap) */
+  padding: 28px 24px;
+  text-align: center;
+  cursor: text;
+  border: 2px dashed color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+  border-radius: 12px;
+  background:
+    radial-gradient(520px 180px at 50% 0%, color-mix(in srgb, var(--ds-primary) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--ds-primary) 4%, var(--ds-card));
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-zone:hover,
+body.overlay-bulk-poster .overlay-bp-paste-zone:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--ds-primary) 55%, var(--ds-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-primary) 12%, transparent);
+}
+
+body.overlay-bulk-poster.overlay-bp-has-queue .overlay-bp-paste-zone,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked .overlay-bp-paste-zone {
+  display: none !important;
+}
+
+/* Gate doors — parents go overflow:visible while unlocking so transforms aren’t clipped */
+body.overlay-bulk-poster.overlay-bp-paste-unlocking .overlay-bp-hero-body,
+body.overlay-bulk-poster.overlay-bp-paste-unlocking .overlay-bp-paste-main,
+body.overlay-bulk-poster.overlay-bp-paste-unlocking .overlay-bp-hero,
+body.overlay-bulk-poster.overlay-bp-paste-unlocking .overlay-bp-workspace {
+  overflow: visible !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-gates {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  pointer-events: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-gate {
+  flex: 1 1 50%;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ds-primary) 12%, var(--ds-card)) 0%,
+      color-mix(in srgb, var(--ds-muted) 70%, var(--ds-card)) 100%
+    );
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 22%, var(--ds-border));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-gate.is-left {
+  border-radius: 10px 0 0 10px;
+  border-right-width: 0;
+  transform-origin: left center;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-gate.is-right {
+  border-radius: 0 10px 10px 0;
+  border-left-width: 0;
+  transform-origin: right center;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-paste-unlocking):not(.overlay-bp-paste-unlocked):not(.overlay-bp-has-queue)
+  .overlay-bp-paste-gates {
+  display: none;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocking .overlay-bp-paste-gates {
+  display: flex;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocking .overlay-bp-paste-zone {
+  opacity: 0.35;
+  transform: scale(0.98);
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocking.overlay-bp-paste-gates-open
+  .overlay-bp-paste-gate.is-left {
+  transform: translateX(-105%);
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocking.overlay-bp-paste-gates-open
+  .overlay-bp-paste-gate.is-right {
+  transform: translateX(105%);
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked .overlay-bp-paste-gates,
+body.overlay-bulk-poster.overlay-bp-has-queue .overlay-bp-paste-gates {
+  display: none;
+}
+
+/* Unlocked empty: filled paste editor (same footprint as dropzone — not a floating toy field) */
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-label,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-foot,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-zone {
+  display: none !important;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-wrap {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 2;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  clip: auto !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  pointer-events: auto !important;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue)
+  .overlay-bp-paste-wrap
+  textarea#amazon-links,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) textarea#amazon-links {
+  flex: 1 1 auto !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 220px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 22px 24px !important;
+  border: 2px dashed color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border)) !important;
+  border-radius: 12px !important;
+  background:
+    radial-gradient(520px 180px at 50% 0%, color-mix(in srgb, var(--ds-primary) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--ds-primary) 4%, var(--ds-card)) !important;
+  color: var(--ds-fg) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  resize: none !important;
+  box-shadow: none !important;
+  caret-color: var(--ds-primary);
+  animation: overlay-bp-field-in 0.35s ease both;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue)
+  textarea#amazon-links:focus {
+  outline: none !important;
+  border-color: color-mix(in srgb, var(--ds-primary) 55%, var(--ds-border)) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-primary) 12%, transparent) !important;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue)
+  .overlay-bp-paste-wrap
+  textarea#amazon-links::placeholder,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue)
+  textarea#amazon-links::placeholder {
+  color: var(--ds-muted-fg) !important;
+  opacity: 0.85;
+}
+
+@keyframes overlay-bp-field-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-bulk-poster .overlay-bp-paste-gate,
+  body.overlay-bulk-poster .overlay-bp-paste-zone,
+  body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue)
+    textarea#amazon-links {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-zone-icon {
+  width: 52px;
+  height: 52px;
+  color: var(--ds-primary);
+  opacity: 0.9;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-zone-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-zone-title {
+  font-size: var(--bp-paste-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
+  line-height: 1.2;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-zone-sub {
+  margin: 0;
+  max-width: 360px;
+  font-size: var(--bp-paste-sub);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-zone-actions {
+  position: relative;
+  z-index: 6;
+  margin-top: 8px;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-clip {
+  height: var(--bp-clip-h) !important;
+  padding: 0 20px !important;
+  font-size: var(--bp-btn) !important;
+  font-weight: 650 !important;
+  color: #fff !important;
+  background: #0e7cf2 !important;
+  border: 1px solid #0c6fd9 !important;
+  border-radius: 10px !important;
+  cursor: pointer;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-clip:hover {
+  background: #0c6fd9 !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-wrap {
+  margin-top: 0;
+}
+
+/* Empty: real textarea sits under the dropzone art so Ctrl+V / typing always work */
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-wrap {
+  /* Full dropzone hit-target for type/paste; button sits above via z-index */
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  clip: auto;
+  overflow: visible;
+  white-space: normal;
+  pointer-events: auto;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-wrap textarea#amazon-links,
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) textarea#amazon-links {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 88px 24px 20px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--ds-fg) !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  resize: none !important;
+  caret-color: var(--ds-primary);
+  box-shadow: none !important;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-wrap textarea#amazon-links::placeholder {
+  color: transparent;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-zone {
+  /* Above transparent textarea so the clip button receives clicks; zone itself is pass-through */
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-zone-icon,
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-zone-title,
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-zone-sub {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-zone-actions {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+body.overlay-bulk-poster:not(.overlay-bp-has-queue) .overlay-bp-paste-clip {
+  pointer-events: auto;
+  position: relative;
+  z-index: 6;
+}
+
+body.overlay-bulk-poster.overlay-bp-has-queue .overlay-bp-paste-wrap {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  overflow: visible;
+  white-space: normal;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-wrap textarea#amazon-links,
+body.overlay-bulk-poster textarea#amazon-links {
+  min-height: 64px !important;
+  max-height: 96px !important;
+  height: 72px !important;
+  font-size: 12.5px !important;
+  border-radius: 6px !important;
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+  padding: 8px 10px !important;
+}
+
+/* Must come AFTER the compact textarea defaults above — unlocked empty fills the card */
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue)
+  .overlay-bp-paste-wrap
+  textarea#amazon-links,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) textarea#amazon-links {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 220px !important;
+  max-height: none !important;
+  padding: 22px 24px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  border: 2px dashed color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border)) !important;
+  border-radius: 12px !important;
+  background:
+    radial-gradient(520px 180px at 50% 0%, color-mix(in srgb, var(--ds-primary) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--ds-primary) 4%, var(--ds-card)) !important;
+  box-shadow: none !important;
+  resize: none !important;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-wrap {
+  position: relative !important;
+  inset: auto !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-foot,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-label,
+body.overlay-bulk-poster.overlay-bp-paste-unlocked:not(.overlay-bp-has-queue) .overlay-bp-paste-zone {
+  display: none !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-foot {
+  display: none;
+}
+
+body.overlay-bulk-poster.overlay-bp-has-queue .overlay-bp-paste-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+body.overlay-bulk-poster .overlay-bp-paste-hint {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+}
+
+/* Legacy waiting block removed from layout — keep CSS harmless if present */
+body.overlay-bulk-poster .overlay-bp-waiting {
+  display: none !important;
+}
+
+/* Clear / Reset — only inside Configure, not in the paste→queue path */
+body.overlay-bulk-poster .overlay-bp-config-utils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--ds-border);
+  width: 100%;
+}
+
+body.overlay-bulk-poster .overlay-bp-config-utils .clear,
+body.overlay-bulk-poster .overlay-bp-config-utils #reset-btn,
+body.overlay-bulk-poster .overlay-bp-config-utils #clear-btn {
+  height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  color: var(--ds-muted-fg) !important;
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-config-utils #reset-btn:hover,
+body.overlay-bulk-poster .overlay-bp-config-utils #clear-btn:hover,
+body.overlay-bulk-poster .overlay-bp-config-utils .clear:hover {
+  color: var(--ds-destructive) !important;
+  border-color: color-mix(in srgb, var(--ds-destructive) 35%, var(--ds-border)) !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-cta-block .overlay-bp-cta-hint[hidden] {
+  display: none !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-cta-block .overlay-bp-cta-hint:empty {
+  display: none !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  padding: 8px 0 0;
+  margin: 8px 0 0;
+  border-top: 1px solid var(--ds-border);
+}
+
+body.overlay-bulk-poster .overlay-bp-queue-list[hidden],
+body.overlay-bulk-poster .overlay-bp-queue-list.is-empty {
+  display: none !important;
+  margin: 0;
+  padding: 0;
+  border: none;
+  flex: 0 0 auto;
+}
+
+/* Run / Configure / CTA stay pinned — never push List to eBay off-screen */
+body.overlay-bulk-poster .overlay-bp-run-bar,
+body.overlay-bulk-poster .overlay-bp-status,
+body.overlay-bulk-poster .overlay-bp-config,
+body.overlay-bulk-poster .overlay-bp-cta-block {
+  flex: 0 0 auto;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-bar[hidden] {
+  display: none !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-config-body {
+  max-height: min(220px, 28vh);
+  overflow-y: auto;
+}
+
+body.overlay-bulk-poster .overlay-bp-cta-block {
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--ds-border);
+  background: var(--ds-card);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn {
+  height: var(--bp-list-h) !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-cta-block .overlay-bp-toolbar {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  justify-content: stretch;
+  gap: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-cta-block .overlay-bulk-actions {
+  flex: 1 1 auto;
+  justify-content: stretch;
+  width: 100%;
+  gap: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-cta-block .overlay-bp-cta-hint {
+  margin: 0;
+  min-height: 0;
+  text-align: left;
+  max-width: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+  line-height: 1.3;
+}
+
+/* Muted until the queue has links */
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled {
+  color: var(--ds-muted-fg) !important;
+  background: var(--ds-muted) !important;
+  border-color: var(--ds-border) !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted::after,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled::after {
+  display: none !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted .overlay-bp-list-badge,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled .overlay-bp-list-badge {
+  background: color-mix(in srgb, var(--ds-fg) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ds-fg) 12%, transparent);
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn.is-muted .overlay-bp-list-icon,
+body.overlay-bulk-poster section.bulk-list #list-btn:disabled .overlay-bp-list-icon {
+  opacity: 0.55;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster section.bulk-list #list-btn:not(.is-muted):not(:disabled) {
+  color: #fff !important;
+  background: #0e7cf2 !important;
+  border-color: #0c6fd9 !important;
+  cursor: pointer !important;
+}
+
+/* Run status — collapsed by default; summary shows the one-line state */
+body.overlay-bulk-poster .overlay-bp-run-bar,
+body.overlay-bulk-poster .overlay-bp-status {
+  padding: 0;
+  border-top: 1px solid var(--ds-border);
+  background: transparent;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-head,
+body.overlay-bulk-poster .overlay-bp-status-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  background: color-mix(in srgb, var(--ds-muted) 45%, var(--ds-card));
+}
+
+body.overlay-bulk-poster .overlay-bp-status-summary::-webkit-details-marker {
+  display: none;
+}
+
+body.overlay-bulk-poster .overlay-bp-status-summary::marker {
+  content: "";
+}
+
+body.overlay-bulk-poster .overlay-bp-status-summary:hover {
+  background: var(--ds-muted);
+}
+
+body.overlay-bulk-poster .overlay-bp-run-label,
+body.overlay-bulk-poster .overlay-bp-status-label {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ds-fg);
+  letter-spacing: -0.01em;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-pct {
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-primary);
+  margin-left: auto;
+}
+
+body.overlay-bulk-poster .overlay-bp-status-hint {
+  flex: 1;
+  font-size: 11px;
+  color: var(--ds-muted-fg);
+  min-width: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-status-chevron {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--ds-muted-fg);
+  border-bottom: 1.5px solid var(--ds-muted-fg);
+  transform: rotate(45deg);
+  margin-top: -3px;
+  transition: transform 0.12s ease;
+}
+
+body.overlay-bulk-poster .overlay-bp-status[open] > .overlay-bp-status-summary .overlay-bp-status-chevron {
+  transform: rotate(225deg);
+  margin-top: 2px;
+}
+
+body.overlay-bulk-poster .overlay-bp-status[open] > .overlay-bp-status-summary {
+  border-bottom: 1px solid var(--ds-border);
+}
+
+body.overlay-bulk-poster .overlay-bp-run-body,
+body.overlay-bulk-poster .overlay-bp-status-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  background: color-mix(in srgb, var(--ds-muted) 35%, var(--ds-card));
+}
+
+body.overlay-bulk-poster .overlay-bp-run-body > *,
+body.overlay-bulk-poster .overlay-bp-status-body > * {
+  width: 100%;
+  max-width: 480px;
+}
+
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-queue-empty,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-run-bar,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-status-summary,
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-status-body {
+  background: color-mix(in srgb, var(--ds-muted) 70%, var(--ds-card));
+}
+
+body.overlay-bulk-poster .overlay-bp-secondary-actions .clear,
+body.overlay-bulk-poster .overlay-bp-secondary-actions #reset-btn,
+body.overlay-bulk-poster .overlay-bp-secondary-actions #clear-btn {
+  height: 48px !important;
+  padding: 0 16px !important;
+  color: var(--ds-muted-fg) !important;
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-secondary-actions .clear:hover,
+body.overlay-bulk-poster .overlay-bp-secondary-actions #reset-btn:hover,
+body.overlay-bulk-poster .overlay-bp-secondary-actions #clear-btn:hover {
+  color: var(--ds-destructive) !important;
+  border-color: color-mix(in srgb, var(--ds-destructive) 35%, var(--ds-border)) !important;
+  background: color-mix(in srgb, var(--ds-destructive) 6%, var(--ds-card)) !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #pause_button,
+body.overlay-bulk-poster section.bulk-list #resume_button,
+body.overlay-bulk-poster section.bulk-list #status-report,
+body.overlay-bulk-poster section.bulk-list #import-links-btn,
+body.overlay-bulk-poster section.bulk-list #add-links-btn {
+  height: 32px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  color: var(--ds-fg) !important;
+  background: var(--ds-card) !important;
+  border: 1px solid var(--ds-border) !important;
+}
+
+body.overlay-bulk-poster section.bulk-list #pause_button:hover,
+body.overlay-bulk-poster section.bulk-list #resume_button:hover,
+body.overlay-bulk-poster section.bulk-list #status-report:hover,
+body.overlay-bulk-poster section.bulk-list #import-links-btn:hover,
+body.overlay-bulk-poster section.bulk-list #add-links-btn:hover {
+  background: var(--ds-muted) !important;
+}
+
+/* —— Run status controls (inside collapsed drawer) —— */
+body.overlay-bulk-poster .overlay-bp-status-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+body.overlay-bulk-poster .overlay-bp-status .button-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+body.overlay-bulk-poster .position-container {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 12px;
+  min-height: 32px;
+}
+
+body.overlay-bulk-poster #position-label {
+  font-weight: 500;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster #position-input,
+body.overlay-bulk-poster input[type="number"],
+body.overlay-bulk-poster select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  background: var(--ds-card);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  color: var(--ds-fg);
+  box-sizing: border-box;
+}
+
+body.overlay-bulk-poster #position-input {
+  width: 52px;
+  text-align: center;
+}
+
+body.overlay-bulk-poster #position-input:focus,
+body.overlay-bulk-poster input[type="number"]:focus,
+body.overlay-bulk-poster select:focus {
+  outline: none;
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 2px var(--ds-primary-10);
+}
+
+body.overlay-bulk-poster .progress-container {
+  margin: 0 auto;
+  padding: 8px 10px;
+  background: var(--ds-card);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+  align-items: center;
+  max-width: 480px;
+}
+
+body.overlay-bulk-poster .progress-container > p {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ds-fg);
+}
+
+body.overlay-bulk-poster .progress-container > p:first-child {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster #progress-bar {
+  grid-column: 1 / -1;
+  height: 3px;
+  margin: 2px 0 4px;
+  background: var(--ds-muted);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster #progress-bar .progress-percentage,
+body.overlay-bulk-poster #progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ds-primary);
+  border-radius: 2px;
+  font-size: 0;
+}
+
+body.overlay-bulk-poster #successful-listings {
+  color: var(--ds-success);
+  font-weight: 700;
+}
+
+body.overlay-bulk-poster #failed-listings {
+  color: var(--ds-destructive);
+  font-weight: 700;
+}
+
+body.overlay-bulk-poster .progress-container > p .progress-percentage:empty,
+body.overlay-bulk-poster .progress-percentage {
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— Configure (collapsed dropdown; tabs inside when open) —— */
+body.overlay-bulk-poster .overlay-bp-config {
+  padding: 0;
+  border-top: 1px solid var(--ds-border);
+}
+
+body.overlay-bulk-poster .overlay-bp-config-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+body.overlay-bulk-poster .overlay-bp-config-summary::-webkit-details-marker {
+  display: none;
+}
+
+body.overlay-bulk-poster .overlay-bp-config-summary::marker {
+  content: "";
+}
+
+body.overlay-bulk-poster .overlay-bp-config-summary:hover {
+  background: #fafafa;
+}
+
+body.overlay-bulk-poster .overlay-bp-config-summary:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: -2px;
+}
+
+body.overlay-bulk-poster .overlay-bp-config-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ds-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-config-hint {
+  flex: 1;
+  font-size: 13px;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-config-chevron {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--ds-muted-fg);
+  border-bottom: 1.5px solid var(--ds-muted-fg);
+  transform: rotate(45deg);
+  margin-top: -3px;
+  transition: transform 0.12s ease;
+}
+
+body.overlay-bulk-poster .overlay-bp-config[open] > .overlay-bp-config-summary .overlay-bp-config-chevron {
+  transform: rotate(225deg);
+  margin-top: 2px;
+}
+
+body.overlay-bulk-poster .overlay-bp-config[open] > .overlay-bp-config-summary {
+  border-bottom: 1px solid var(--ds-border);
+}
+
+body.overlay-bulk-poster .overlay-bp-config-body {
+  padding: 12px 16px 16px;
+}
+
+body.overlay-bulk-poster .overlay-bp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ds-border);
+  border-radius: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-tab {
+  height: 34px !important;
+  padding: 0 12px !important;
+  margin-bottom: -1px !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ds-muted-fg) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+body.overlay-bulk-poster .overlay-bp-tab:hover {
+  color: var(--ds-fg) !important;
+  background: transparent !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-tab.is-active {
+  color: var(--ds-fg) !important;
+  background: transparent !important;
+  border-bottom-color: var(--ds-primary) !important;
+  box-shadow: none !important;
+}
+
+body.overlay-bulk-poster .overlay-bp-pane {
+  display: none;
+}
+
+body.overlay-bulk-poster .overlay-bp-pane.is-active {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+body.overlay-bulk-poster .settings-subhead {
+  display: none;
+}
+
+body.overlay-bulk-poster .form-group {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--ds-card);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--bp-radius);
+}
+
+body.overlay-bulk-poster .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-fg);
+}
+
+body.overlay-bulk-poster .form-group .note,
+body.overlay-bulk-poster .bulk-list .note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--ds-muted-fg);
+  line-height: 1.4;
+}
+
+body.overlay-bulk-poster .overlay-bp-pane > .form-group:first-child,
+body.overlay-bulk-poster .form-group:has(#enable-max-successful-listings),
+body.overlay-bulk-poster .form-group:has(#maxVariations),
+body.overlay-bulk-poster .toggle-row {
+  grid-column: 1 / -1;
+}
+
+body.overlay-bulk-poster .form-group:has(#enable-max-successful-listings) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+body.overlay-bulk-poster .form-group:has(#enable-max-successful-listings) > label {
+  display: inline;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+body.overlay-bulk-poster .form-group:has(#enable-max-successful-listings) > input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--ds-primary);
+  flex-shrink: 0;
+}
+
+body.overlay-bulk-poster .form-group:has(#enable-max-successful-listings) > input[type="number"] {
+  width: 88px;
+  flex-shrink: 0;
+}
+
+body.overlay-bulk-poster .form-group:has(#enable-max-successful-listings) > .note {
+  flex: 1 1 100%;
+  margin: 2px 0 0;
+}
+
+body.overlay-bulk-poster .form-group select,
+body.overlay-bulk-poster .form-group input[type="number"] {
+  width: 100%;
+  max-width: 140px;
+}
+
+body.overlay-bulk-poster .form-group:has(#maxVariations) input[type="number"] {
+  max-width: 100px;
+}
+
+body.overlay-bulk-poster .toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--ds-card);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--bp-radius);
+}
+
+body.overlay-bulk-poster .toggle-row:hover {
+  background: #fafafa;
+}
+
+body.overlay-bulk-poster .toggle-row label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-fg);
+  cursor: pointer;
+}
+
+body.overlay-bulk-poster .toggle-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ds-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+body.overlay-bulk-poster .overlay-bp-pane.is-active:has(> .toggle-row:first-child) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.overlay-bulk-poster .add-links-container {
+  display: none !important;
+}
+
+body.overlay-bulk-poster .button-group-column {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  body.overlay-bulk-poster header {
+    padding: 0 14px;
+  }
+
+  body.overlay-bulk-poster section.bulk-list {
+    width: calc(100% - 20px);
+    margin-top: 12px;
+  }
+
+  body.overlay-bulk-poster .overlay-bp-hero-top,
+  body.overlay-bulk-poster .overlay-bp-hero-body,
+  body.overlay-bulk-poster .overlay-bp-status-summary,
+  body.overlay-bulk-poster .overlay-bp-status-body,
+  body.overlay-bulk-poster .overlay-bp-config-summary,
+  body.overlay-bulk-poster .overlay-bp-config-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  body.overlay-bulk-poster .overlay-bp-secondary-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  body.overlay-bulk-poster .overlay-bp-status-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.overlay-bulk-poster .position-container {
+    justify-content: flex-start;
+  }
+
+  body.overlay-bulk-poster .overlay-bp-status .button-group {
+    width: 100%;
+  }
+
+  body.overlay-bulk-poster .overlay-bp-status .button-group button {
+    flex: 1;
+  }
+
+  body.overlay-bulk-poster .overlay-bp-pane.is-active {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Premium chrome migrated from Product Hunter:
+   flame logo in the header, live blue accent strip with a slow
+   light sweep, and the fixed status footer.
+   ============================================================ */
+
+body.overlay-bulk-poster header {
+  overflow: hidden;
+}
+
+body.overlay-bulk-poster header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0a5fc4 0%, #0e7cf2 45%, #35a0ff 100%);
+}
+
+body.overlay-bulk-poster header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 100%
+  );
+  transform: translateX(-260px);
+  animation: overlay-bp-sweep 10s ease-in-out infinite;
+}
+
+@keyframes overlay-bp-sweep {
+  0% {
+    transform: translateX(-260px);
+  }
+  60% {
+    transform: translateX(calc(100vw + 40px));
+  }
+  100% {
+    transform: translateX(calc(100vw + 40px));
+  }
+}
+
+/* Flame mark next to the brand name */
+body.overlay-bulk-poster .overlay-bp-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--ds-primary) 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(14, 124, 242, 0.35);
+}
+
+body.overlay-bulk-poster .overlay-bp-logo svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* —— Fixed status footer —— */
+
+body.overlay-bulk-poster {
+  padding-bottom: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 42px;
+  padding: 0 18px;
+  background: color-mix(in srgb, var(--ds-card) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--ds-border);
+  font-family: var(--ds-font-sans);
+  font-size: 12px;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-logo {
+  display: inline-flex;
+  color: var(--ds-primary);
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-logo svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-name {
+  font-weight: 700;
+  color: var(--ds-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-product::before {
+  content: "/";
+  margin-right: 7px;
+  color: var(--ds-border);
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10b981;
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: overlay-bp-footer-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes overlay-bp-footer-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-version {
+  font-variant-numeric: tabular-nums;
+}
+
+body.overlay-bulk-poster a.overlay-bp-footer-community {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ds-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.overlay-bulk-poster a.overlay-bp-footer-community:hover {
+  text-decoration: underline;
+}
+
+body.overlay-bulk-poster .overlay-bp-discord-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-right: 7px;
+  color: #5865f2;
+}
+
+body.overlay-bulk-poster .overlay-bp-discord-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+body.overlay-bulk-poster a.overlay-bp-footer-community .overlay-bp-discord-icon {
+  margin-right: 0;
+}
+
+body.overlay-bulk-poster a.overlay-bp-footer-community .overlay-bp-discord-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-bulk-poster header::after,
+  body.overlay-bulk-poster .overlay-bp-footer-dot::after,
+  body.overlay-bulk-poster .overlay-bp-list-icon svg,
+  body.overlay-bulk-poster section.bulk-list #list-btn.overlay-bp-list-premium::after {
+    animation: none;
+  }
+}
+
+/* —— Boot splash: covers the raw page while the overlay builds —— */
+
+#overlay-bp-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #edf1fa 0%, #f4f5f9 100%);
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+#overlay-bp-splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#overlay-bp-splash .overlay-bp-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+#overlay-bp-splash .overlay-bp-splash-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0e7cf2 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(14, 124, 242, 0.35);
+}
+
+#overlay-bp-splash .overlay-bp-splash-logo svg {
+  width: 26px;
+  height: 26px;
+}
+
+#overlay-bp-splash .overlay-bp-splash-spinner {
+  color: #0e7cf2;
+}
+
+#overlay-bp-splash .overlay-bp-spinner-svg {
+  width: 22px;
+  height: 22px;
+  animation: overlay-bp-spin 0.9s linear infinite;
+}
+
+@keyframes overlay-bp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#overlay-bp-splash .overlay-bp-splash-label {
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ds-muted-fg);
+}
+
+/* —— Page reveal: content rises into place after the splash —— */
+
+body.overlay-bp-preveal header,
+body.overlay-bp-preveal .overlay-bp-workspace,
+body.overlay-bp-preveal .overlay-bp-footer {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+body.overlay-bp-reveal header,
+body.overlay-bp-reveal .overlay-bp-workspace,
+body.overlay-bp-reveal .overlay-bp-footer {
+  transition:
+    opacity 0.55s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.overlay-bp-reveal header {
+  transition-delay: 0ms;
+}
+
+body.overlay-bp-reveal .overlay-bp-workspace {
+  transition-delay: 120ms;
+}
+
+body.overlay-bp-reveal .overlay-bp-footer {
+  transition-delay: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-bp-preveal header,
+  body.overlay-bp-preveal .overlay-bp-workspace,
+  body.overlay-bp-preveal .overlay-bp-footer {
+    opacity: 1;
+    transform: none;
+  }
+
+  body.overlay-bp-reveal header,
+  body.overlay-bp-reveal .overlay-bp-workspace,
+  body.overlay-bp-reveal .overlay-bp-footer {
+    transition: none;
+  }
+}
+
+/* —— Welcome modal: ghost fade-in + typed copy with callout tags —— */
+
+#overlay-bp-welcome {
+  animation: overlay-bp-welcome-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes overlay-bp-welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-pitch {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(145deg, #eff6ff 0%, #f8fbff 100%);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: #1e3a5f;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-type {
+  min-height: 3em;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-term {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #0e7cf2;
+  font-weight: 800;
+}
+
+#overlay-bp-welcome .overlay-bp-welcome-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: #0e7cf2;
+  animation: overlay-bp-cursor-blink 0.9s step-end infinite;
+}
+
+@keyframes overlay-bp-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #overlay-bp-welcome {
+    animation: none;
+  }
+}
+
+/* —— Listing run: footer status goes live —— */
+
+body.overlay-bulk-poster.overlay-bp-listing .overlay-bp-footer-dot {
+  background: #0e7cf2;
+}
+
+body.overlay-bulk-poster.overlay-bp-listing .overlay-bp-footer-status-text {
+  color: var(--ds-primary);
+}
+
+/* —— Floating live listing feed, bottom right — same voice as Product Hunter —— */
+
+body.overlay-bulk-poster .overlay-bp-run-feed {
+  position: fixed;
+  right: 16px;
+  bottom: 64px;
+  z-index: 2147483000;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 18%, var(--ds-border));
+  background: color-mix(in srgb, #ffffff 94%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(9, 9, 11, 0.14);
+  font-family: var(--ds-font-sans);
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed:has(.overlay-bp-run-feed-item) {
+  display: flex;
+  animation: overlay-bp-feed-pop 0.25s ease both;
+}
+
+@keyframes overlay-bp-feed-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body.overlay-bulk-poster.overlay-bp-dark .overlay-bp-run-feed {
+  background: color-mix(in srgb, #18181b 94%, transparent);
+  border-color: #3f3f46;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-pulse {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ds-primary);
+  animation: overlay-bp-feed-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes overlay-bp-feed-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ds-muted-fg);
+  animation: overlay-bp-feed-in 0.3s ease both;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-item:first-child {
+  color: var(--ds-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ds-muted-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-item.is-found .overlay-bp-run-feed-dot {
+  background: #16a34a;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-item.is-skip .overlay-bp-run-feed-dot {
+  background: #d97706;
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-item.is-term .overlay-bp-run-feed-dot {
+  background: var(--ds-primary);
+}
+
+body.overlay-bulk-poster .overlay-bp-run-feed-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes overlay-bp-feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* —— Footer "?" + keyboard shortcut sheet — same pattern as Product Hunter —— */
+
+body.overlay-bulk-poster .overlay-bp-footer-keys {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-card);
+  color: var(--ds-muted-fg);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-footer-keys:hover {
+  color: var(--ds-primary);
+  border-color: color-mix(in srgb, var(--ds-primary) 40%, var(--ds-border));
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 12, 20, 0.42);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts.is-visible {
+  opacity: 1;
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts.is-leaving {
+  opacity: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts-card {
+  width: min(380px, calc(100vw - 40px));
+  padding: 20px 22px 16px;
+  border-radius: var(--bp-radius-lg);
+  border: 1px solid var(--ds-border);
+  background: var(--ds-card);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.28);
+  font-family: var(--ds-font-sans);
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ds-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts-list {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 9px 12px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts-list dt,
+body.overlay-bulk-poster .overlay-bp-shortcuts-list dd {
+  margin: 0;
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts-list dd {
+  font-size: 13px;
+  color: var(--ds-fg);
+}
+
+body.overlay-bulk-poster .overlay-bp-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid var(--ds-border);
+  border-bottom-width: 2px;
+  background: var(--ds-muted);
+  color: var(--ds-fg);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+body.overlay-bulk-poster .overlay-bp-shortcuts-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ds-muted-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.overlay-bulk-poster .overlay-bp-run-feed,
+  body.overlay-bulk-poster .overlay-bp-run-feed-item,
+  body.overlay-bulk-poster .overlay-bp-run-feed-pulse,
+  body.overlay-bulk-poster .overlay-bp-shortcuts {
+    animation: none;
+    transition: none;
+  }
+}

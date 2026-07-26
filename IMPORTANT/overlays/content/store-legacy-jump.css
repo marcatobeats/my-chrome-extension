@@ -1,0 +1,68 @@
+/* Inline next to the store search — not a floating bottom-right pill. */
+
+.ecom-slj-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+
+.str-search .ecom-slj-wrap,
+[class*="str-search"] .ecom-slj-wrap {
+  margin-left: 8px;
+}
+
+#ecom-store-legacy-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: #0e7cf2;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(14, 124, 242, 0.28);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+#ecom-store-legacy-jump:hover {
+  background: #0b6ad4;
+  box-shadow: 0 6px 18px rgba(14, 124, 242, 0.36);
+  transform: translateY(-1px);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+#ecom-store-legacy-jump:active {
+  transform: translateY(0);
+}
+
+#ecom-store-legacy-jump:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+#ecom-store-legacy-jump .ecom-slj-icon {
+  flex: 0 0 auto;
+}
+
+#ecom-store-legacy-jump .ecom-slj-label {
+  white-space: nowrap;
+}
+
+/* Only if the store search row is not found yet */
+#ecom-store-legacy-jump.ecom-slj-fallback {
+  position: fixed;
+  right: 18px;
+  top: 88px;
+  z-index: 2147483000;
+}

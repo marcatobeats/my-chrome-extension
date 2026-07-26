@@ -1,0 +1,30 @@
+---
+description: DropSync brand tokens for overlay UI — fonts, colors, components
+globs: IMPORTANT/overlays/**/*
+alwaysApply: false
+---
+
+# DropSync UI (overlays)
+
+**Full reference:** `IMPORTANT/DESIGN-SYSTEM.md`
+
+When adding or editing UI under `IMPORTANT/overlays/`:
+
+1. **Import tokens** at the top of new CSS:
+   `@import url("../shared/tokens.css");` (adjust path as needed)
+
+2. **Use CSS variables** — never hardcode hex in overlay CSS:
+   - Brand CTA: `var(--ds-primary)` / `var(--ds-primary-fg)`
+   - Success / profit: `var(--ds-success)` / `var(--ds-success-10)`
+   - Text: `var(--ds-fg)`, captions: `var(--ds-muted-fg)`
+   - Font: `var(--ds-font-sans)` — **not** Inter or Segoe UI
+
+3. **Buttons:** pill shape (`border-radius: var(--ds-radius-pill)`), `font-weight: 600`, height ~36px for popup CTAs.
+
+4. **Scope styles** under your overlay root id (`#overlay-…`) so vendor UI is untouched.
+
+5. **Extension scale:** 11–13px body in popup; save large marketing typography for the website only.
+
+6. **Dark modals:** use `--ds-dark-*` tokens from `tokens.css`, not ad-hoc `#111` / `#2563eb`.
+
+Copy-paste component patterns live in `DESIGN-SYSTEM.md` § Components.

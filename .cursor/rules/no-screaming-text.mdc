@@ -1,0 +1,13 @@
+---
+description: Never use all-caps / screaming text in UI copy or agent output
+alwaysApply: true
+---
+
+# No screaming text
+
+Never write labels, headings, buttons, badges, toasts, status strings, comments, or docs in all uppercase.
+
+- Prefer sentence case or title case where the design needs emphasis
+- Do not use `text-transform: uppercase` for new UI
+- Do not invent acronym-style shouting like `NEW`, `LIVE`, `START`, `RESET` as the visible label — use normal casing (`New`, `Live`, `Start`, `Reset`)
+- Existing brand tokens / CSS variable names / code identifiers are fine; this rule is about human-readable text only

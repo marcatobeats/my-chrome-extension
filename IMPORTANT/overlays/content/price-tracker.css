@@ -1,0 +1,362 @@
+/* DropSync overlay — Price Tracker (ec43f041/index.html). Visual only. */
+
+@import url("../shared/tokens.css");
+
+body.overlay-price-tracker {
+  font-family: var(--ds-font-sans);
+  color: var(--ds-fg);
+  background: var(--ds-bg);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0 0 48px;
+}
+
+body.overlay-price-tracker::before {
+  content: "DropSync · Price Tracker";
+  display: block;
+  padding: 20px 24px 18px;
+  background: var(--ds-card);
+  color: var(--ds-fg);
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  border-bottom: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+/* Page shell */
+body.overlay-price-tracker #main_controls,
+body.overlay-price-tracker #tracker_filters,
+body.overlay-price-tracker #additional_settings {
+  width: min(920px, calc(100% - 32px));
+  margin: 20px auto;
+  padding: 24px 26px;
+  background: var(--ds-card);
+  border: 1px solid var(--ds-card-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  box-sizing: border-box;
+}
+
+body.overlay-price-tracker #main_controls {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+body.overlay-price-tracker h2,
+body.overlay-price-tracker h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ds-border);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ds-fg);
+}
+
+body.overlay-price-tracker h3 {
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.overlay-price-tracker p {
+  font-size: 12px;
+  color: var(--ds-muted-fg);
+  line-height: 1.45;
+}
+
+/* Primary CTA */
+body.overlay-price-tracker #start_tracking {
+  height: 38px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-primary);
+  color: var(--ds-primary-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ds-primary) 30%, transparent);
+  transition: filter 0.15s ease;
+}
+
+body.overlay-price-tracker #start_tracking:hover {
+  filter: brightness(0.95);
+}
+
+/* Run/stop toggle — preserve vendor checkbox behavior */
+body.overlay-price-tracker .switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+body.overlay-price-tracker .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+body.overlay-price-tracker .slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  transition: background-color 0.2s ease;
+}
+
+body.overlay-price-tracker .slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: var(--ds-card);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+body.overlay-price-tracker .switch input:checked + .slider {
+  background: var(--ds-success);
+}
+
+body.overlay-price-tracker .switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+body.overlay-price-tracker .switch input:focus-visible + .slider {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Filter / rule rows */
+body.overlay-price-tracker .rule_based_setting,
+body.overlay-price-tracker #additional_settings > div {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--ds-radius-sm);
+  transition: background-color 0.12s ease;
+}
+
+body.overlay-price-tracker .rule_based_setting:hover,
+body.overlay-price-tracker #additional_settings > div:hover {
+  background: var(--ds-muted);
+}
+
+body.overlay-price-tracker .rule_based_setting label,
+body.overlay-price-tracker #additional_settings label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-fg);
+  cursor: pointer;
+}
+
+body.overlay-price-tracker .enable_setting_checkbox,
+body.overlay-price-tracker #additional_settings input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+  accent-color: var(--ds-primary);
+  cursor: pointer;
+}
+
+body.overlay-price-tracker input[type="number"],
+body.overlay-price-tracker input[type="text"],
+body.overlay-price-tracker select,
+body.overlay-price-tracker .item_action_select {
+  height: 32px;
+  padding: 0 10px;
+  margin: 0 4px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-card);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  color: var(--ds-fg);
+  vertical-align: middle;
+}
+
+body.overlay-price-tracker input:focus,
+body.overlay-price-tracker select:focus {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 1px;
+  border-color: var(--ds-primary);
+}
+
+body.overlay-price-tracker textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+/* Secondary buttons */
+body.overlay-price-tracker button:not(#start_tracking) {
+  height: 34px;
+  padding: 0 14px;
+  margin: 4px 6px 4px 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-muted);
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+body.overlay-price-tracker button:not(#start_tracking):hover {
+  background: color-mix(in srgb, var(--ds-muted-fg) 10%, var(--ds-muted));
+}
+
+body.overlay-price-tracker #reset_tracking {
+  color: var(--ds-destructive);
+  background: var(--ds-card);
+  border-color: color-mix(in srgb, var(--ds-destructive) 30%, transparent);
+}
+
+body.overlay-price-tracker #reset_tracking:hover {
+  background: color-mix(in srgb, var(--ds-destructive) 8%, var(--ds-card));
+}
+
+body.overlay-price-tracker #additional_settings a {
+  color: var(--ds-primary);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+body.overlay-price-tracker #additional_settings a:hover {
+  text-decoration: underline;
+}
+
+/* Bottom tracking card */
+body.overlay-price-tracker .tracking-container {
+  margin-top: 20px;
+  max-width: none;
+  padding: 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  background: var(--ds-muted);
+  box-shadow: none;
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  color: var(--ds-fg);
+}
+
+body.overlay-price-tracker .tracking-info {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+body.overlay-price-tracker .tracking-info label {
+  width: auto;
+  min-width: 72px;
+  text-align: left;
+  font-weight: 600;
+}
+
+body.overlay-price-tracker .numbers input {
+  width: 56px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  font-size: 13px;
+  text-align: center;
+}
+
+body.overlay-price-tracker .numbers span {
+  font-weight: 700;
+  color: var(--ds-muted-fg);
+}
+
+/* Fixed progress panel */
+body.overlay-price-tracker #progress_bars_container {
+  top: 16px;
+  right: 16px;
+  width: min(300px, calc(100vw - 32px));
+  padding: 14px;
+  background: var(--ds-card);
+  border: 1px solid var(--ds-card-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  font-family: var(--ds-font-sans);
+}
+
+body.overlay-price-tracker .progress-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-fg);
+  margin-bottom: 6px;
+}
+
+body.overlay-price-tracker .progress-bar-bg {
+  height: 8px;
+  background: var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+}
+
+body.overlay-price-tracker .item-bar-fill {
+  background: linear-gradient(
+    90deg,
+    var(--ds-primary),
+    color-mix(in srgb, var(--ds-primary) 70%, var(--ds-success))
+  );
+  background-size: 200% 100%;
+  animation: overlay-pt-wave 2s linear infinite;
+}
+
+body.overlay-price-tracker .page-bar-fill {
+  background: linear-gradient(
+    90deg,
+    var(--ds-success),
+    color-mix(in srgb, var(--ds-success) 70%, var(--ds-primary))
+  );
+  background-size: 200% 100%;
+  animation: overlay-pt-wave 2s linear infinite;
+}
+
+@keyframes overlay-pt-wave {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 0%;
+  }
+}
+
+@media (max-width: 720px) {
+  body.overlay-price-tracker #progress_bars_container {
+    position: static;
+    width: auto;
+    margin: 16px auto;
+  }
+
+  body.overlay-price-tracker #main_controls,
+  body.overlay-price-tracker #tracker_filters,
+  body.overlay-price-tracker #additional_settings {
+    width: calc(100% - 24px);
+    padding: 18px 16px;
+  }
+}

@@ -1,0 +1,55 @@
+Product Data:
+Small Folding Table,Portable Camping Table with Carry Bag,Aluminum Beach Table,Outdoor Folding Table,Lightweight Folding Patio Table,Waterproof Camp Table for Outdoor Indoor for Rv,Cooking,Festival
+
+About this item
+【Waterproof and Sturdy Materials】:This small folding table is made of high quality aluminum alloy and equip with heavy duty washable 600D canvas storage bag. Waterproof, corrosion resistant, easy to clean. Rust-resistant legs and a non-slip rubber leg cap will keep the patio table stable on all terrains. The tiny camping side table can hold up to 22 pounds.
+【Easy for Installation】:Quick folding and setting are the strengths of folding camping table. In less than a minute, you can complete the portable beach table installation. Or you can enjoy the installation with your kids. Just open the aluminum frame and put the pole though the canvas bag. Attach the four corners of the collapsible table top to The Frame. Then you can celebrate your success!
+【Big Storage Bag】:Compered with other mini picnic table, FUMINU camping tables equip with rugged waterproof 600D canvas storage bag.Unique hinged connection design allows desktops to fold up, reducing footprint and making carrying around easier.
+【Best Companion】:This outdoor folding table will be your best friend when you go camping, not only to place but also to store.you can even put the small portable table in your tent to play poker with friends. You can carry it go to wherever you want, such as outdoors, hiking, backpacking, picnics, fishing, beaches, and indoor use.
+【Empty Storage Space and Quality Assurance】:Mini picnic table comes with storage pockets for food, wine, cutlery and picnic gear, picnic accessories, as well as a front pocket for cell phones. If you have any questions about product use and quality, please contact us and our staff will support you within 24 hours.
+
+Prompt:
+Create a compelling sales copy for an ebay listing for the product found above that highlights the product's features and benefits, using bullet points and HTML formatting to make the information easy to scan. In addition, include persuasive language and reasons why the customer should choose this product over others on the market. Avoid the use of brand or company names inside the copy.
+
+Output:
+<h2>Small Folding Table</h2>
+<p>-Portable Camping Table with Carry Bag</p>
+<p>-Aluminum Beach Table</p>
+<p>-Outdoor Folding Table</p>
+<p>-Lightweight Folding Patio Table</p>
+<p>-Waterproof Camp Table for Outdoor Indoor for Rv,Cooking,Festival</p>
+<h3>Features:</h3>
+<ul>
+    <li>Made of high quality aluminum alloy and equip with heavy duty washable 600D canvas storage bag.</li>
+    <li>Waterproof, corrosion resistant, easy to clean.</li>
+    <li>Rust-resistant legs and a non-slip rubber leg cap will keep the patio table stable on all terrains.</li>
+    <li>Can hold up to 22 pounds.</li>
+    <li>Quick folding and setting are the strengths of folding camping table.</li>
+    <li>Big storage bag</li>
+    <li>Storage pockets for food, wine, cutlery and picnic gear, picnic accessories, as well as a front pocket for cell phones.</li>
+    <li>Quality assurance, 24 hours customer support</li>
+</ul>
+<h3>Benefits:</h3>
+<ul>
+    <li>Durable and portable </li>
+    <li>Perfect for all weather conditions </li>
+    <li>Easy to set up and take down</li>
+    <li>Large storage bag for camping gear and accessories</li>
+    <li>Stable on any terrain</li>
+    <li>Can be used for a variety of activities such as camping, hiking, backpacking, picnicking, fishing, and at the beach.</li>
+    <li>Storage pockets for all your essentials.</li>
+    <li>Quality assurance and customer support</li>
+</ul>
+<h3>Why choose our Small Folding Table?</h3>
+<p>Are you tired of flimsy, unstable tables during your outdoor adventures? Look no further than our Small Folding Table, made of high-quality aluminum and equipped with a durable, waterproof storage bag. Not only is it easy to set up and take down, but it's also stable on any terrain and can hold up to 22 pounds. Plus, with storage pockets for all your essentials, it's the perfect companion for camping, hiking, picnicking, and more.</p>
+<p>Don't miss out on this must-have outdoor accessory - order your Small Folding Table today!</p>
+
+Product Data:
+{{Title}}
+
+{{Description}}
+
+Prompt:
+Create a compelling sales copy for an ebay listing for the product found above that highlights the product's features and benefits, using bullet points and HTML formatting to make the information easy to scan. In addition, include persuasive language and reasons why the customer should choose this product over others on the market. Avoid the use of brand or company names inside the copy.
+
+Output:

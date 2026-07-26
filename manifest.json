@@ -1,0 +1,1891 @@
+{
+  "manifest_version": 3,
+  "name": "EcomSniper",
+  "version": "44.4",
+  "description": "When silence fails and chaos begins, EcomSniper stands. It’s time. The war begins…",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "webRequest",
+    "activeTab",
+    "clipboardRead",
+    "clipboardWrite",
+    "contentSettings",
+    "contextMenus",
+    "cookies",
+    "history",
+    "scripting",
+    "contextMenus",
+    "unlimitedStorage",
+    "identity",
+    "offscreen",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "webNavigation",
+    "sidePanel",
+    "notifications",
+    "tabGroups"
+  ],
+  "oauth2": {
+    "client_id": "304679917793-k0uh4nuqo57i2ke9vt0lno9hif5cejl1.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.modify"
+    ]
+  },
+  "host_permissions": [
+    "https://*.etsy.ca/* ",
+    "https://cors-anywhere.herokuapp.com/*",
+    "*://etsy.ca/*",
+    "*://*.amazon.ca/*",
+    "*://*.amazon.com/*",
+    "*://*.etsy.ca/*",
+    "https://*.etsy.ca/* ",
+    "https://cors-anywhere.herokuapp.com/*",
+    "file:///*/",
+    "*://*.ebay.ca/*",
+    "<all_urls>",
+    "*://*/*",
+    "http://127.0.0.1:9003/",
+    "http://127.0.0.1:3333/",
+    "http://localhost:3333/",
+    "http://localhost:9003/",
+    "http://1.1.1.66:3102/",
+    "http://1.1.1.66:1102/",
+    "https://script.google.com/macros/s/*",
+    "https://script.google.com/*",
+    "https://www.homedepot.ca/*",
+    "https://www.homedepot.com/*",
+    "https://images.thdstatic.com/*",
+    "https://pro.nocaptchaai.com/*",
+    "https://video.aliexpress-media.com/*",
+    "https://gv-vod-cdn.aliexpress-media.com/"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "7840431b/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "c7ce7aeb/c4b3712e.json"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "ea6a1837/628e3f10.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "fd4d00bc/Template_with_head.html",
+        "fd4d00bc/Shipping_Handling.html",
+        "fd4d00bc/*",
+        "afac9a16/*",
+        "b3e9b6ab/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "2a964c67/*",
+        "8cc3ddfa/*",
+        "02ecddc8/*",
+        "a075d276/*",
+        "f4a8efff/*",
+        "46602f49/*",
+        "e62209b4/*",
+        "91e4bd34/*",
+        "cec9b770/*",
+        "4430b1b4/*",
+        "3f30f3a7/*",
+        "4db70475/*",
+        "35be199c/*",
+        "d2273f14/*",
+        "2eb17b74/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "d35217f0/call_to_action.Html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "c7658963/*",
+        "2b04d320/*",
+        "075253b1/*",
+        "acad5323/*",
+        "2e5318ce/*",
+        "52caf89c/*",
+        "69d4833d/*",
+        "f7bbfbb5/*",
+        "2695f488/*",
+        "7978e693/*"
+      ],
+      "matches": [
+        "https://*/*"
+      ]
+    },
+    {
+      "resources": [
+        "c0b64a93.txt"
+      ],
+      "matches": [
+        "https://*/*"
+      ]
+    },
+    {
+      "resources": [
+        "ed876556/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "b448f4c4/2a61c3e3.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "b448f4c4/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "595f60d3/*",
+        "bb72ed6c/*",
+        "5637190b/*",
+        "5e38d517/*",
+        "141a7996/*",
+        "fb4ab782/*",
+        "cd3cf576/*",
+        "343dd12f/*",
+        "7bea2cd3/*",
+        "560ca01d/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "7cd0b4c7.txt"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "offscreen.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "b31edf8c/40d807b6.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "560ca01d/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "options_page": "673cc202/options.html",
+  "icons": {
+    "16": "b448f4c4/2a61c3e3.png",
+    "32": "b448f4c4/2a61c3e3.png",
+    "48": "b448f4c4/2a61c3e3.png",
+    "128": "b448f4c4/2a61c3e3.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.ebay.com/lstng*", "*://*.ebay.ca/lstng*", "*://*.ebay.co.uk/lstng*",
+        "*://*.ebay.com.au/lstng*", "*://*.ebay.de/lstng*", "*://*.ebay.fr/lstng*",
+        "*://*.ebay.it/lstng*", "*://*.ebay.es/lstng*", "*://*.ebay.nl/lstng*",
+        "*://*.ebay.com/sl/list*", "*://*.ebay.ca/sl/list*", "*://*.ebay.co.uk/sl/list*",
+        "*://*.ebay.com.au/sl/list*", "*://*.ebay.de/sl/list*", "*://*.ebay.fr/sl/list*",
+        "*://*.ebay.it/sl/list*", "*://*.ebay.es/sl/list*", "*://*.ebay.nl/sl/list*",
+        "*://*.ebay.com/smart/create*", "*://*.ebay.ca/smart/create*", "*://*.ebay.co.uk/smart/create*",
+        "*://bulksell.ebay.com/ws/*", "*://bulksell.ebay.ca/ws/*", "*://bulksell.ebay.co.uk/ws/*",
+        "https://bulkedit.ebay.com/msku?draftId=*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/competitor-cloner/support/tracker_sku.js",
+        "IMPORTANT/overlays/competitor-cloner/support/price_parse.js",
+        "IMPORTANT/overlays/competitor-cloner/draft_sku_session.js",
+        "IMPORTANT/overlays/content/listing_source_hud.js",
+        "IMPORTANT/overlays/competitor-cloner/listing_preflight.js",
+        "IMPORTANT/overlays/competitor-cloner/draft_worker.js",
+        "IMPORTANT/overlays/competitor-cloner/sku_status_widget.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/itm/*", "https://www.ebay.ca/itm/*", "https://www.ebay.co.uk/itm/*",
+        "https://www.ebay.com.au/itm/*", "https://www.ebay.de/itm/*", "https://www.ebay.fr/itm/*",
+        "https://www.ebay.it/itm/*", "https://www.ebay.es/itm/*", "https://www.ebay.nl/itm/*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/competitor-cloner/support/tracker_sku.js",
+        "IMPORTANT/overlays/competitor-cloner/support/price_parse.js",
+        "IMPORTANT/overlays/competitor-cloner/item_scrape.js",
+        "IMPORTANT/overlays/competitor-cloner/list_to_ebay_hijack.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sch/i.html*", "https://www.ebay.ca/sch/i.html*",
+        "https://www.ebay.co.uk/sch/i.html*", "https://www.ebay.com.au/sch/i.html*",
+        "https://www.ebay.de/sch/i.html*", "https://www.ebay.fr/sch/i.html*",
+        "https://www.ebay.it/sch/i.html*", "https://www.ebay.es/sch/i.html*",
+        "https://www.ebay.nl/sch/i.html*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/competitor-cloner/support/price_parse.js",
+        "IMPORTANT/overlays/competitor-cloner/search_scan.js",
+        "IMPORTANT/overlays/competitor-cloner/list_to_ebay_hijack.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/bin/purchaseHistory?item=*", "https://www.ebay.ca/bin/purchaseHistory?item=*",
+        "https://www.ebay.co.uk/bin/purchaseHistory?item=*", "https://www.ebay.com.au/bin/purchaseHistory?item=*",
+        "https://www.ebay.de/bin/purchaseHistory?item=*", "https://www.ebay.fr/bin/purchaseHistory?item=*",
+        "https://www.ebay.it/bin/purchaseHistory?item=*", "https://www.ebay.es/bin/purchaseHistory?item=*",
+        "https://www.ebay.nl/bin/purchaseHistory?item=*"
+      ],
+      "js": ["IMPORTANT/overlays/competitor-cloner/sold_history.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sl/success*", "https://www.ebay.ca/sl/success*",
+        "https://www.ebay.co.uk/sl/success*", "https://www.ebay.com.au/sl/success*",
+        "https://www.ebay.de/sl/success*", "https://www.ebay.fr/sl/success*",
+        "https://www.ebay.it/sl/success*", "https://www.ebay.es/sl/success*",
+        "https://www.ebay.nl/sl/success*"
+      ],
+      "js": ["IMPORTANT/overlays/competitor-cloner/publish_watcher.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sh/lst/active*", "https://www.ebay.ca/sh/lst/active*",
+        "https://www.ebay.co.uk/sh/lst/active*", "https://www.ebay.com.au/sh/lst/active*",
+        "https://www.ebay.de/sh/lst/active*", "https://www.ebay.fr/sh/lst/active*",
+        "https://www.ebay.it/sh/lst/active*", "https://www.ebay.es/sh/lst/active*"
+      ],
+      "js": ["IMPORTANT/overlays/competitor-cloner/active_listings.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "IMPORTANT/overlays/content/ungate.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "IMPORTANT/overlays/content/element-pointer.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/shared/constants.js",
+        "IMPORTANT/overlays/content/chatgpt-autofill.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/*dp*",
+        "*://*.amazon.ca/*dp*",
+        "*://*.amazon.co.uk/*dp*",
+        "*://*.amazon.com.au/*dp*",
+        "*://*.amazon.de/*dp*",
+        "*://*.amazon.fr/*dp*",
+        "*://*.amazon.it/*dp*",
+        "*://*.amazon.es/*dp*",
+        "*://*.amazon.nl/*dp*",
+        "*://*.amazon.co.jp/*dp*",
+        "*://*.amazon.in/*dp*",
+        "*://*.amazon.com.br/*dp*",
+        "*://*.amazon.com.mx/*dp*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/content/ungate.js",
+        "IMPORTANT/overlays/content/opti-title.js",
+        "IMPORTANT/overlays/content/opti-amazon-capture.js",
+        "08d29a6d.js",
+        "5c0fb6e5.js",
+        "e92bc26a.js",
+        "2707583a.js",
+        "c5b12b91.js",
+        "b4d9a75e.js",
+        "c70e0205.js",
+        "b487dc31.js",
+        "e2fc855d.js",
+        "7ecc3e22.js",
+        "1336fbed.js",
+        "1b1caa1e.js",
+        "7d191280.js",
+        "7f20dda2.js"
+      ],
+      "css": [
+        "bb72ed6c/e652bb03.css",
+        "f8d2b8b1/9f60b86b.css",
+        "595f60d3/9c83a079.css",
+        "5637190b/d986e635.css",
+        "5e38d517/66f21c49.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/*dp*",
+        "*://*.amazon.ca/*dp*",
+        "*://*.amazon.co.uk/*dp*",
+        "*://*.amazon.com.au/*dp*",
+        "*://*.amazon.de/*dp*",
+        "*://*.amazon.fr/*dp*",
+        "*://*.amazon.it/*dp*",
+        "*://*.amazon.es/*dp*",
+        "*://*.amazon.nl/*dp*",
+        "*://*.amazon.co.jp/*dp*",
+        "*://*.amazon.in/*dp*",
+        "*://*.amazon.com.br/*dp*",
+        "*://*.amazon.com.mx/*dp*"
+      ],
+      "js": ["IMPORTANT/overlays/content/amazon-price-only.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/*dp*",
+        "*://*.amazon.ca/*dp*",
+        "*://*.amazon.co.uk/*dp*",
+        "*://*.amazon.com.au/*dp*",
+        "*://*.amazon.de/*dp*",
+        "*://*.amazon.fr/*dp*",
+        "*://*.amazon.it/*dp*",
+        "*://*.amazon.es/*dp*",
+        "*://*.amazon.nl/*dp*",
+        "*://*.amazon.co.jp/*dp*",
+        "*://*.amazon.in/*dp*",
+        "*://*.amazon.com.br/*dp*",
+        "*://*.amazon.com.mx/*dp*",
+        "*://*.amazon.com/*/dp/*",
+        "*://*.amazon.ca/*/dp/*",
+        "*://*.amazon.com/gp/product/*",
+        "*://*.amazon.ca/gp/product/*"
+      ],
+      "js": ["IMPORTANT/overlays/content/amazon-snipe-compare.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/*",
+        "*://*.amazon.ca/*",
+        "*://*.amazon.co.uk/*",
+        "*://*.amazon.com.au/*",
+        "*://*.amazon.de/*",
+        "*://*.amazon.fr/*",
+        "*://*.amazon.it/*",
+        "*://*.amazon.es/*",
+        "*://*.amazon.nl/*",
+        "*://*.amazon.co.jp/*",
+        "*://*.amazon.in/*",
+        "*://*.amazon.com.br/*",
+        "*://*.amazon.com.mx/*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/content/amazon-snipe-instant.js",
+        "IMPORTANT/overlays/content/amazon-mouse-back.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": [
+        "*://*.amazon.com/*",
+        "*://*.amazon.ca/*",
+        "*://*.amazon.co.uk/*",
+        "*://*.amazon.com.au/*",
+        "*://*.amazon.de/*",
+        "*://*.amazon.fr/*",
+        "*://*.amazon.it/*",
+        "*://*.amazon.es/*",
+        "*://*.amazon.nl/*",
+        "*://*.amazon.co.jp/*",
+        "*://*.amazon.in/*",
+        "*://*.amazon.com.br/*",
+        "*://*.amazon.com.mx/*"
+      ],
+      "js": ["IMPORTANT/overlays/content/amazon-mouse-back.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/*dp*",
+        "*://*.amazon.ca/*dp*",
+        "*://*.amazon.co.uk/*dp*",
+        "*://*.amazon.com.au/*dp*",
+        "*://*.amazon.de/*dp*",
+        "*://*.amazon.fr/*dp*",
+        "*://*.amazon.it/*dp*",
+        "*://*.amazon.es/*dp*",
+        "*://*.amazon.nl/*dp*",
+        "*://*.amazon.co.jp/*dp*",
+        "*://*.amazon.in/*dp*",
+        "*://*.amazon.com.br/*dp*",
+        "*://*.amazon.com.mx/*dp*",
+        "*://*.amazon.com/*/dp/*",
+        "*://*.amazon.ca/*/dp/*",
+        "*://*.amazon.com/gp/product/*",
+        "*://*.amazon.ca/gp/product/*"
+      ],
+      "css": ["IMPORTANT/overlays/content/amazon-list-chrome.css"],
+      "js": ["IMPORTANT/overlays/content/amazon-list-chrome.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.amazon.ca/s*",
+        "https://www.amazon.com/s*",
+        "https://www.amazon.co.uk/s*",
+        "https://www.amazon.com.au/s*",
+        "https://www.amazon.de/s*",
+        "https://www.amazon.fr/s*",
+        "https://www.amazon.it/s*",
+        "https://www.amazon.es/s*",
+        "https://www.amazon.nl/s*",
+        "https://www.amazon.co.jp/s*",
+        "https://www.amazon.in/s*",
+        "https://www.amazon.com.br/s*",
+        "https://www.amazon.com.mx/s*",
+        "https://www.amazon.com/gp/bestsellers/",
+        "https://www.amazon.ca/gp/bestsellers/",
+        "https://www.amazon.co.uk/gp/bestsellers/",
+        "https://www.amazon.com.au/gp/bestsellers/",
+        "https://www.amazon.de/gp/bestsellers/",
+        "https://www.amazon.fr/gp/bestsellers/",
+        "https://www.amazon.it/gp/bestsellers/",
+        "https://www.amazon.es/gp/bestsellers/",
+        "https://www.amazon.nl/gp/bestsellers/",
+        "https://www.amazon.co.jp/gp/bestsellers/",
+        "https://www.amazon.in/gp/bestsellers/",
+        "https://www.amazon.com.br/gp/bestsellers/",
+        "https://www.amazon.com.mx/gp/bestsellers/",
+        "https://www.amazon.com/gp/bestsellers/*",
+        "https://www.amazon.ca/gp/bestsellers/*"
+      ],
+      "js": [
+        "4853d521.js",
+        "7e967c79.js"
+      ],
+      "css": [
+        "5637190b/d986e635.css",
+        "f8d2b8b1/60a5c781.css",
+        "60000079/5d50894e.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.lcgfoods.com/product-group/*"
+      ],
+      "js": [
+        "22decd88.js"
+      ],
+      "css": [
+        "87155a2e/e85eefe0.css",
+        "6f0175cc/6695067b.css",
+        "6f0175cc/5527080a.css",
+        "5637190b/d986e635.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.temu.com/*"
+      ],
+      "js": [
+        "11c91db5.js",
+        "fbeff31f.js"
+      ],
+      "css": [
+        "d85466a8/125a5dde.css",
+        "6f0175cc/6695067b.css",
+        "6f0175cc/5527080a.css",
+        "5637190b/d986e635.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.etsy.com/your/shops/*/tools/listings/*",
+        "https://www.etsy.com/your/listings/create?ref=listings_manager_prototype&from_page=/your/listings",
+        "https://www.etsy.com/your/shops/MomAndPopLovesToShop/tools/listings/create"
+      ],
+      "js": [
+        "ae048065.js",
+        "470b8943.js",
+        "347db758.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.etsy.com/*/listing/*",
+        "https://www.etsy.com/listing/*"
+      ],
+      "js": [
+        "ceaf51ed.js",
+        "381fb25b.js"
+      ],
+      "css": [
+        "865e6903/717399bf.css",
+        "6f0175cc/6695067b.css",
+        "6f0175cc/5527080a.css",
+        "5637190b/d986e635.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.walmart.com/*ip/*",
+        "https://www.walmart.ca/*ip/*",
+        "https://www.walmart.com.mx/ip/*",
+        "https://www.walmart.com.br/ip/*",
+        "https://www.walmart.com.ar/ip/*",
+        "https://www.walmart.com.co/ip/*",
+        "https://www.walmart.com.uy/ip/*",
+        "https://www.walmart.com.pe/ip/*"
+      ],
+      "js": [
+        "9522964b.js",
+        "63c234db.js"
+      ],
+      "css": [
+        "b8f7f056/c0ed639b.css",
+        "6f0175cc/6695067b.css",
+        "6f0175cc/5527080a.css",
+        "5637190b/d986e635.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "all_frames": true,
+      "matches": [
+        "https://www.picupload.ebay.ca/*"
+      ],
+      "js": [
+        "49fd75e5.js"
+      ],
+      "css": [
+        "4516337f/a40028c7.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "matches": [
+        "https://bulkedit.ebay.ca/*"
+      ],
+      "js": [
+        "7b70018f.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": false,
+      "matches": [
+        "*://bulksell.ebay.com/ws/*",
+        "*://bulksell.ebay.ca/ws/*",
+        "*://bulksell.ebay.co.uk/ws/*",
+        "*://bulksell.ebay.com.au/ws/*",
+        "*://bulksell.ebay.de/ws/*",
+        "*://bulksell.ebay.fr/ws/*",
+        "*://bulksell.ebay.it/ws/*",
+        "*://bulksell.ebay.es/ws/*",
+        "*://bulksell.ebay.nl/ws/*",
+        "*://bulksell.ebay.com.hk/ws/*",
+        "*://bulksell.ebay.in/ws/*",
+        "*://bulksell.ebay.com.sg/ws/*",
+        "*://bulksell.ebay.com.my/ws/*",
+        "*://bulksell.ebay.ie/ws/*",
+        "*://bulksell.ebay.ch/ws/*",
+        "*://bulksell.ebay.at/ws/*",
+        "*://bulksell.ebay.be/ws/*",
+        "*://bulksell.ebay.com.tw/ws/*",
+        "*://bulksell.ebay.com.ph/ws/*",
+        "*://*.ebay.com/lstng?draftId=*",
+        "*://*.ebay.ca/lstng?draftId=*",
+        "*://*.ebay.co.uk/lstng?draftId=*",
+        "*://*.ebay.com.au/lstng?draftId=*",
+        "*://*.ebay.de/lstng?draftId=*",
+        "*://*.ebay.fr/lstng?draftId=*",
+        "*://*.ebay.it/lstng?draftId=*",
+        "*://*.ebay.es/lstng?draftId=*",
+        "*://*.ebay.nl/lstng?draftId=*",
+        "*://*.ebay.com.hk/lstng?draftId=*",
+        "*://*.ebay.in/lstng?draftId=*",
+        "*://*.ebay.com.sg/lstng?draftId=*",
+        "*://*.ebay.com.my/lstng?draftId=*",
+        "*://*.ebay.ie/lstng?draftId=*",
+        "*://*.ebay.ch/lstng?draftId=*",
+        "*://*.ebay.at/lstng?draftId=*",
+        "*://*.ebay.be/lstng?draftId=*",
+        "*://*.ebay.com.tw/lstng?draftId=*",
+        "*://*.ebay.com.ph/lstng?draftId=*",
+        "*://*.ebay.com/lstng?*",
+        "*://*.ebay.ca/lstng?*",
+        "*://*.ebay.co.uk/lstng?*",
+        "*://*.ebay.com.au/lstng?*",
+        "*://*.ebay.de/lstng?*",
+        "*://*.ebay.fr/lstng?*",
+        "*://*.ebay.it/lstng?*",
+        "*://*.ebay.es/lstng?*",
+        "*://*.ebay.nl/lstng?*",
+        "*://*.ebay.com.hk/lstng?*",
+        "*://*.ebay.in/lstng?*",
+        "*://*.ebay.com.sg/lstng?*",
+        "*://*.ebay.com.my/lstng?*",
+        "*://*.ebay.ie/lstng?*",
+        "*://*.ebay.ch/lstng?*",
+        "*://*.ebay.at/lstng?*",
+        "*://*.ebay.be/lstng?*",
+        "*://*.ebay.com.tw/lstng?*",
+        "*://*.ebay.com.ph/lstng?*"
+      ],
+      "js": [
+        "44c21895.js",
+        "89f77ceb.js",
+        "dab5f6ce.js",
+        "e327079a.js",
+        "e1f41cc8.js",
+        "a37e36e3.js",
+        "86423fc0.js",
+        "33d41ea3.js"
+      ],
+      "css": [
+        "4516337f/a40028c7.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "all_frames": false,
+      "matches": [
+        "https://www.ebay.ca/sl/success*",
+        "https://www.ebay.com/sl/success*",
+        "https://www.ebay.co.uk/sl/success*",
+        "https://www.ebay.com.au/sl/success*",
+        "https://www.ebay.de/sl/success*",
+        "https://www.ebay.fr/sl/success*",
+        "https://www.ebay.it/sl/success*",
+        "https://www.ebay.es/sl/success*",
+        "https://www.ebay.nl/sl/success*",
+        "https://www.ebay.com.hk/sl/success*",
+        "https://www.ebay.in/sl/success*",
+        "https://www.ebay.com.sg/sl/success*",
+        "https://www.ebay.com.my/sl/success*",
+        "https://www.ebay.ie/sl/success*",
+        "https://www.ebay.ch/sl/success*",
+        "https://www.ebay.at/sl/success*",
+        "https://www.ebay.be/sl/success*",
+        "https://www.ebay.com.tw/sl/success*",
+        "https://www.ebay.com.ph/sl/success*"
+      ],
+      "js": [
+        "3e998ea9.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "all_frames": false,
+      "matches": [
+        "*://*.ebay.com/sl/prelist/suggest*",
+        "*://*.ebay.ca/sl/prelist/suggest*",
+        "*://*.ebay.co.uk/sl/prelist/suggest*",
+        "*://*.ebay.com.au/sl/prelist/suggest*",
+        "*://*.ebay.de/sl/prelist/suggest*",
+        "*://*.ebay.fr/sl/prelist/suggest*",
+        "*://*.ebay.it/sl/prelist/suggest*",
+        "*://*.ebay.es/sl/prelist/suggest*",
+        "*://*.ebay.nl/sl/prelist/suggest*",
+        "*://*.ebay.com.hk/sl/prelist/suggest*",
+        "*://*.ebay.in/sl/prelist/suggest*",
+        "*://*.ebay.com.sg/sl/prelist/suggest*",
+        "*://*.ebay.com.my/sl/prelist/suggest*",
+        "*://*.ebay.ie/sl/prelist/suggest*",
+        "*://*.ebay.ch/sl/prelist/suggest*",
+        "*://*.ebay.at/sl/prelist/suggest*",
+        "*://*.ebay.be/sl/prelist/suggest*",
+        "*://*.ebay.com.tw/sl/prelist/suggest*",
+        "*://*.ebay.com.ph/sl/prelist/suggest*"
+      ],
+      "js": [
+        "663b005d.js",
+        "376465bc.js",
+        "2e684341.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": false,
+      "matches": [
+        "*://*.ebay.com/sl/prelist/identify?*",
+        "*://*.ebay.ca/sl/prelist/identify?*",
+        "*://*.ebay.co.uk/sl/prelist/identify?*",
+        "*://*.ebay.com.au/sl/prelist/identify?*",
+        "*://*.ebay.de/sl/prelist/identify?*",
+        "*://*.ebay.fr/sl/prelist/identify?*",
+        "*://*.ebay.it/sl/prelist/identify?*",
+        "*://*.ebay.es/sl/prelist/identify?*",
+        "*://*.ebay.nl/sl/prelist/identify?*",
+        "*://*.ebay.com.hk/sl/prelist/identify?*",
+        "*://*.ebay.in/sl/prelist/identify?*",
+        "*://*.ebay.com.sg/sl/prelist/identify?*",
+        "*://*.ebay.com.my/sl/prelist/identify?*",
+        "*://*.ebay.ie/sl/prelist/identify?*",
+        "*://*.ebay.ch/sl/prelist/identify?*",
+        "*://*.ebay.at/sl/prelist/identify?*",
+        "*://*.ebay.be/sl/prelist/identify?*",
+        "*://*.ebay.com.tw/sl/prelist/identify?*",
+        "*://*.ebay.com.ph/sl/prelist/identify?*"
+      ],
+      "js": [
+        "3f925d9d.js",
+        "af3ba868.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/sh/lst/active*",
+        "https://www.ebay.com/sh/lst/active*",
+        "https://www.ebay.co.uk/sh/lst/active*",
+        "https://www.ebay.com.au/sh/lst/active*",
+        "https://www.ebay.de/sh/lst/active*",
+        "https://www.ebay.fr/sh/lst/active*",
+        "https://www.ebay.it/sh/lst/active*",
+        "https://www.ebay.es/sh/lst/active*",
+        "https://www.ebay.ca/sh/lst/active?keyword=*",
+        "https://www.ebay.com/sh/lst/active?keyword=*",
+        "https://www.ebay.co.uk/sh/lst/active?keyword=*",
+        "https://www.ebay.com.au/sh/lst/active?keyword=*",
+        "https://www.ebay.de/sh/lst/active?keyword=*",
+        "https://www.ebay.fr/sh/lst/active?keyword=*",
+        "https://www.ebay.it/sh/lst/active?keyword=*",
+        "https://www.ebay.es/sh/lst/active?keyword=*"
+      ],
+      "js": [
+        "fb60645a.js",
+        "5c9f8b56.js",
+        "11263fa2.js",
+        "d9360a32.js"
+      ],
+      "css": [
+        "108f5a66/57ee2bad.css",
+        "595f60d3/7d033bdd.css",
+        "7bea2cd3/5a3f1328.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/sh/research*",
+        "https://www.ebay.com/sh/research*",
+        "https://www.ebay.co.uk/sh/research*",
+        "https://www.ebay.com.au/sh/research*",
+        "https://www.ebay.de/sh/research*",
+        "https://www.ebay.fr/sh/research*",
+        "https://www.ebay.it/sh/research*",
+        "https://www.ebay.es/sh/research*",
+        "https://www.ebay.nl/sh/research*",
+        "https://www.ebay.com.hk/sh/research*",
+        "https://www.ebay.in/sh/research*"
+      ],
+      "js": [
+        "16750f5a.js"
+      ],
+      "css": [
+        "bb72ed6c/e652bb03.css",
+        "595f60d3/7d033bdd.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.zikanalytics.com/SearchCompetitor/Index?search=true&Competitor=*",
+        "https://www.zikanalytics.com/CategoryResearch/Result?*",
+        "https://www.zikanalytics.com/SearchCompetitor/Index*"
+      ],
+      "js": [
+        "13bc31a0.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/str/*",
+        "https://www.ebay.com/str/*"
+      ],
+      "js": [
+        "7c8cdbab.js"
+      ],
+      "css": [
+        "f51207aa/3eeb5d03.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/str/*", "https://www.ebay.ca/str/*",
+        "https://www.ebay.co.uk/str/*", "https://www.ebay.com.au/str/*",
+        "https://www.ebay.de/str/*", "https://www.ebay.fr/str/*",
+        "https://www.ebay.it/str/*", "https://www.ebay.es/str/*",
+        "https://www.ebay.nl/str/*", "https://www.ebay.com.hk/str/*",
+        "https://www.ebay.in/str/*", "https://www.ebay.com.sg/str/*",
+        "https://www.ebay.com.my/str/*", "https://www.ebay.ie/str/*",
+        "https://www.ebay.ch/str/*", "https://www.ebay.at/str/*",
+        "https://www.ebay.be/str/*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/content/store-legacy-jump.js"
+      ],
+      "css": [
+        "IMPORTANT/overlays/content/store-legacy-jump.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sch/i.html?_dkr=1*",
+        "https://www.ebay.ca/sch/i.html?_dkr=1*",
+        "https://www.ebay.co.uk/sch/i.html?_dkr=1*",
+        "https://www.ebay.com.au/sch/i.html?_dkr=1*",
+        "https://www.ebay.de/sch/i.html?_dkr=1*",
+        "https://www.ebay.fr/sch/i.html?_dkr=1*",
+        "https://www.ebay.it/sch/i.html?_dkr=1*",
+        "https://www.ebay.es/sch/i.html?_dkr=1*",
+        "https://www.ebay.nl/sch/i.html?_dkr=1*",
+        "https://www.ebay.com.hk/sch/i.html?_dkr=1*",
+        "https://www.ebay.in/sch/i.html?_dkr=1*",
+        "https://www.ebay.com.sg/sch/i.html?_dkr=1*",
+        "https://www.ebay.com.my/sch/i.html?_dkr=1*",
+        "https://www.ebay.ie/sch/i.html?_dkr=1*",
+        "https://www.ebay.ch/sch/i.html?_dkr=1*",
+        "https://www.ebay.at/sch/i.html?_dkr=1*",
+        "https://*.ebay.com/*_ssn*",
+        "https://*.ebay.ca/*_ssn*",
+        "https://*.ebay.co.uk/*_ssn*",
+        "https://*.ebay.com.au/*_ssn*",
+        "https://*.ebay.de/*_ssn*",
+        "https://*.ebay.fr/*_ssn*",
+        "https://*.ebay.it/*_ssn*",
+        "https://*.ebay.es/*_ssn*",
+        "https://*.ebay.nl/*_ssn*",
+        "https://*.ebay.com.hk/*_ssn*",
+        "https://*.ebay.in/*_ssn*",
+        "https://*.ebay.com.sg/*_ssn*",
+        "https://*.ebay.com.my/*_ssn*"
+      ],
+      "js": [
+        "IMPORTANT/overlays/competitor-cloner/support/price_parse.js",
+        "IMPORTANT/overlays/competitor-cloner/list_to_ebay_hijack.js",
+        "cf4b234a.js",
+        "IMPORTANT/overlays/content/extract-scan-intel.js"
+      ],
+      "css": [
+        "bb72ed6c/e652bb03.css",
+        "595f60d3/7d033bdd.css",
+        "fab097b1/6d654cc9.css",
+        "724dd453/93fd9366.css",
+        "IMPORTANT/overlays/content/extract-scan-intel.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/itm/*",
+        "https://www.ebay.com/itm/*",
+        "https://www.ebay.co.uk/itm/*",
+        "https://www.ebay.com.au/itm/*",
+        "https://www.ebay.de/itm/*",
+        "https://www.ebay.fr/itm/*",
+        "https://www.ebay.it/itm/*",
+        "https://www.ebay.es/itm/*",
+        "https://www.ebay.nl/itm/*"
+      ],
+      "js": [
+        "507aeccd.js"
+      ],
+      "css": [
+        "595f60d3/7d033bdd.css",
+        "4485f388/6fee883e.css",
+        "fab097b1/6d654cc9.css",
+        "724dd453/93fd9366.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://vi.vipr.ebaydesc.com/ws/eBayISAPI.dll?*",
+        "https://vi.vipr.ebaydesc.com/itmdesc/*",
+        "https://itm.ebaydesc.com/itmdesc/*"
+      ],
+      "js": [
+        "91ddefa3.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/sch/i.html?*_nkw=*",
+        "https://www.ebay.com/sch/i.html?*_nkw=*",
+        "https://www.ebay.co.uk/sch/i.html?*_nkw=*",
+        "https://www.ebay.com.au/sch/i.html?*_nkw=*",
+        "https://www.ebay.de/sch/i.html?*_nkw=*",
+        "https://www.ebay.fr/sch/i.html?*_nkw=*",
+        "https://www.ebay.it/sch/i.html?*_nkw=*",
+        "https://www.ebay.es/sch/i.html?*_nkw=*",
+        "https://www.ebay.nl/sch/i.html?*_nkw=*",
+        "https://www.ebay.com.hk/sch/i.html?*_nkw=*",
+        "https://www.ebay.in/sch/i.html?*_nkw=*",
+        "https://www.ebay.com.sg/sch/i.html?*_nkw=*",
+        "https://www.ebay.com.my/sch/i.html?*_nkw=*",
+        "https://www.ebay.ie/sch/i.html?*_nkw=*",
+        "https://www.ebay.ch/sch/i.html?*_nkw=*",
+        "https://www.ebay.at/sch/i.html?*_nkw=*",
+        "https://www.ebay.be/sch/i.html?*_nkw=*"
+      ],
+      "js": [
+        "b743c68c.js",
+        "IMPORTANT/overlays/content/extract-scan-intel.js"
+      ],
+      "css": [
+        "bb72ed6c/e652bb03.css",
+        "595f60d3/7d033bdd.css",
+        "fab097b1/6d654cc9.css",
+        "724dd453/93fd9366.css",
+        "fab097b1/2f0cbf89.css",
+        "IMPORTANT/overlays/content/extract-scan-intel.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/bin/purchaseHistory?item=*",
+        "https://www.ebay.ca/bin/purchaseHistory?item=*",
+        "https://www.ebay.co.uk/bin/purchaseHistory?item=*",
+        "https://www.ebay.com.au/bin/purchaseHistory?item=*",
+        "https://www.ebay.de/bin/purchaseHistory?item=*",
+        "https://www.ebay.fr/bin/purchaseHistory?item=*",
+        "https://www.ebay.it/bin/purchaseHistory?item=*",
+        "https://www.ebay.es/bin/purchaseHistory?item=*",
+        "https://www.ebay.nl/bin/purchaseHistory?item=*",
+        "https://www.ebay.com.hk/bin/purchaseHistory?item=*"
+      ],
+      "js": [
+        "3b6d6825.js"
+      ],
+      "css": [
+        "76ab5157/cd954113.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://keywordtool.io/*"
+      ],
+      "js": [
+        "60c11701.js"
+      ],
+      "css": [
+        "d9ec6693/b935c1a3.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://mktg.ebay.ca/ppl/smart/create",
+        "https://mktg.ebay.com/ppl/smart/create"
+      ],
+      "js": [
+        "05517bb4.js"
+      ],
+      "css": [
+        "fab097b1/6d654cc9.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/lstng/error?*",
+        "https://www.ebay.ca/lstng/error?*",
+        "https://www.ebay.co.uk/lstng/error?*",
+        "https://www.ebay.com.au/lstng/error?*",
+        "https://www.ebay.de/lstng/error?*",
+        "https://www.ebay.fr/lstng/error?*",
+        "https://www.ebay.it/lstng/error?*",
+        "https://www.ebay.es/lstng/error?*",
+        "https://www.ebay.nl/lstng/error?*",
+        "https://www.ebay.com.hk/lstng/error?*",
+        "https://www.ebay.in/lstng/error?*",
+        "https://www.ebay.com.sg/lstng/error?*",
+        "https://www.ebay.com.my/lstng/error?*",
+        "https://www.ebay.ie/lstng/error?*"
+      ],
+      "js": [
+        "8e3451b1.js"
+      ],
+      "css": [],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "c5abfdeb.js"
+      ],
+      "css": [
+        "b0d79b3d/63d73422.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/mesh/ord/details?*",
+        "https://www.ebay.com/mesh/ord/details?*",
+        "https://www.ebay.co.uk/mesh/ord/details?*",
+        "https://www.ebay.com.au/mesh/ord/details?*",
+        "https://www.ebay.de/mesh/ord/details?*",
+        "https://www.ebay.fr/mesh/ord/details?*",
+        "https://www.ebay.it/mesh/ord/details?*",
+        "https://www.ebay.es/mesh/ord/details?*",
+        "https://www.ebay.nl/mesh/ord/details?*",
+        "https://www.ebay.com.hk/mesh/ord/details?*",
+        "https://www.ebay.in/mesh/ord/details?*",
+        "https://www.ebay.com.sg/mesh/ord/details?*",
+        "https://www.ebay.com.my/mesh/ord/details?*",
+        "https://www.ebay.ie/mesh/ord/details?*",
+        "https://www.ebay.ch/mesh/ord/details?*",
+        "https://www.ebay.at/mesh/ord/details?*",
+        "https://www.ebay.be/mesh/ord/details?*",
+        "https://www.ebay.com.tw/mesh/ord/details?*",
+        "https://www.ebay.com.ph/mesh/ord/details?*"
+      ],
+      "js": [
+        "07d5534c.js"
+      ],
+      "css": [
+        "141a7996/17752b5f.css",
+        "27f75e47/63c83d16.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/cmr/Start?*",
+        "https://www.ebay.ca/cmr/Start?*",
+        "https://www.ebay.co.uk/cmr/Start?*",
+        "https://www.ebay.com.au/cmr/Start?*",
+        "https://www.ebay.de/cmr/Start?*",
+        "https://www.ebay.fr/cmr/Start?*",
+        "https://www.ebay.it/cmr/Start?*",
+        "https://www.ebay.es/cmr/Start?*",
+        "https://www.ebay.nl/cmr/Start?*"
+      ],
+      "js": [
+        "5e7a3a3f.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.ebay.com/*",
+        "https://*.ebay.ca/*",
+        "https://*.ebay.co.uk/*",
+        "https://*.ebay.com.au/*",
+        "https://*.ebay.de/*",
+        "https://*.ebay.fr/*",
+        "https://*.ebay.it/*",
+        "https://*.ebay.es/*",
+        "https://*.ebay.nl/*",
+        "https://*.ebay.com.hk/*",
+        "https://*.ebay.in/*",
+        "https://*.ebay.com.sg/*",
+        "https://*.ebay.com.my/*",
+        "https://*.ebay.ie/*",
+        "https://*.ebay.ch/*",
+        "https://*.ebay.at/*",
+        "https://*.ebay.be/*"
+      ],
+      "js": [
+        "c0e68ab8.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/mys/sold*",
+        "https://www.ebay.ca/mys/sold*",
+        "https://www.ebay.co.uk/mys/sold*",
+        "https://www.ebay.com.au/mys/sold*",
+        "https://www.ebay.de/mys/sold*",
+        "https://www.ebay.fr/mys/sold*",
+        "https://www.ebay.it/mys/sold*",
+        "https://www.ebay.es/mys/sold*",
+        "https://www.ebay.nl/mys/sold*",
+        "https://www.ebay.com.hk/mys/sold*",
+        "https://www.ebay.in/mys/sold*",
+        "https://www.ebay.com.sg/mys/sold*",
+        "https://www.ebay.com.my/mys/sold*",
+        "https://www.ebay.ie/mys/sold*",
+        "https://www.ebay.ch/mys/sold*"
+      ],
+      "js": [
+        "2ed39e3d.js"
+      ],
+      "css": [
+        "595f60d3/7d033bdd.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/splashui/*",
+        "https://www.ebay.com/splashui/*",
+        "https://www.ebay.co.uk/splashui/*",
+        "https://www.ebay.com.au/splashui/*",
+        "https://www.ebay.de/splashui/*",
+        "https://www.ebay.fr/splashui/*",
+        "https://www.ebay.it/splashui/*",
+        "https://www.ebay.es/splashui/*",
+        "https://www.ebay.nl/splashui/*",
+        "https://www.ebay.com.hk/splashui/*"
+      ],
+      "js": [
+        "6b913a56.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/n/error?*",
+        "https://www.ebay.ca/n/error?*",
+        "https://www.ebay.co.uk/n/error?*",
+        "https://www.ebay.com.au/n/error?*",
+        "https://www.ebay.de/n/error?*",
+        "https://www.ebay.fr/n/error?*",
+        "https://www.ebay.it/n/error?*"
+      ],
+      "js": [
+        "097e820a.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/contact/*",
+        "https://www.ebay.ca/contact/*",
+        "https://www.ebay.co.uk/contact/*",
+        "https://www.ebay.com.au/contact/*",
+        "https://www.ebay.de/contact/*",
+        "https://www.ebay.fr/contact/*",
+        "https://www.ebay.it/contact/*",
+        "https://www.ebay.es/contact/*",
+        "https://www.ebay.nl/contact/*",
+        "https://www.ebay.ca/cnt/viewMessage?*",
+        "https://www.ebay.com/cnt/viewMessage?*",
+        "https://www.ebay.co.uk/cnt/viewMessage?*",
+        "https://www.ebay.com.au/cnt/viewMessage?*",
+        "https://www.ebay.de/cnt/viewMessage?*",
+        "https://www.ebay.fr/cnt/viewMessage?*",
+        "https://www.ebay.it/cnt/viewMessage?*",
+        "https://www.ebay.es/cnt/viewMessage?*",
+        "https://www.ebay.nl/cnt/viewMessage?*",
+        "https://www.ebay.ca/cnt/ReplyToMessages*",
+        "https://www.ebay.com/cnt/ReplyToMessages*",
+        "https://www.ebay.co.uk/cnt/ReplyToMessages*",
+        "https://www.ebay.com.au/cnt/ReplyToMessages*",
+        "https://www.ebay.de/cnt/ReplyToMessages*",
+        "https://www.ebay.fr/cnt/ReplyToMessages*",
+        "https://www.ebay.it/cnt/ReplyToMessages*",
+        "https://www.ebay.es/cnt/ReplyToMessages*",
+        "https://www.ebay.nl/cnt/ReplyToMessages*"
+      ],
+      "js": [
+        "f8e4a290.js"
+      ],
+      "css": [
+        "ca8b0635/be74e1d4.css",
+        "c8ae6b09/0a6d676e.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/marketplace/create/item"
+      ],
+      "js": [
+        "c40fff94.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://lens.google.com/uploadbyurl?url=*"
+      ],
+      "js": [
+        "f033f56a.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.homedepot.com/p/*",
+        "https://www.homedepot.ca/p/*"
+      ],
+      "js": [
+        "89c8c2c6.js",
+        "e30133d7.js",
+        "7cf3c1ab.js",
+        "b0415908.js",
+        "f9f1a80c.js",
+        "919b71b1.js",
+        "07b5a971.js",
+        "6b8e834c.js",
+        "f479b5bf.js",
+        "6f79ff91.js",
+        "7b7b6570.js",
+        "67d13d7d.js"
+      ],
+      "css": [
+        "f8d2b8b1/9f60b86b.css",
+        "3e72f9fd/af0895e4.css",
+        "bb72ed6c/e652bb03.css",
+        "595f60d3/9c83a079.css",
+        "5637190b/d986e635.css",
+        "5e38d517/66f21c49.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.homedepot.com/s/*",
+        "https://www.homedepot.ca/s/*"
+      ],
+      "js": [
+        "2775b4d8.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.com/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.co.uk/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.com.au/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.de/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.fr/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.it/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.es/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.nl/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.com.hk/sh/lst/ended?status=UNSOLD_NOT_RELISTED*",
+        "https://www.ebay.in/sh/lst/ended?status=UNSOLD_NOT_RELISTED*"
+      ],
+      "js": [
+        "aa8f5207.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.ca/bulksell?workspaceId=*",
+        "https://www.ebay.com/bulksell?workspaceId=*",
+        "https://www.ebay.co.uk/bulksell?workspaceId=*",
+        "https://www.ebay.com.au/bulksell?workspaceId=*",
+        "https://www.ebay.de/bulksell?workspaceId=*",
+        "https://www.ebay.fr/bulksell?workspaceId=*",
+        "https://www.ebay.it/bulksell?workspaceId=*",
+        "https://www.ebay.es/bulksell?workspaceId=*",
+        "https://www.ebay.nl/bulksell?workspaceId=*",
+        "https://www.ebay.com.hk/bulksell?workspaceId=*",
+        "https://www.ebay.in/bulksell?workspaceId=*",
+        "https://www.ebay.com.sg/bulksell?workspaceId=*"
+      ],
+      "js": [
+        "4106834e.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://newassets.hcaptcha.com/captcha/*"
+      ],
+      "js": [
+        "f7b60957.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/bo/seller/reviewOffer/*",
+        "https://www.ebay.ca/bo/seller/reviewOffer/*",
+        "https://www.ebay.co.uk/bo/seller/reviewOffer/*",
+        "https://www.ebay.com.au/bo/seller/reviewOffer/*",
+        "https://www.ebay.de/bo/seller/reviewOffer/*",
+        "https://www.ebay.fr/bo/seller/reviewOffer/*",
+        "https://www.ebay.it/bo/seller/reviewOffer/*",
+        "https://www.ebay.es/bo/seller/reviewOffer/*",
+        "https://www.ebay.nl/bo/seller/reviewOffer/*",
+        "https://www.ebay.com.hk/bo/seller/reviewOffer/*",
+        "https://www.ebay.com/*/reviewOffer/*",
+        "https://www.ebay.ca/*/reviewOffer/*",
+        "https://www.ebay.co.uk/*/reviewOffer/*",
+        "https://www.ebay.com.au/*/reviewOffer/*",
+        "https://www.ebay.de/*/reviewOffer/*",
+        "https://www.ebay.fr/*/reviewOffer/*",
+        "https://www.ebay.it/*/reviewOffer/*",
+        "https://www.ebay.es/*/reviewOffer/*",
+        "https://www.ebay.nl/*/reviewOffer/*",
+        "https://www.ebay.com.hk/*/reviewOffer/*"
+      ],
+      "js": [
+        "cc0965f3.js"
+      ],
+      "css": [
+        "595f60d3/7d033bdd.css",
+        "63bc887d/09530c26.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.poshmark.com/*",
+        "*://*.poshmark.ca/*"
+      ],
+      "js": [
+        "4671020b.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.poshmark.com/closet/*",
+        "*://*.poshmark.ca/closet/*"
+      ],
+      "js": [
+        "c6d50175.js"
+      ],
+      "css": [
+        "595f60d3/7d033bdd.css",
+        "7610960d/6c33df65.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/sp?*",
+        "*://*.amazon.ca/sp?*",
+        "*://*.amazon.co.uk/sp?*",
+        "*://*.amazon.com.au/sp?*",
+        "*://*.amazon.de/sp?*",
+        "*://*.amazon.fr/sp?*",
+        "*://*.amazon.it/sp?*",
+        "*://*.amazon.es/sp?*",
+        "*://*.amazon.nl/sp?*",
+        "*://*.amazon.com.tr/sp?*",
+        "*://*.amazon.ae/sp?*",
+        "*://*.amazon.sa/sp?*",
+        "*://*.amazon.sg/sp?*",
+        "*://*.amazon.com.au/sp?*",
+        "*://*.amazon.com.mx/sp?*"
+      ],
+      "js": [
+        "f1d02c1b.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.aliexpress.com/item/*",
+        "https://*.aliexpress.us/item/*",
+        "https://*.aliexpress.us/gcp/*",
+        "https://*.aliexpress.com/gcp/*",
+        "https://*.aliexpress.us/?*",
+        "https://*.aliexpress.com/?*",
+        "https://*.aliexpress.us/i/*",
+        "https://*.aliexpress.com/i/*"
+      ],
+      "js": [
+        "ebbe0ace.js",
+        "9abc24ab.js",
+        "43bb4cff.js",
+        "85f1bf3d.js",
+        "8024372f.js",
+        "8be2fe79.js",
+        "c2f0a3b7.js",
+        "6bf7dc3f.js",
+        "44034869.js",
+        "93dba2cb.js",
+        "5b4e10cb.js",
+        "e0886f59.js"
+      ],
+      "css": [
+        "f8d2b8b1/9f60b86b.css",
+        "bb72ed6c/e652bb03.css",
+        "595f60d3/9c83a079.css",
+        "5637190b/d986e635.css",
+        "5e38d517/66f21c49.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.amazon.com/checkout/*",
+        "https://www.amazon.ca/checkout/*",
+        "https://www.amazon.co.uk/checkout/*",
+        "https://www.amazon.com.au/checkout/*",
+        "https://www.amazon.de/checkout/*",
+        "https://www.amazon.fr/checkout/*",
+        "https://www.amazon.it/checkout/*",
+        "https://www.amazon.es/checkout/*",
+        "https://www.amazon.nl/checkout/*",
+        "https://www.amazon.com.tr/checkout/*",
+        "https://www.amazon.ae/checkout/*",
+        "https://www.amazon.sa/checkout/*",
+        "https://www.amazon.sg/checkout/*",
+        "https://www.amazon.com.mx/checkout/*",
+        "https://www.amazon.ca/gp/buy/*",
+        "https://www.amazon.com/gp/buy/*",
+        "https://www.amazon.co.uk/gp/buy/*",
+        "https://www.amazon.com.au/gp/buy/*",
+        "https://www.amazon.de/gp/buy/*",
+        "https://www.amazon.fr/gp/buy/*",
+        "https://www.amazon.it/gp/buy/*",
+        "https://www.amazon.es/gp/buy/*",
+        "https://www.amazon.nl/gp/buy/*",
+        "https://www.amazon.com.tr/gp/buy/*",
+        "https://www.amazon.ae/gp/buy/*",
+        "https://www.amazon.sa/gp/buy/*",
+        "https://www.amazon.sg/gp/buy/*",
+        "https://www.amazon.com.mx/gp/buy/*",
+        "https://www.amazon.ca/gp/product/handle-buy-box/*",
+        "https://www.amazon.com/gp/product/handle-buy-box/*",
+        "https://www.amazon.co.uk/gp/product/handle-buy-box/*",
+        "https://www.amazon.com.au/gp/product/handle-buy-box/*",
+        "https://www.amazon.de/gp/product/handle-buy-box/*",
+        "https://www.amazon.fr/gp/product/handle-buy-box/*",
+        "https://www.amazon.it/gp/product/handle-buy-box/*",
+        "https://www.amazon.es/gp/product/handle-buy-box/*",
+        "https://www.amazon.nl/gp/product/handle-buy-box/*",
+        "https://www.amazon.com.tr/gp/product/handle-buy-box/*",
+        "https://www.amazon.ae/gp/product/handle-buy-box/*",
+        "https://www.amazon.sa/gp/product/handle-buy-box/*",
+        "https://www.amazon.sg/gp/product/handle-buy-box/*"
+      ],
+      "js": [
+        "eb58c66a.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/*dp*?autoOrder=true*",
+        "*://*.amazon.ca/*dp*?autoOrder=true*",
+        "*://*.amazon.co.uk/*dp*?autoOrder=true*",
+        "*://*.amazon.com.au/*dp*?autoOrder=true*",
+        "*://*.amazon.de/*dp*?autoOrder=true*",
+        "*://*.amazon.fr/*dp*?autoOrder=true*",
+        "*://*.amazon.it/*dp*?autoOrder=true*",
+        "*://*.amazon.es/*dp*?autoOrder=true*",
+        "*://*.amazon.nl/*dp*?autoOrder=true*",
+        "*://*.amazon.com.tr/*dp*?autoOrder=true*",
+        "*://*.amazon.ae/*dp*?autoOrder=true*"
+      ],
+      "js": [
+        "3eaf576d.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/*cart*",
+        "*://*.amazon.ca/*cart*",
+        "*://*.amazon.co.uk/*cart*",
+        "*://*.amazon.com.au/*cart*",
+        "*://*.amazon.de/*cart*",
+        "*://*.amazon.fr/*cart*",
+        "*://*.amazon.it/*cart*",
+        "*://*.amazon.es/*cart*",
+        "*://*.amazon.nl/*cart*",
+        "*://*.amazon.com.tr/*cart*",
+        "*://*.amazon.ae/*cart*"
+      ],
+      "js": [
+        "99fc1cb1.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/gp/your-account/order-history*",
+        "*://*.amazon.ca/gp/your-account/order-history*",
+        "*://*.amazon.co.uk/gp/your-account/order-history*",
+        "*://*.amazon.com.au/gp/your-account/order-history*",
+        "*://*.amazon.de/gp/your-account/order-history*",
+        "*://*.amazon.fr/gp/your-account/order-history*",
+        "*://*.amazon.it/gp/your-account/order-history*",
+        "*://*.amazon.es/gp/your-account/order-history*",
+        "*://*.amazon.nl/gp/your-account/order-history*",
+        "*://*.amazon.com.tr/gp/your-account/order-history*",
+        "*://*.amazon.ae/gp/your-account/order-history*",
+        "*://*.amazon.com/gp/css/order-history*",
+        "*://*.amazon.ca/gp/css/order-history*",
+        "*://*.amazon.co.uk/gp/css/order-history*",
+        "*://*.amazon.com.au/gp/css/order-history*",
+        "*://*.amazon.de/gp/css/order-history*",
+        "*://*.amazon.fr/gp/css/order-history*",
+        "*://*.amazon.it/gp/css/order-history*",
+        "*://*.amazon.es/gp/css/order-history*",
+        "*://*.amazon.nl/gp/css/order-history*",
+        "*://*.amazon.com.tr/gp/css/order-history*",
+        "*://*.amazon.ae/gp/css/order-history*"
+      ],
+      "js": [
+        "39d8d8ab.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/gp/your-account/order-details*",
+        "*://*.amazon.ca/gp/your-account/order-details*",
+        "*://*.amazon.co.uk/gp/your-account/order-details*",
+        "*://*.amazon.com.au/gp/your-account/order-details*",
+        "*://*.amazon.de/gp/your-account/order-details*",
+        "*://*.amazon.fr/gp/your-account/order-details*",
+        "*://*.amazon.it/gp/your-account/order-details*",
+        "*://*.amazon.es/gp/your-account/order-details*",
+        "*://*.amazon.nl/gp/your-account/order-details*",
+        "*://*.amazon.com.tr/gp/your-account/order-details*",
+        "*://*.amazon.ae/gp/your-account/order-details*",
+        "https://www.amazon.com/your-orders/order-details*",
+        "https://www.amazon.ca/your-orders/order-details*",
+        "https://www.amazon.co.uk/your-orders/order-details*",
+        "https://www.amazon.com.au/your-orders/order-details*",
+        "https://www.amazon.de/your-orders/order-details*",
+        "https://www.amazon.fr/your-orders/order-details*",
+        "https://www.amazon.it/your-orders/order-details*",
+        "https://www.amazon.es/your-orders/order-details*",
+        "https://www.amazon.nl/your-orders/order-details*",
+        "https://www.amazon.com.tr/your-orders/order-details*"
+      ],
+      "js": [
+        "3e4b5ab4.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.amazon.com/DP/*",
+        "*://*.amazon.ca/DP/*",
+        "*://*.amazon.co.uk/DP/*",
+        "*://*.amazon.com.au/DP/*",
+        "*://*.amazon.de/DP/*",
+        "*://*.amazon.fr/DP/*",
+        "*://*.amazon.it/DP/*",
+        "*://*.amazon.es/DP/*",
+        "*://*.amazon.nl/DP/*",
+        "*://*.amazon.com.tr/DP/*",
+        "*://*.amazon.ae/DP/*",
+        "https://www.amazon.ca/errors/validateCaptcha",
+        "https://www.amazon.com/errors/validateCaptcha",
+        "https://www.amazon.co.uk/errors/validateCaptcha",
+        "https://www.amazon.com.au/errors/validateCaptcha",
+        "https://www.amazon.de/errors/validateCaptcha",
+        "https://www.amazon.fr/errors/validateCaptcha",
+        "https://www.amazon.it/errors/validateCaptcha",
+        "https://www.amazon.es/errors/validateCaptcha",
+        "https://www.amazon.nl/errors/validateCaptcha",
+        "https://www.amazon.com.tr/errors/validateCaptcha",
+        "https://www.amazon.ae/errors/validateCaptcha"
+      ],
+      "js": [
+        "7a38abd7.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://127.0.0.1:5501/*",
+        "http://localhost:5173/*"
+      ],
+      "js": [
+        "36ed9d45.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.autods.com/*",
+        "*://*.autods.ca/*",
+        "*://*.autods.co.uk/*",
+        "*://*.autods.com.au/*",
+        "*://*.autods.de/*",
+        "*://*.autods.fr/*",
+        "*://*.autods.it/*",
+        "*://*.autods.es/*",
+        "*://*.autods.nl/*",
+        "*://*.autods.com.tr/*",
+        "*://*.autods.ae/*"
+      ],
+      "js": [
+        "ab8e589e.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sh/*",
+        "https://www.ebay.ca/sh/*",
+        "https://www.ebay.co.uk/sh/*",
+        "https://www.ebay.com.au/sh/*",
+        "https://www.ebay.de/sh/*",
+        "https://www.ebay.fr/sh/*",
+        "https://www.ebay.it/sh/*",
+        "https://www.ebay.es/sh/*",
+        "https://www.ebay.nl/sh/*",
+        "https://www.ebay.com.hk/sh/*",
+        "https://www.ebay.in/sh/*"
+      ],
+      "js": [
+        "14359639.js"
+      ],
+      "css": [
+        "19036475/e3c72c32.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sh/reports/downloads*",
+        "https://www.ebay.ca/sh/reports/downloads*",
+        "https://www.ebay.co.uk/sh/reports/downloads*",
+        "https://www.ebay.com.au/sh/reports/downloads*",
+        "https://www.ebay.de/sh/reports/downloads*",
+        "https://www.ebay.fr/sh/reports/downloads*",
+        "https://www.ebay.it/sh/reports/downloads*",
+        "https://www.ebay.es/sh/reports/downloads*",
+        "https://www.ebay.nl/sh/reports/downloads*",
+        "https://www.ebay.com.hk/sh/reports/downloads*"
+      ],
+      "js": [
+        "9ca34354.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sh/reports/uploads*",
+        "https://www.ebay.ca/sh/reports/uploads*",
+        "https://www.ebay.co.uk/sh/reports/uploads*",
+        "https://www.ebay.com.au/sh/reports/uploads*",
+        "https://www.ebay.de/sh/reports/uploads*",
+        "https://www.ebay.fr/sh/reports/uploads*",
+        "https://www.ebay.it/sh/reports/uploads*",
+        "https://www.ebay.es/sh/reports/uploads*",
+        "https://www.ebay.nl/sh/reports/uploads*",
+        "https://www.ebay.com.hk/sh/reports/uploads*"
+      ],
+      "js": [
+        "7bafac73.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://poshmark.com/offers/*"
+      ],
+      "js": [
+        "469b8afd.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://poshmark.com/order/*"
+      ],
+      "js": [
+        "472f54e2.js",
+        "a8a19265.js"
+      ],
+      "css": [
+        "27f75e47/63c83d16.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://poshmark.com/bundles/*"
+      ],
+      "js": [
+        "6a0ec4b4.js"
+      ],
+      "css": [
+        "595f60d3/7d033bdd.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.ca/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.co.uk/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.com.au/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.de/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.fr/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.it/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.es/cnt/ViewMessage/getConversation*",
+        "https://www.ebay.nl/cnt/ViewMessage/getConversation*"
+      ],
+      "js": [
+        "9e18ce8a.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.poshmark.com/listing/*",
+        "*://*.poshmark.ca/listing/*"
+      ],
+      "js": [
+        "88c08d87.js"
+      ],
+      "css": [
+        "595f60d3/7d033bdd.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.ca/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.co.uk/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.com.au/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.de/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.fr/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.it/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.es/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.nl/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.com.hk/sh/lst/active?pill_status=sioEligible*",
+        "https://www.ebay.in/sh/lst/active?pill_status=sioEligible*"
+      ],
+      "js": [
+        "d8f73a17.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.ebay.com/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.ca/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.co.uk/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.com.au/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.de/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.fr/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.it/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.es/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.nl/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.com.hk/sh/lst/active?status=PENDING_OFFERS*",
+        "https://www.ebay.in/sh/lst/active?status=PENDING_OFFERS*"
+      ],
+      "js": [
+        "aefc2820.js"
+      ],
+      "css": [
+        "6d7fd3f3/17dec19c.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {},
+  "side_panel": {
+    "default_path": "8ec266af/popup.html"
+  },
+  "background": {
+    "service_worker": "IMPORTANT/overlays/bg/bootstrap.js"
+  },
+  "key": "abcdefghijklmnopqrstuvwxyz123456",
+  "homepage_url": "https://ecomsniper.io/terms-and-conditions"
+}

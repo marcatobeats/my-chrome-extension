@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Tracker — DropSync preview</title>
+  <link rel="stylesheet" href="price-tracker.css">
+</head>
+<body class="overlay-price-tracker">
+
+  <div id="main_controls">
+    <button id="start_tracking">Start Tracking</button>
+    <label class="switch">
+      <input type="checkbox" id="tracker_run_status">
+      <span class="slider round"></span>
+    </label>
+  </div>
+
+  <div id="tracker_filters">
+    <h2 id="tracking_filters_title">Tracker Filters</h2>
+
+    <div id="enable_stock_monitor" class="rule_based_setting">
+      <input type="checkbox" class="enable_setting_checkbox" name="checkbox">
+      <label>Enable Stock Monitor</label>
+      <label>
+        <select class="item_action_select" name="prime_option">
+          <option value="prime_only" selected>Prime Only</option>
+        </select>
+      </label>
+      <label>Restock Quantity: <input type="number" name="restock_quantity" value="1" style="width:50px"></label>
+    </div>
+
+    <div id="enable_price_monitor" class="rule_based_setting">
+      <input type="checkbox" class="enable_setting_checkbox" name="checkbox">
+      <label>Enable Price Monitor</label>
+      <label>Pricing Option: <select class="item_action_select" name="pricing_option"><option>Markup Pricing</option></select></label>
+      <label>Markup: <input type="number" name="markup_percentage" value="120" style="width:50px">%</label>
+    </div>
+
+    <h2>Pruning Options</h2>
+    <div class="rule_based_setting">
+      <input type="checkbox" class="enable_setting_checkbox">
+      <label>Delete Policy Violation Items</label>
+    </div>
+
+    <h3>Rule-Based Settings</h3>
+    <div class="rule_based_setting">
+      <input type="checkbox" class="enable_setting_checkbox">
+      <label><select class="item_action_select"><option>Delete</option></select> items with no SKU</label>
+    </div>
+  </div>
+
+  <div id="additional_settings">
+    <h2>Additional Settings</h2>
+    <div><a href="#">Open CSV Tracker</a></div>
+    <div>
+      <input type="checkbox" id="should_pin_tabs">
+      <label for="should_pin_tabs">Pin Tabs</label>
+    </div>
+    <div class="tracking-container">
+      <button id="reset_tracking">Reset</button>
+      <div class="tracking-info">
+        <label for="page_number">Page:</label>
+        <div class="numbers">
+          <input type="number" id="page_number" value="1">
+          <span class="slash">/</span>
+          <span id="totalPageNumber">1</span>
+        </div>
+      </div>
+      <div class="tracking-info">
+        <label for="current_tracker_position">Position:</label>
+        <div class="numbers">
+          <input type="number" id="current_tracker_position" value="1">
+          <span class="slash">/</span>
+          <span class="max_position">200</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="progress_bars_container">
+    <div class="progress-section">
+      <div class="progress-title">Item <span>1</span> of <span>200</span> (<span>0%</span>)</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill item-bar-fill" style="width:35%"></div>
+      </div>
+    </div>
+    <div class="progress-section">
+      <div class="progress-title">Page <span>1</span> of <span>1</span> (<span>0%</span>)</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill page-bar-fill" style="width:10%"></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

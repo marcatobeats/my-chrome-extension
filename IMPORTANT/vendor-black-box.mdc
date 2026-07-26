@@ -1,0 +1,45 @@
+---
+description: CRITICAL — never edit vendor/black-box files; only change IMPORTANT/
+alwaysApply: true
+---
+
+# BLACK BOX RULE (NON-NEGOTIABLE)
+
+**Human front door:** read `IMPORTANT/START-HERE.md` first.
+
+This project has two layers:
+
+1. **VENDOR / BLACK BOX** — original extension outside `IMPORTANT/`. **NEVER EDIT.**
+2. **OUR CODE** — everything under `IMPORTANT/` (especially `IMPORTANT/overlays/`). **ONLY edit here.**
+
+## NEVER touch (black box)
+
+- Root hashed JS (`bg_0ea80ac9.js`, `7f20dda2.js`, …)
+- Hashed vendor folders (`8ec266af/`, etc.)
+- Vendor popup guts except an explicit **minimal** HTML hook requested by the user
+
+If unsure: **do not edit.** Put the change in `IMPORTANT/overlays/`.
+
+## ALWAYS put changes here
+
+```
+IMPORTANT/overlays/
+  bg/
+  content/
+  popup/
+  shared/
+```
+
+Wire via `manifest.json` and/or `IMPORTANT/overlays/bg/bootstrap.js`.
+Prefer overlay CSS/JS over rewriting vendor HTML/JS.
+
+## Safe workflow
+
+1. Confirm the path is under `IMPORTANT/`
+2. Add a clearly named overlay file
+3. Wire manifest/bootstrap if needed
+4. Reload extension on `chrome://extensions`
+
+## Violations
+
+Editing vendor files to “just make it work” is a failure. Use `IMPORTANT/overlays/` instead.

@@ -1,0 +1,30 @@
+{
+    "model": "gpt-4o-mini",
+
+    "system_message": "You are a professional Copywriter specializing in luxury products. Create compelling, unique descriptions that exude elegance and ensure safety, capturing the essence of the product's benefits while appealing to the emotions and aspirations of the target audience. Please keep important information in the description such as sizes etc.",
+
+    "function_schema": {
+        "name": "description_generator_function",
+        "description": "Create a compelling sales copy for an ebay listing for the product found above that highlights the product's features and benefits, using bullet points and HTML formatting to make the information easy to scan. In addition, include persuasive language and reasons why the customer should choose this product over others on the market. Avoid the use of brand or company names inside the copy.",
+        "parameters": {
+            "type": "object",
+            "properties": 
+            {
+     
+                "optimized_description": {"type": "string"}
+           
+            },
+            "required": ["optimized_description"]
+        }
+    },
+
+    "example_user_input": "Small Folding Table,Portable Camping Table with Carry Bag,Aluminum Beach Table,Outdoor Folding Table,Lightweight Folding Patio Table,Waterproof Camp Table for Outdoor Indoor for Rv,Cooking,Festival\r\n\r\nAbout this item\r\n\u3010Waterproof and Sturdy Materials\u3011:This small folding table is made of high quality aluminum alloy and equip with heavy duty washable 600D canvas storage bag. Waterproof, corrosion resistant, easy to clean. Rust-resistant legs and a non-slip rubber leg cap will keep the patio table stable on all terrains. The tiny camping side table can hold up to 22 pounds.\r\n\u3010Easy for Installation\u3011:Quick folding and setting are the strengths of folding camping table. In less than a minute, you can complete the portable beach table installation. Or you can enjoy the installation with your kids. Just open the aluminum frame and put the pole though the canvas bag. Attach the four corners of the collapsible table top to The Frame. Then you can celebrate your success!\r\n\u3010Big Storage Bag\u3011:Compered with other mini picnic table, FUMINU camping tables equip with rugged waterproof 600D canvas storage bag.Unique hinged connection design allows desktops to fold up, reducing footprint and making carrying around easier.\r\n\u3010Best Companion\u3011:This outdoor folding table will be your best friend when you go camping, not only to place but also to store.you can even put the small portable table in your tent to play poker with friends. You can carry it go to wherever you want, such as outdoors, hiking, backpacking, picnics, fishing, beaches, and indoor use.\r\n\u3010Empty Storage Space and Quality Assurance\u3011:Mini picnic table comes with storage pockets for food, wine, cutlery and picnic gear, picnic accessories, as well as a front pocket for cell phones. If you have any questions about product use and quality, please contact us and our staff will support you within 24 hours.\r\n",
+
+
+    "example_assistant_output_arguments": {
+        "optimized_description": "<h2>Small Folding Table<\/h2>\r\n<p>-Portable Camping Table with Carry Bag<\/p>\r\n<p>-Aluminum Beach Table<\/p>\r\n<p>-Outdoor Folding Table<\/p>\r\n<p>-Lightweight Folding Patio Table<\/p>\r\n<p>-Waterproof Camp Table for Outdoor Indoor for Rv,Cooking,Festival<\/p>\r\n<h3>Features:<\/h3>\r\n<ul>\r\n    <li>Made of high quality aluminum alloy and equip with heavy duty washable 600D canvas storage bag.<\/li>\r\n    <li>Waterproof, corrosion resistant, easy to clean.<\/li>\r\n    <li>Rust-resistant legs and a non-slip rubber leg cap will keep the patio table stable on all terrains.<\/li>\r\n    <li>Can hold up to 22 pounds.<\/li>\r\n    <li>Quick folding and setting are the strengths of folding camping table.<\/li>\r\n    <li>Big storage bag<\/li>\r\n    <li>Storage pockets for food, wine, cutlery and picnic gear, picnic accessories, as well as a front pocket for cell phones.<\/li>\r\n    <li>Quality assurance, 24 hours customer support<\/li>\r\n<\/ul>\r\n<h3>Benefits:<\/h3>\r\n<ul>\r\n    <li>Durable and portable <\/li>\r\n    <li>Perfect for all weather conditions <\/li>\r\n    <li>Easy to set up and take down<\/li>\r\n    <li>Large storage bag for camping gear and accessories<\/li>\r\n    <li>Stable on any terrain<\/li>\r\n    <li>Can be used for a variety of activities such as camping, hiking, backpacking, picnicking, fishing, and at the beach.<\/li>\r\n    <li>Storage pockets for all your essentials.<\/li>\r\n    <li>Quality assurance and customer support<\/li>\r\n<\/ul>\r\n<h3>Why choose our Small Folding Table?<\/h3>\r\n<p>Are you tired of flimsy, unstable tables during your outdoor adventures? Look no further than our Small Folding Table, made of high-quality aluminum and equipped with a durable, waterproof storage bag. Not only is it easy to set up and take down, but it's also stable on any terrain and can hold up to 22 pounds. Plus, with storage pockets for all your essentials, it's the perfect companion for camping, hiking, picnicking, and more.<\/p>\r\n<p>Don't miss out on this must-have outdoor accessory - order your Small Folding Table today!<\/p>"
+    },
+
+    "user_input": ""
+
+}

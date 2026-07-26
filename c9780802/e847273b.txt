@@ -1,0 +1,13 @@
+Hey {{Customer_Name}},
+
+Hope this message finds you in great spirits!  I just wanted to express our heartfelt thanks for your recent purchase from our little family-run shop. It truly means a lot to us!
+
+I'm thrilled to share that your package is currently making its journey to you and should arrive by {{Delivery_Date}}. We're all hoping it gets to you smoothly and brings a smile to your face!
+
+Should you have any questions or need assistance once your order arrives, please don't hesitate to reach out. We're here to ensure you have a wonderful experience, and your feedback is always welcomed—it helps our family grow stronger!
+
+In the rare case you find anything less than perfect with your order, please remember, we're just a message away. We're committed to making things right for you, no fuss, no stress.
+
+Thank you once again for supporting our small family business. Your choice to shop with us is what keeps our dreams alive and kicking! Wishing you the best of days ahead!
+
+Warmest wishes,

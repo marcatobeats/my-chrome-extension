@@ -1,0 +1,245 @@
+/* Competitor Scanner — embed polish when loaded inside Results sidebar */
+
+@import url("../shared/tokens.css");
+
+.overlay-cs-hidden {
+  display: none !important;
+}
+
+body.overlay-competitor-scanner.overlay-cs-embed {
+  margin: 0 !important;
+  padding: 0 0 72px !important;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: var(--ds-card) !important;
+  color: var(--ds-fg) !important;
+  overflow-x: hidden;
+  font-family: var(--ds-font-sans);
+}
+
+body.overlay-theme-dark.overlay-cs-embed,
+body.overlay-theme-dark.overlay-competitor-scanner.overlay-cs-embed {
+  background: var(--ds-card) !important;
+  color: var(--ds-fg) !important;
+  color-scheme: dark;
+}
+
+body.overlay-cs-embed .container,
+body.overlay-cs-embed #usernames-container,
+body.overlay-cs-embed #scan-options-container,
+body.overlay-cs-embed #options-container,
+body.overlay-cs-embed #competitor-controls-container,
+body.overlay-cs-embed #scan-info-container {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  background: transparent !important;
+  float: none !important;
+  display: block !important;
+}
+
+body.overlay-cs-embed #usernames-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px;
+  padding: 14px 14px 10px !important;
+}
+
+body.overlay-cs-embed #competitorInput {
+  width: 100% !important;
+  min-height: 110px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  margin: 0 0 10px !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: 10px !important;
+  background: var(--ds-muted) !important;
+  color: var(--ds-fg) !important;
+  font-family: var(--ds-font-sans) !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  resize: vertical;
+}
+
+body.overlay-cs-embed #competitorInput::placeholder {
+  color: var(--ds-muted-fg) !important;
+}
+
+body.overlay-cs-embed #button-container {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 !important;
+}
+
+body.overlay-cs-embed #button-container .overlay-cs-btn-reset {
+  grid-column: 1 / -1;
+}
+
+body.overlay-cs-embed .overlay-cs-btn,
+body.overlay-cs-embed #button-container button {
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--ds-border) !important;
+  font-family: var(--ds-font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  cursor: pointer;
+}
+
+body.overlay-cs-embed .overlay-cs-btn-run,
+body.overlay-cs-embed #runButton {
+  background: var(--ds-primary) !important;
+  border-color: var(--ds-primary) !important;
+  color: #fff !important;
+}
+
+body.overlay-cs-embed .overlay-cs-btn-stop,
+body.overlay-cs-embed #stopButton {
+  background: var(--ds-muted) !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-cs-embed #stopButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+body.overlay-cs-embed .overlay-cs-btn-reset,
+body.overlay-cs-embed #resetButton {
+  background: transparent !important;
+  color: var(--ds-destructive) !important;
+  border-color: color-mix(in srgb, var(--ds-destructive) 35%, var(--ds-border)) !important;
+}
+
+body.overlay-cs-embed .overlay-cs-info,
+body.overlay-cs-embed #scan-info-container {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 14px 12px !important;
+  font-size: 11.5px !important;
+  color: var(--ds-muted-fg) !important;
+}
+
+body.overlay-cs-embed #scan-info-container > div {
+  margin: 0 !important;
+  padding: 8px 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: 8px;
+  background: var(--ds-muted);
+}
+
+body.overlay-cs-embed #scan-info-container > div:last-child {
+  grid-column: 1 / -1;
+}
+
+body.overlay-cs-embed #scan-info-container label {
+  color: var(--ds-muted-fg) !important;
+  font-weight: 600;
+}
+
+body.overlay-cs-embed #currentPosition {
+  width: 64px !important;
+  height: 28px !important;
+  margin-left: 6px;
+  padding: 0 8px !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: 6px !important;
+  background: var(--ds-card) !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-cs-embed #scan-options-container {
+  padding: 0 14px 14px !important;
+}
+
+body.overlay-cs-embed #scan-options-container .container,
+body.overlay-cs-embed #scan-options-container > * {
+  background: transparent !important;
+  color: var(--ds-fg) !important;
+}
+
+body.overlay-cs-embed select,
+body.overlay-cs-embed input[type="number"],
+body.overlay-cs-embed input[type="text"] {
+  background: var(--ds-muted) !important;
+  border: 1px solid var(--ds-border) !important;
+  color: var(--ds-fg) !important;
+  border-radius: 8px !important;
+}
+
+body.overlay-cs-embed button#moreOptionsButton,
+body.overlay-cs-embed .overlay-cr-more-toggle,
+body.overlay-cs-embed #overlay-cr-more-toggle {
+  background: var(--ds-muted) !important;
+  color: var(--ds-fg) !important;
+  border: 1px solid var(--ds-border) !important;
+}
+
+/* Fixed progress strip at bottom of embed */
+body.overlay-cs-embed .overlay-cs-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 10px 14px 12px;
+  background: color-mix(in srgb, var(--ds-card) 92%, transparent);
+  border-top: 1px solid var(--ds-border);
+  backdrop-filter: blur(8px);
+}
+
+body.overlay-cs-embed .overlay-cs-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+body.overlay-cs-embed .overlay-cs-progress-label {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ds-fg);
+}
+
+body.overlay-cs-embed .overlay-cs-progress-pct {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-primary);
+}
+
+body.overlay-cs-embed .overlay-cs-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ds-muted);
+  overflow: hidden;
+}
+
+body.overlay-cs-embed .overlay-cs-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ds-primary), #2563eb);
+  transition: width 0.25s ease;
+}
+
+body.overlay-cs-embed .overlay-cs-progress-user {
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--ds-muted-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.overlay-cs-embed.overlay-cs-scanning .overlay-cs-progress-fill {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ds-primary) 45%, transparent);
+}

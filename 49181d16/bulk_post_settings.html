@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="0da27056.css">
+    <link rel="stylesheet" href="/bb72ed6c/e652bb03.css">
+  <link rel="stylesheet" href="../IMPORTANT/overlays/content/bulk-poster.css">
+  <link rel="stylesheet" href="../IMPORTANT/overlays/popup/paste-toast.css">
+  <link rel="stylesheet" href="../IMPORTANT/overlays/shared/celebrate.css">
+    <link rel="stylesheet" href="../IMPORTANT/overlays/shared/help-drawer.css">
+    <link rel="stylesheet" href="../IMPORTANT/overlays/shared/theme-dark.css">
+    <title>Bulk Poster</title>
+</head>
+
+<body>
+    <header>
+        <h1>Bulk Poster Settings</h1>
+    </header>
+
+    <section class="bulk-list">
+        <h2>Bulk List Feature</h2>
+        <p>Enter Amazon product links below, separated by new lines:</p>
+
+        <div>
+        <textarea id="amazon-links"></textarea>
+
+        </div>
+        <button id="list-btn" class="list-btn">Opti-List (1 credit)</button>
+        <button id="chat-listing-button" class="list-btn" style="display: none;">Chat-List (1 credit)</button>
+        <button id="seo-listing-button" class="list-btn" style="display: none;">Seo-List (1 credit)</button>
+        <button id="standard-listing-button" class="list-btn">Standard-List (0.2)</button>
+        <button id="clear-btn" class="clear">Clear Links</button>
+        <button id="reset-btn" class="reset">Stop &amp; Reset</button>
+
+
+        <div class="button-group">
+            <button id="pause_button">Pause</button>
+            <button id="resume_button">Resume</button>
+        </div>
+
+        <div class="position-container">
+            <span id="position-label">Position:</span>
+            <input id="position-input" type="number" min="0" value="0">/<span id="total-links-label">0</span>
+            <button id="status-report">Status Report</button>
+        </div>
+
+        <h3 class="settings-subhead">Run Settings</h3>
+
+        <div class="form-group">
+            <label for="thread-count">How many at once:</label>
+            <select id="thread-count" name="thread-count">
+                <option value="1" selected="">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <!-- <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option> -->
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="min-price">Minimum Price:</label>
+            <input type="number" id="min-price" name="min-price" min="0" value="0">
+        </div>
+
+        <div class="form-group">
+            <label for="max-price">Maximum Price:</label>
+            <input type="number" id="max-price" name="max-price" min="0" value="100">
+        </div>
+
+        <div class="form-group">
+
+            <input type="checkbox" id="enable-max-successful-listings" name="enable-max-successful-listings" value="enable-max-successful-listings" checked="">
+            <label for="enable-max-successful-listings">Stop after this many successful listings:</label>
+
+            <input type="number" id="max-successful-listings" name="max-successful-listings" min="0" value="0" placeholder="0 for no limit">
+            <p class="note">Note: If you set this to 0, it will not stop until all links are processed.</p>
+        </div>
+
+        <h3 class="settings-subhead">Options</h3>
+
+        <div class="toggle-row">
+            <input type="checkbox" id="fbaOnly" name="fba-only" value="fba-only" checked="">
+            <label for="fbaOnly">FBA Only</label>
+        </div>
+
+        <div class="toggle-row">
+            <input type="checkbox" id="closeErrors" name="close-errored" value="close-errored" checked="">
+            <label for="closeErrors">Close failed listings</label>
+        </div>
+
+        <div class="toggle-row">
+            <input type="checkbox" id="shouldOnlyListChineseSellers" name="chinese-sellers" value="chinese-sellers">
+            <label for="shouldOnlyListChineseSellers">List Chinese Sellers Only (EU only)</label>
+        </div>
+
+        <div class="toggle-row">
+            <input type="checkbox" id="shouldGetGspr" name="gspr" value="gspr">
+            <label for="shouldGetGspr">Add GPSR</label>
+        </div>
+
+        <div class="toggle-row">
+            <input type="checkbox" id="shouldOptimizeForSlowComputers" name="optimize-for-slow-computers" value="optimize-for-slow-computers">
+            <label for="shouldOptimizeForSlowComputers">Optimize for slow computers</label>
+        </div>
+
+        <h3 class="settings-subhead">Variations</h3>
+
+        <div class="toggle-row">
+            <input type="checkbox" id="enableVariations" name="enable-variations" value="enable-variations">
+            <label for="enableVariations">List Variations</label>
+        </div>
+
+        <div class="form-group">
+            <label for="maxVariations">Max Variations per listing:</label>
+            <input type="number" id="maxVariations" name="max-variations" min="2" max="250" value="250">
+            <p class="note">Cap how many variations go into one listing — set lower if you only want a few. eBay's max is 250.</p>
+        </div>
+
+        
+        <div class="progress-container">
+            <p>Progress <span class="progress-percentage"></span></p>
+            <div id="progress-bar">
+                <span class="progress-percentage"></span>
+            </div>
+
+            <!-- //show how many successful listings and how many failed -->
+            <p>Successful Listings: <span id="successful-listings">0</span></p>
+            <p>Failed Listings: <span id="failed-listings">0</span></p>
+        </div>
+
+        <!-- <h3>Add more links to running list</h3> -->
+        <div class="add-links-container" style="display: none;">
+            <textarea id="add-links"></textarea>
+            <div class="button-group-column">
+                <button id="import-links-btn">Import</button>
+                <button id="add-links-btn">Add</button>
+            </div>
+         
+        </div>
+
+
+    </section>
+
+
+
+
+    <script src="792639e1.js"></script>
+    <script src="cd3dee65.js"></script>
+    <script src="d34a8c70.js"></script>
+    <script src="../IMPORTANT/overlays/shared/constants.js"></script>
+    <script src="../IMPORTANT/overlays/shared/celebrate.js"></script>
+    <script src="../IMPORTANT/overlays/content/bulk-poster.js"></script>
+    <script src="../IMPORTANT/overlays/popup/paste-toast.js"></script>
+    <script src="../IMPORTANT/overlays/shared/help-drawer.js"></script>
+    <script src="../IMPORTANT/overlays/shared/theme.js"></script>
+
+
+
+</body></html>

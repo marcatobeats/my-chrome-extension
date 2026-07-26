@@ -1,0 +1,154 @@
+/* ===== SELLER SETTINGS MODAL ===== */
+#seller-settings-modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99999;
+  font-family: Arial, sans-serif;
+}
+
+.seller-settings-modal-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.seller-settings-modal {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 24px;
+  width: 320px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  z-index: 999999;
+}
+
+.seller-settings-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.seller-settings-modal-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.seller-settings-close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.seller-settings-modal-body label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.seller-settings-input {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.seller-settings-save-btn {
+  margin-top: 20px;
+  padding: 8px 12px;
+  width: 100%;
+  background-color: #2c7be5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.seller-settings-save-btn:hover {
+  background-color: #1a5dcc;
+}
+
+/* ===== SELLER ACTIONS BAR (MODERN + COMPACT) ===== */
+.seller-actions-bar-wrapper {
+  display: inline-flex; /* changed from flex */
+  gap: 8px;
+  padding: 6px 10px;
+  background: #1e1e2f;
+  border-radius: 10px;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 16px;
+  width: fit-content; /* ensures it wraps content only */
+}
+
+.seller-extract-btn {
+  background: linear-gradient(145deg, #2f80ed, #1c5ddb);
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  white-space: nowrap;
+}
+
+.seller-extract-btn:hover {
+  background: linear-gradient(145deg, #3c90f0, #255edb);
+}
+
+.seller-settings-icon-btn {
+  background: #2a2a3c;
+  border: 1px solid #3e3e50;
+  color: #aaa;
+  padding: 5px 8px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.seller-settings-icon-btn:hover {
+  background: #3c3c4f;
+  color: #fff;
+}
+
+.seller-extract-btn-group {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.seller-clear-btn {
+  margin-left: 6px;
+  background: #3b3b3b;
+  border: 1px solid #555;
+  color: #ccc;
+  padding: 5px 7px;
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+.seller-clear-btn:hover {
+  background: #4b4b4b;
+  color: #fff;
+  opacity: 1;
+}

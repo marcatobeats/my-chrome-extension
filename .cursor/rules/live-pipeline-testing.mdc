@@ -1,0 +1,33 @@
+---
+description: Verify Chrome extension changes with live DevTools MCP testing — do not guess pipelines
+alwaysApply: true
+---
+
+# Live pipeline testing (DevTools MCP)
+
+For EcomSniper overlay work (scans, toasts, tab groups, Filter Titles, Scanner Results, content/bg scripts): **test the real Chrome pipeline**. Do not ship a “fix” from screenshots, storage-key guesses, or code reading alone.
+
+## Required loop
+
+1. **Edit** only under `IMPORTANT/overlays/` (black-box rule still applies).
+2. **Reload** the unpacked extension on `chrome://extensions` (use DevTools MCP if attached).
+3. **Refresh** the relevant eBay / extension page so content scripts pick up changes.
+4. **Exercise the path** the user cares about (e.g. Extract → purchase-history hop → Grabbed toast → Filter Titles → Scanner Results).
+5. **Confirm with evidence** before claiming done: DOM probes, toast text, `chrome.storage.local` shape/length, tab titles/groups, console/runtime errors.
+
+## Use Chrome DevTools MCP
+
+- `list_pages` / `select_page` / `navigate_page` to follow the live tabs
+- `evaluate_script` to inspect DOM, buttons, toast hosts, item-id → title/image mapping
+- Prefer proving mid-scan behavior (empty vendor dump until scan ends is a known trap — `_k243b915c` fills at the end; progressive overlay keys must be verified live)
+
+## Do not
+
+- Assume a storage key or toast timing from vendor obfuscation without checking live values
+- “Fix” by scraping or injecting in a way that races the vendor scan (e.g. toasting before the purchase-history tab opens)
+- Declare success because the code “looks right”
+- Skip reload — stale content scripts cause false failures
+
+## PowerShell note
+
+This project folder name contains `[CURRENT]`. Use `-LiteralPath` / Node with an absolute path argv — bare `Set-Location` wildcards will fail.

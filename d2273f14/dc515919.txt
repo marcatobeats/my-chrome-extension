@@ -1,0 +1,34 @@
+### Title Enhancement Worksheet
+
+**Instructions**: The objective is to enhance the perceived value of the item by adding a single descriptive word to the existing title. Follow the steps below to identify this word and insert it into the title in a way that is logical and appealing to potential buyers.
+
+**Steps**:
+1. **Review Item Description**: Read through the provided item description and understand its features and benefits.
+2. **Identify Target Audience**: Determine who the most likely buyers are for this item.
+3. **List Inferred Features/Benefits**: Based on the item description and target audience, list down features or benefits not mentioned but can be inferred.
+4. **Choose Enhancement Word**: Select a descriptive word from the inferred features/benefits that will enhance the perceived value of the item.
+5. **Insert Enhancement Word**: Insert this word into the existing title in a way that reads naturally and enhances the title’s appeal.
+
+---
+
+**Example**:
+- **Item Description**:
+   &&& 
+   Compact Portable Blender. Blend your favorite smoothies and shakes on the go. USB rechargeable with a 12 oz capacity. BPA-free and easy to clean.
+   &&&
+- **Original Title**: "Compact Portable Blender: USB Rechargeable, 12 oz Capacity"
+- **Target Audience**: Health-conscious individuals, fitness enthusiasts, busy professionals
+- **Inferred Features/Benefits**: Travel-friendly, Time-saving, Convenient for on-the-go nutrition
+- **Chosen Enhancement Word**: Travel-Friendly
+- **Enhanced Title**: "Travel-Friendly Compact Portable Blender: USB Rechargeable, 12 oz Capacity"
+
+---
+
+**Exercise**:
+- **Item Description**:
+   &&& 
+   {{Title}}
+   {{Description}}
+   &&&
+- **Original Title**: "{{TitleToLengthen}}"
+- **Target Audience**:

@@ -1,0 +1,112 @@
+/* Overlay: OpenAI key panel + toast (popup only) */
+
+#overlay-openai-key-panel {
+  margin: 10px 8px 14px;
+  padding: 12px 12px 10px;
+  border: 1px solid #c5cdd6;
+  background: linear-gradient(180deg, #f7f9fb 0%, #eef2f6 100%);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+#overlay-openai-key-panel h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #1a2330;
+}
+
+#overlay-openai-key-panel .overlay-openai-hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #4a5563;
+}
+
+#overlay-openai-key-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+#overlay-openai-key-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid #9aa7b5;
+  background: #fff;
+  font-size: 12px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: #1a2330;
+}
+
+#overlay-openai-key-input:focus {
+  outline: 2px solid #2f6fed;
+  outline-offset: 1px;
+  border-color: #2f6fed;
+}
+
+#overlay-openai-key-submit {
+  padding: 7px 12px;
+  border: 1px solid #1e3a5f;
+  background: #243b55;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#overlay-openai-key-submit:hover {
+  background: #1a2d42;
+}
+
+#overlay-openai-key-submit:active {
+  background: #142233;
+}
+
+#overlay-openai-key-status {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #3d4a5c;
+}
+
+#overlay-openai-key-status.is-saved {
+  color: #1f6b3a;
+}
+
+#overlay-openai-key-status.is-empty {
+  color: #8a5a16;
+}
+
+#overlay-openai-toast {
+  position: fixed;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%) translateY(-12px);
+  z-index: 2147483646;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+  background: #1a2330;
+  color: #f4f6f8;
+  font-size: 12px;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#overlay-openai-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#overlay-openai-toast.is-error {
+  background: #5c1e1e;
+}
+
+#overlay-openai-toast.is-ok {
+  background: #163d28;
+}
