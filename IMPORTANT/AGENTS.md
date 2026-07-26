@@ -49,6 +49,7 @@ Avoid rewriting vendor HTML unless the user explicitly asks for a **minimal** ho
 
 ## Quick Commands
 
-- `@save [message]`: Instantly stages (`git add .`) and commits all working changes as a Git save point.
+- `@save [message]`: Instantly stages (`git add .`), commits all working changes as a Git save point, and pushes to GitHub if remote is configured.
 - `@restore [optional target]`: Instantly discards uncommitted changes and resets the workspace to the latest Git save point (or a specified target commit).
+
 

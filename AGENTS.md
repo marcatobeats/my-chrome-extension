@@ -14,7 +14,8 @@ Full rules: [`IMPORTANT/AGENTS.md`](IMPORTANT/AGENTS.md)
 Cursor also loads [`.cursor/rules/vendor-black-box.mdc`](.cursor/rules/vendor-black-box.mdc) on every chat (required location — do not move that file; it points here).
 
 ## Quick Commands
-- `@save [message]`: Instantly stages and commits all working changes as a Git save point.
+- `@save [message]`: Instantly stages, commits all working changes as a Git save point, and pushes to GitHub.
 - `@restore [target]`: Instantly discards uncommitted changes and resets the workspace to the latest Git save point (or specified commit).
+
 
 
