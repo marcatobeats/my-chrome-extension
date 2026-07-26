@@ -46,3 +46,8 @@ Avoid rewriting vendor HTML unless the user explicitly asks for a **minimal** ho
 - Edit `bg_0ea80ac9.js` or other hashed vendor JS
 - Delete “unused looking” vendor folders
 - Scatter project logic outside `IMPORTANT/`
+
+## Codewords / Quick Commands
+
+- `@save` or `@save <message>`: When the user includes `@save` in their prompt, the AI agent MUST immediately stage all current changes (`git add .`) and create a Git save point commit describing the changes made or using the user's optional message.
+
