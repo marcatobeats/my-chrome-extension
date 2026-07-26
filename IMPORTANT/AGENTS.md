@@ -47,7 +47,8 @@ Avoid rewriting vendor HTML unless the user explicitly asks for a **minimal** ho
 - Delete “unused looking” vendor folders
 - Scatter project logic outside `IMPORTANT/`
 
-## Codewords / Quick Commands
+## Quick Commands
 
-- `@save` or `@save <message>`: When the user includes `@save` in their prompt, the AI agent MUST immediately stage all current changes (`git add .`) and create a Git save point commit describing the changes made or using the user's optional message.
+- `@save [message]`: Instantly stages (`git add .`) and commits all working changes as a Git save point.
+- `@restore [optional target]`: Instantly discards uncommitted changes and resets the workspace to the latest Git save point (or a specified target commit).
 

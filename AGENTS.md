@@ -15,4 +15,6 @@ Cursor also loads [`.cursor/rules/vendor-black-box.mdc`](.cursor/rules/vendor-bl
 
 ## Quick Commands
 - `@save [message]`: Instantly stages and commits all working changes as a Git save point.
+- `@restore [target]`: Instantly discards uncommitted changes and resets the workspace to the latest Git save point (or specified commit).
+
 
